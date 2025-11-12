@@ -1,0 +1,80 @@
+<div class="p-6">
+    <h1 class="text-2xl font-bold mb-4">Movimiento de Tecnologías</h1>
+    
+    <div class="mb-6">
+      <h2 class="text-xl font-semibold">Tecnologías Compradas</h2>
+      <div class="flex mb-4">
+        <input 
+          type="text" 
+          [(ngModel)]="filterAlliance" 
+          placeholder="Filtrar por nombre de alianza" 
+          class="border p-2 rounded mr-2"
+        />
+        <input 
+          type="text" 
+          [(ngModel)]="filterTechnology" 
+          placeholder="Filtrar por nombre de tecnología" 
+          class="border p-2 rounded"
+        />
+      </div>
+      <table class="min-w-full bg-white border border-gray-200">
+        <thead>
+          <tr class="bg-gray-100">
+            <th class="py-2 px-4 border">Nombre de Alianza</th>
+            <th class="py-2 px-4 border">Nombre de Tecnología</th>
+            <th class="py-2 px-4 border">Fecha de Compra</th>
+            <th class="py-2 px-4 border">Balance Antes</th>
+            <th class="py-2 px-4 border">Balance Después</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tech of filteredAllianceTechnologies">
+            <td class="py-2 px-4 border">{{ tech.alliance_name }}</td>
+            <td class="py-2 px-4 border">{{ tech.technology_name }}</td>
+            <td class="py-2 px-4 border">{{ tech.purchase_time  }}</td>
+            <td class="py-2 px-4 border">{{ tech.balance_before_purchase }}</td>
+            <td class="py-2 px-4 border">{{ tech.balance_after_purchase }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <div>
+      <h2 class="text-xl font-semibold">Tecnologías Mejoradas</h2>
+      <div class="flex mb-4">
+        <input 
+          type="text" 
+          [(ngModel)]="filterAllianceUpgrade" 
+          placeholder="Filtrar por nombre de alianza" 
+          class="border p-2 rounded mr-2"
+        />
+        <input 
+          type="text" 
+          [(ngModel)]="filterTechnologyUpgrade" 
+          placeholder="Filtrar por nombre de tecnología" 
+          class="border p-2 rounded"
+        />
+      </div>
+      <table class="min-w-full bg-white border border-gray-200">
+        <thead>
+          <tr class="bg-gray-100">
+            <th class="py-2 px-4 border">Nombre de Alianza</th>
+            <th class="py-2 px-4 border">Nombre de Tecnología</th>
+            <th class="py-2 px-4 border">Fecha de Mejora</th>
+            <th class="py-2 px-4 border">Balance Antes</th>
+            <th class="py-2 px-4 border">Balance Después</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let upgrade of filteredAllianceTechnologyUpgrades">
+            <td class="py-2 px-4 border">{{ upgrade.alliance_name }}</td>
+            <td class="py-2 px-4 border">{{ upgrade.technology_name }}</td>
+            <td class="py-2 px-4 border">{{ upgrade.upgrade_date }}</td>
+            <td class="py-2 px-4 border">{{ upgrade.balance_before }}</td>
+            <td class="py-2 px-4 border">{{ upgrade.balance_after }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

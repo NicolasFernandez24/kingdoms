@@ -1,0 +1,60 @@
+<div class="container mx-auto p-6 bg-gray-100 rounded-lg">
+    <!-- Filtros -->
+    <div class="mb-4">
+      <h2 class="text-2xl font-bold mb-4">Historial de Aportes</h2>
+  
+      <div class="flex gap-4 mb-6">
+        <input 
+          type="text" 
+          placeholder="Buscar por Username" 
+          class="px-4 py-2 border border-gray-300 rounded-md w-full" 
+          [(ngModel)]="searchUsername"
+          (input)="filterDonations()"
+        />
+  
+        <input 
+          type="text" 
+          placeholder="Buscar por Nombre de Alianza" 
+          class="px-4 py-2 border border-gray-300 rounded-md w-full" 
+          [(ngModel)]="searchAllianceName"
+          (input)="filterDonations()"
+        />
+      </div>
+    </div>
+  
+    <!-- Tabla de historial de donaciones -->
+    <div class="overflow-x-auto bg-white shadow-md rounded-lg">
+      <table class="min-w-full bg-white border border-gray-200">
+        <thead>
+          <tr>
+            <th class="px-6 py-4 text-left text-gray-500">Usuario</th>
+            <th class="px-6 py-4 text-left text-gray-500">Alianza</th>
+            <th class="px-6 py-4 text-left text-gray-500">Cantidad Donada</th>
+            <th class="px-6 py-4 text-left text-gray-500">Moneda donada</th>
+            <th class="px-6 py-4 text-left text-gray-500">Fecha de Donación</th>
+            <th class="px-6 py-4 text-left text-gray-500">Balance Usuario Antes</th>
+            <th class="px-6 py-4 text-left text-gray-500">Balance Usuario Después</th>
+            <th class="px-6 py-4 text-left text-gray-500">Balance Alianza Antes</th>
+            <th class="px-6 py-4 text-left text-gray-500">Balance Alianza Después</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let donation of filteredDonations" class="hover:bg-gray-50">
+            <td class="px-6 py-4 text-gray-700">{{ donation.username }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ donation.alliance_name }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ donation.amount_donated }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ donation.currency_type}}</td>
+            <td class="px-6 py-4 text-gray-700">{{ donation.donation_time  }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ donation.user_balance_before }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ donation.user_balance_after }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ donation.alliance_balance_before }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ donation.alliance_balance_after }}</td>
+          </tr>
+          <tr *ngIf="filteredDonations.length === 0">
+            <td colspan="8" class="px-6 py-4 text-center text-gray-500">No se encontraron resultados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

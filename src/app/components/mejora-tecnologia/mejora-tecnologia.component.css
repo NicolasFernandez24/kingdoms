@@ -1,0 +1,14 @@
+.custom-modal .mat-dialog-container {
+    background-color: #2d3748; /* Fondo del modal */
+    border-radius: 8px; /* Bordes redondeados */
+    color: white; /* Color del texto */
+  }
+  
+  .custom-modal .mat-dialog-title {
+    font-size: 1.5rem; /* Título más grande */
+  }
+  
+  .custom-modal .mat-dialog-actions {
+    justify-content: space-between; /* Espaciado entre botones */
+  }
+  

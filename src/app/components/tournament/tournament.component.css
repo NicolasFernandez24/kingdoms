@@ -1,0 +1,173 @@
+.cuartel-container {
+  padding-top: 80px;  /* Ajusta según la altura de la barra superior */
+  padding-bottom: 80px; /* Ajusta según la altura de la barra inferior */
+  background-color: #1F2937; /* Color de fondo igual al del contenedor */
+}
+
+/* Estilos para la barra superior */
+.top-bar {
+  height: 60px;  /* Ajusta la altura según sea necesario */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para la barra de navegación inferior */
+.bottom-nav {
+  height: 60px;  /* Ajusta la altura según sea necesario */
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Otros estilos */
+.nav-item {
+  text-align: center;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.social-icon {
+  color: white;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+.back-button,
+.user-button {
+  transition: background-color 0.3s;
+}
+
+.back-button:hover,
+.user-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Agrega más estilos según sea necesario */
+/* Estilos para la barra superior */
+.top-bar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para la barra de navegación inferior */
+.bottom-nav {
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para los elementos de navegación */
+.nav-item {
+  text-align: center;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.nav-item:hover {
+  transform: scale(1.1); /* Aumenta el tamaño al pasar el mouse */
+}
+
+.social-icon {
+  color: white;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+.social-icon:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Estilos para los botones de notificación */
+.notification {
+  z-index: 1000;
+}
+
+.bottom-nav {
+  height: 80px; /* Altura de la barra de navegación */
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.4);
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  background-color: #333; /* Color de fondo gris oscuro */
+  display: flex; /* Asegurarse de que sea flexible */
+  justify-content: center; /* Centrar contenido horizontalmente */
+  align-items: center; /* Centrar contenido verticalmente */
+}
+
+/* Estilo de los botones */
+.nav-item {
+  text-align: center;
+  color: #ccc;
+  transition: transform 0.2s, color 0.3s;
+  padding: 10px; /* Aumentar padding para más espacio alrededor del texto */
+  border-radius: 10px; /* Redondeado para diferenciar cada botón */
+  margin: 0 5px; /* Espacio entre los botones */
+}
+
+.nav-item:hover {
+  transform: scale(1.1); /* Efecto al pasar el mouse */
+}
+
+/* Imágenes más grandes */
+.nav-item img {
+  width: 45px; /* Tamaño del icono */
+  height: 45px; /* Tamaño del icono cuadrado */
+  margin-bottom: 0.5rem; /* Espaciado debajo de la imagen */
+}
+
+/* Texto sin subrayado y con mejor estilo */
+.nav-item span {
+  font-size: 15px; /* Tamaño de fuente más pequeño */
+  font-weight: 500; /* Mantener negrita si es necesario */
+  border-bottom: none; /* Asegurarte de que no haya borde inferior */
+  text-decoration: none; /* Eliminar cualquier subrayado */
+  color: #ccc; /* Color por defecto del texto */
+}
+
+/* Cambiar color al pasar el mouse */
+.nav-item:hover span {
+  text-decoration: underline; /* Efecto al pasar el mouse */
+  color: #ecc900; /* Cambiar el color del texto al pasar el mouse */
+}
+
+/* Color activo */
+.text-pink-500 {
+  color: #ecc900; /* Color amarillo dorado */
+}
+
+/* Filtro amarillo para imágenes activas */
+.active-item img {
+  filter: brightness(0) invert(1) sepia(1) saturate(500%) hue-rotate(45deg); /* Hace la imagen amarilla */
+  border: 2px solid #ecc900; /* Contorno amarillo alrededor de la imagen */
+  border-radius: 50%; /* Para dar un aspecto redondeado al contorno */
+}
+
+
+/* Estilos para los elementos de la interfaz */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+}
+
+@media (max-width: 500px) {
+  .nav-item img {
+    width: 37px; /* Reducción del tamaño del icono */
+    height: 37px;
+  }
+
+  .nav-item span {
+    font-size: 14px; /* Reducir el tamaño de la fuente */
+  }
+}
+  .loader {
+    border-width: 0.25rem;
+    border-radius: 50%;
+    width: 4rem;
+    height: 4rem;
+    border-top-color: #1d4ed8; /* Color del spinner */
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,161 @@
+/* Spinner de carga */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  border: 8px solid rgba(255, 255, 255, 0.3);
+  border-top: 8px solid white;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-overlay p {
+  color: white;
+  font-size: 1.5rem;
+  margin-top: 10px;
+}
+  .bg-opacity-70 {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+  .icon {
+    /* Estilo adicional para la imagen si es necesario */
+    filter: brightness(0.8); /* Reduce el brillo de la imagen para un efecto más suave */
+  }
+  
+  .icon:hover {
+    filter: brightness(1); /* Devuelve el brillo a normal al hacer hover */
+  }
+ 
+
+  .comprar-soldados-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Asegura que el contenido ocupe el espacio necesario */
+    min-height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+}
+
+
+
+
+ 
+
+
+
+
+/* Estilos para los elementos de navegación */
+.nav-item {
+  text-align: center;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.nav-item:hover {
+  transform: scale(1.1); /* Aumenta el tamaño al pasar el mouse */
+}
+
+.social-icon {
+  color: white;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+.social-icon:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Estilos para los botones de notificación */
+.notification {
+  z-index: 1000;
+}
+
+.bottom-nav {
+  height: 80px; /* Aumentar la altura de la barra de navegación */
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.4);
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  background-color: #333; /* Color de fondo gris oscuro */
+  display: flex; /* Asegúrate de que sea flex */
+  justify-content: center; /* Centrar los elementos horizontalmente */
+  align-items: center; /* Centrar los elementos verticalmente */
+}
+/* Estilo de los botones */
+.nav-item {
+  text-align: center;
+  color: #ccc;
+  transition: transform 0.2s, color 0.3s;
+  padding: 10px; /* Aumentar padding para más espacio alrededor del texto */
+  border-radius: 10px; /* Redondeado para diferenciar cada botón */
+  margin: 0 5px; /* Espacio entre los botones */
+}
+
+.nav-item:hover {
+  transform: scale(1.1); /* Efecto al pasar el mouse */
+}
+
+/* Imágenes más grandes */
+.nav-item img {
+  width: 45px; /* Tamaño del icono */
+  height: 45px; /* Tamaño del icono cuadrado */
+  margin-bottom: 0.5rem; /* Espaciado debajo de la imagen */
+}
+
+/* Texto sin subrayado y con mejor estilo */
+.nav-item span {
+  font-size: 15px; /* Tamaño de fuente más pequeño */
+  font-weight: 500; /* Mantener negrita si es necesario */
+  border-bottom: none; /* Asegurarte de que no haya borde inferior */
+  text-decoration: none; /* Eliminar cualquier subrayado */
+  color: #ccc; /* Color por defecto del texto */
+}
+
+/* Cambiar color al pasar el mouse */
+.nav-item:hover span {
+  text-decoration: underline; /* Efecto al pasar el mouse */
+  color: #ecc900; /* Cambiar el color del texto al pasar el mouse */
+}
+
+/* Color activo */
+.text-pink-500 {
+  color: #ecc900; /* Color amarillo dorado */
+}
+
+/* Filtro amarillo para imágenes activas */
+.active-item img {
+  filter: brightness(0) invert(1) sepia(1) saturate(500%) hue-rotate(45deg); /* Hace la imagen amarilla */
+  border: 2px solid #ecc900; /* Contorno amarillo alrededor de la imagen */
+  border-radius: 50%; /* Para dar un aspecto redondeado al contorno */
+}
+@media (max-width: 500px) {
+  .nav-item img {
+    width: 37px; /* Reducción del tamaño del icono */
+    height: 37px;
+  }
+
+  .nav-item span {
+    font-size: 14px; /* Reducir el tamaño de la fuente */
+  }
+}
+/* Estilos para los elementos de la interfaz */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+}

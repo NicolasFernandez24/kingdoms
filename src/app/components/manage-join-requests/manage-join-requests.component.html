@@ -1,0 +1,53 @@
+<div class="bg-black min-h-screen p-8">
+  <div class="bg-gray-900 p-8 rounded-lg shadow-lg border border-yellow-500">
+    <div class="fixed top-[70px] right-4 bg-gray-700 p-2 rounded-lg shadow-lg flex space-x-2 z-50">
+      <button 
+        (click)="switchLanguage('en')" 
+        class="text-gray-300 hover:text-pink-500 focus:outline-none">
+        <img src="https://cdn-icons-png.flaticon.com/512/555/555526.png" alt="English" class="w-6 h-6 rounded-full">
+      </button>
+      <button 
+        (click)="switchLanguage('es')" 
+        class="text-gray-300 hover:text-pink-500 focus:outline-none">
+        <img src="https://cdn-icons-png.flaticon.com/512/197/197593.png" alt="Español" class="w-6 h-6 rounded-full">
+      </button>
+    </div>
+    <h1 class="text-5xl font-extrabold text-yellow-300 mb-6 text-center">{{ 'manage_join_requests.title' | translate }}</h1>
+
+    <div *ngIf="joinRequests.length > 0; else noRequests">
+      <ul class="space-y-4">
+        <li *ngFor="let request of joinRequests" class="p-6 bg-gray-800 rounded-lg shadow-xl border border-yellow-600">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+            <div>
+              <h2 class="text-3xl font-semibold text-yellow-200">{{ request.user?.username }}</h2>
+              <p class="text-gray-300">💰 <span class="font-bold text-yellow-400">{{ 'manage_join_requests.balance_silver' | translate }}:</span> {{ request.user?.balance_silver }}</p>
+              <p class="text-gray-300">👑 <span class="font-bold text-yellow-400">{{ 'manage_join_requests.balance_royal_gold' | translate }}:</span> {{ request.user?.balance_royal_gold }}</p>
+              <p class="text-gray-300">🏞️ <span class="font-bold text-yellow-400">{{ 'manage_join_requests.land_count' | translate }}:</span> {{ request.landCount }}</p>
+            </div>
+            <div class="flex space-x-4 mt-4 sm:mt-0">
+              <button (click)="acceptRequest(request)" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg">
+                ✔️ {{ 'manage_join_requests.accept' | translate }}
+              </button>
+              <button (click)="rejectRequest(request.id)" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-105">
+                ✖️ {{ 'manage_join_requests.reject' | translate }}
+              </button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <ng-template #noRequests>
+      <div class="text-center py-12">
+        <p class="text-2xl text-gray-400">{{ 'manage_join_requests.no_requests' | translate }}</p>
+      </div>
+    </ng-template>
+
+    <!-- Botón para ir a Alianza -->
+    <div class="mt-8 text-center">
+      <button (click)="navigateToAlliance()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg">
+        ⬅️ {{ 'manage_join_requests.back_to_alliance' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

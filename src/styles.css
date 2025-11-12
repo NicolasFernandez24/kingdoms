@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* styles.css o styles.scss */
+
+  
+  .mat-snack-bar-container.bg-red-500 {
+    background-color: #f44336 !important; /* Rojo para error */
+  }
+  
+  .mat-snack-bar-container.bg-green-500 {
+    background-color: #4caf50 !important; /* Verde para éxito */
+  }
+  
+  .mat-snack-bar-container.text-white {
+    color: #ffffff !important; /* Texto blanco */
+  }
+  
+  /* Asegúrate de que el z-index sea alto */
+  .mat-snack-bar-container {
+    z-index: 10000 !important; /* Asegúrate de que el z-index sea alto */
+  }

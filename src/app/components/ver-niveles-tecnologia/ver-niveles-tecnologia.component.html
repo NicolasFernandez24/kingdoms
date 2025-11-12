@@ -1,0 +1,50 @@
+<div class="p-4">
+  <h2 class="text-2xl font-bold text-gray-800">Niveles de Tecnología</h2>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="mt-4 p-2 bg-red-100 text-red-700 rounded-md">
+    {{ error }}
+  </div>
+
+  <!-- Mensaje de carga -->
+  <div *ngIf="loading" class="mt-4 p-2 bg-gray-100 text-gray-700 rounded-md">
+    Cargando niveles...
+  </div>
+
+  <!-- Tabla de niveles -->
+  <table *ngIf="!loading && niveles.length" class="mt-4 w-full table-auto border border-gray-300">
+    <thead>
+      <tr>
+        <th class="border px-4 py-2">Nivel</th>
+        <th class="border px-4 py-2">Beneficio</th>
+        <th class="border px-4 py-2">Costo de Mejora</th>
+        <th class="border px-4 py-2">Acciones</th> <!-- Nueva columna para acciones -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let nivel of niveles">
+        <td class="border px-4 py-2">{{ nivel.level }}</td>
+        <td class="border px-4 py-2">{{ nivel.benefit *100 }}</td>
+        <td class="border px-4 py-2">{{ nivel.cost }}</td>
+        <td class="border px-4 py-2">
+          <button (click)="onEditLevel(nivel.id)" class="bg-yellow-500 text-white px-2 py-1 rounded">Editar Nivel</button>
+          <button (click)="onDeleteLevel(nivel.id, tecnologiaId)" class="bg-red-500 text-white px-2 py-1 rounded">Eliminar Nivel</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Mensaje cuando no hay niveles -->
+  <div *ngIf="!loading && !niveles.length" class="mt-4 text-gray-700">
+    No se encontraron niveles para esta tecnología.
+  </div>
+
+  <!-- Formulario para agregar o editar un nivel -->
+  <div class="mt-4">
+    <h3 class="text-lg font-bold text-gray-800">{{ editingLevel ? 'Editar Nivel' : 'Agregar Nuevo Nivel' }}</h3>
+    <input [(ngModel)]="newLevel.level" placeholder="Nivel" class="border rounded p-2 mr-2" required />
+    <input [(ngModel)]="newLevel.benefit" placeholder="Beneficio (%)" class="border rounded p-2 mr-2" required />
+    <input [(ngModel)]="newLevel.cost" placeholder="Costo" class="border rounded p-2 mr-2" required />
+    <button (click)="addLevel()" class="bg-green-500 text-white px-4 py-2 rounded">{{ editingLevel ? 'Actualizar Nivel' : 'Agregar Nivel' }}</button>
+  </div>
+</div>

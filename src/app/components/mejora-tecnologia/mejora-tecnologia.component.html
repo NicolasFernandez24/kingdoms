@@ -1,0 +1,13 @@
+<h2 class="text-xl font-bold mb-4 text-center">Mejorar Tecnología</h2>
+<div class="p-4">
+  <p><strong>Tecnología Actual:</strong> {{ data.tecnologiaActual.nombre }}</p>
+  <p><strong>Nivel Actual:</strong> {{ data.tecnologiaActual.niveles[0].level }}</p>
+  <p><strong>Beneficio Actual:</strong> {{ data.tecnologiaActual.beneficioNivel1 }}</p>
+  <p><strong>Próximo Nivel:</strong> {{ data.siguienteNivel.level }}</p>
+  <p><strong>Beneficio Próximo Nivel:</strong> {{ data.siguienteNivel.beneficio }}</p>
+  <p><strong>Costo de Mejora:</strong> {{ data.tecnologiaActual.precio }}</p>
+</div>
+<div class="flex justify-between p-4">
+  <button class="bg-gray-500 text-white font-bold py-2 px-4 rounded hover:bg-gray-600" (click)="onNoClick()">Cancelar</button>
+  <button class="bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-600" (click)="confirmarMejora()">Confirmar Mejora</button>
+</div>

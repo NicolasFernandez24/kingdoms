@@ -1,0 +1,49 @@
+<div class="p-4">
+    <div class="mb-4">
+      <input
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="filterTransactions()"
+        type="text"
+        placeholder="Buscar por usuario"
+        class="p-2 border border-gray-300 rounded"
+      />
+      <select [(ngModel)]="sortOrder" (ngModelChange)="sortTransactions()" class="ml-4 p-2 border border-gray-300 rounded">
+        <option value="asc">Ordenar por fecha (ascendente)</option>
+        <option value="desc">Ordenar por fecha (descendente)</option>
+      </select>
+    </div>
+  
+    <table class="min-w-full bg-white border border-gray-200">
+      <thead>
+        <tr>
+          <th class="p-2 border-b">Usuario</th>
+          <th class="p-2 border-b">Tipo de Transacción</th>
+          <th class="p-2 border-b">Recurso</th>
+          <th class="p-2 border-b">Cantidad</th>
+          <th class="p-2 border-b">Valor Total Silver coin</th>
+          <th class="p-2 border-b">Valor Total Royal gold</th>
+          <th class="p-2 border-b">Antes (Silver coin)</th>
+          <th class="p-2 border-b">Antes (Royal gold)</th>
+          <th class="p-2 border-b">Después (Silver coin)</th>
+          <th class="p-2 border-b">Después (Royal gold)</th>
+          <th class="p-2 border-b">Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let transaction of filteredTransactions">
+          <td class="p-2 border-b">{{ transaction.user.username }}</td>
+          <td class="p-2 border-b">{{ transaction.transaction_type }}</td>
+          <td class="p-2 border-b">{{ transaction.resource.name }}</td>
+          <td class="p-2 border-b">{{ transaction.quantity }}</td>
+          <td class="p-2 border-b">{{ transaction.total_value_silver }}</td>
+          <td class="p-2 border-b">{{ transaction.total_value_royal_gold }}</td>
+          <td class="p-2 border-b">{{ transaction.before_balance_silver }}</td>
+          <td class="p-2 border-b">{{ transaction.before_balance_royal_gold }}</td>
+          <td class="p-2 border-b">{{ transaction.after_balance_silver }}</td>
+          <td class="p-2 border-b">{{ transaction.after_balance_royal_gold }}</td>
+          <td class="p-2 border-b">{{ transaction.created_at | date: 'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

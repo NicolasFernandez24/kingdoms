@@ -1,0 +1,22 @@
+<div class="p-4">
+    <div *ngIf="error" class="p-2 bg-red-100 text-red-700 rounded-md">
+      {{ error }}
+    </div>
+  
+    <form (ngSubmit)="editarTecnologia()">
+      <div class="mb-4">
+        <label for="nombre" class="block text-gray-700">Nombre</label>
+        <input id="nombre" [(ngModel)]="tecnologia.name" name="nombre" type="text" required class="border p-2 w-full"/>
+      </div>
+  
+      <div class="mb-4">
+        <label for="descripcion" class="block text-gray-700">Descripción</label>
+        <textarea id="descripcion" [(ngModel)]="tecnologia.description" name="descripcion" required class="border p-2 w-full"></textarea>
+      </div>
+  
+      <button type="submit" [disabled]="loading" class="px-4 py-2 rounded-lg bg-teal-500 text-white hover:bg-teal-600">
+        {{ loading ? 'Guardando...' : 'Guardar Cambios' }}
+      </button>
+    </form>
+  </div>
+  

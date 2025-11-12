@@ -1,0 +1,212 @@
+<div class="min-h-screen bg-gray-900 text-white py-6 px-2 sm:py-12 sm:px-4">
+  <div class="fixed top-[70px] right-4 bg-gray-700 p-2 rounded-lg shadow-lg flex space-x-2 z-50">
+    <button 
+      (click)="switchLanguage('en')" 
+      class="text-gray-300 hover:text-pink-500 focus:outline-none">
+      <img src="https://cdn-icons-png.flaticon.com/512/555/555526.png" alt="English" class="w-6 h-6 rounded-full">
+    </button>
+    <button 
+    (click)="switchLanguage('es')" 
+    class="text-gray-300 hover:text-pink-500 focus:outline-none">
+    <img src="https://cdn-icons-png.flaticon.com/512/197/197593.png" alt="Español" class="w-6 h-6 rounded-full">
+  </button>
+  </div>
+  <!-- Barra de navegación y usuario -->
+  <div class="navbar flex items-center justify-between mb-4">
+    <div class="user-info flex items-center mb-4">
+      <span class="text-xl font-bold mr-4">{{ user.username }}</span>
+      <div class="flex items-center">
+        <span class="mr-2">{{ user.balance_silver }} Silver Coin</span>
+        <img src="assets/silver.jfif" alt="Silver Coin" class="icon silver-icon w-4 h-4"/>
+        <span class="mx-2">{{ user.balance_royal_gold }} Royal Gold</span>
+        <img src="assets/gold.jfif" alt="Royal Gold" class="icon gold-icon w-4 h-4"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recursos del usuario -->
+  <div class="resources-container flex flex-wrap mb-4">
+    <div *ngFor="let resource of user.resources" class="resource-item flex items-center m-2 bg-gray-700 p-2 rounded">
+      <img [src]="resource.image" alt="{{ resource.name }}" class="resource-image w-8 h-8 mr-1" />
+      <span class="text-sm">{{ resource.name }}: {{ resource.quantity }}</span>
+    </div>
+  </div>
+
+  <div class="bg-gray-900 bg-opacity-70 p-4 sm:p-6 rounded-lg shadow-lg mb-4 sm:mb-8">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-4 sm:mb-0">{{ userAlliance.name }}</h1>
+      <button (click)="goAlliance()" class="bg-gradient-to-r from-green-500 to-green-700 hover:from-green-600 hover:to-green-800 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300">
+        {{ 'go_alliance' | translate }}
+      </button>
+    </div>
+    <p class="text-lg sm:text-xl text-white">
+      {{ 'balance_silver_coins' | translate }}: {{ userAlliance.balance_silver_coin }}
+    </p>
+  </div>
+  
+  <div *ngIf="showSuccessMessage" class="success-message">
+    <p>{{ succesMessage }}</p>
+    <img *ngIf="resourceImage" [src]="resourceImage" alt="Recurso reclamado">
+  </div>
+  
+  <div *ngIf="userAlliance && !isLeader && !isCoLeader">
+    <h3 class="text-lg sm:text-xl font-bold mt-4 text-white">{{ 'alliance_mines' | translate }}</h3>
+    <div class="bg-gray-800 bg-opacity-90 p-4 sm:p-6 rounded-lg shadow-lg">
+      <h2 class="text-2xl sm:text-3xl font-semibold text-white mb-4 sm:mb-6">{{ 'alliance_mines' | translate }}</h2>
+      <div *ngIf="ownedMines.length > 0; else noOwnedMines" class="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div *ngFor="let mine of ownedMines" class="bg-gray-700 text-white p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+          <h3 class="text-xl sm:text-2xl font-semibold mb-2 sm:mb-4">{{ mine.id }} - {{ 'mine' | translate }}</h3>
+          <div class="mb-2">
+            <img [src]="'assets/' + mine.image_mine" alt="Imagen de la Mina" class="w-full h-48 object-cover rounded" *ngIf="mine.image_mine" style="object-fit: contain;" />
+            <span *ngIf="!mine.image_mine" class="text-gray-400">{{ 'no_mine_image' | translate }}</span>
+          </div>
+          <p class="text-gray-300 text-sm sm:text-base">{{ 'production_interval' | translate }}: {{ mine.production_interval_minutes }} {{ 'minutes' | translate }}</p>
+          <p class="text-gray-300 text-sm sm:text-base">{{ 'price' | translate }}: {{ mine.price }} {{ 'silver_coins' | translate }}</p>
+          <ul class="mt-2 sm:mt-4">
+            <li *ngFor="let resource of mine.resources" class="flex items-center text-gray-400 text-sm">
+              <div *ngIf="resource.image" class="mr-2">
+                <img [src]="'assets/' + resource.image" alt="{{ resource.name }}" class="w-8 h-8 object-cover">
+              </div>
+              <span class="font-bold">{{ 'resource' | translate }}:</span> {{ resource.name }} -
+              <span class="font-bold">{{ 'probability' | translate }}:</span> {{ (resource.view_probability) | number }}%
+            </li>
+          </ul>
+  
+          <!-- Loader -->
+          <div *ngIf="isLoading" class="overlay">
+            <div class="loader">
+              <div class="spinner"></div>
+              <p>{{ 'loading' | translate }}</p>
+            </div>
+          </div>
+  
+          <!-- Botón para reclamar recursos pendientes -->
+          <div *ngIf="showClaimResourceButton[mine.id]" class="mt-4 sm:mt-6">
+            <button (click)="claimResources(mine.id)" class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-indigo-600 hover:to-blue-700 text-white font-bold py-2 px-4 rounded-full w-full transition-all duration-300">
+              {{ 'claim_resources' | translate }}
+            </button>
+          </div>
+  
+          <!-- Botón para habilitar la mina -->
+          <div *ngIf="shouldShowEnableButton(mine.id)" class="mt-4 sm:mt-6">
+            <p class="text-gray-300 mb-2 sm:mb-4 text-sm sm:text-base">{{ 'enable_mine_cost' | translate }}: {{ minePrice }} {{ 'royal_gold' | translate }}</p>
+            <button (click)="enableMine(mine.id)" class="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-2 px-4 rounded-full w-full transition-all duration-300">
+              {{ 'enable_mine' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <ng-template #noOwnedMines>
+        <p class="text-center text-gray-300 text-sm sm:text-base">{{ 'no_mines_owned' | translate }}</p>
+      </ng-template>
+    </div>
+  </div>
+  
+
+  <!-- Sección para el líder de la alianza -->
+  <!-- Sección para el líder de la alianza -->
+<div *ngIf="userAlliance && (isLeader || isCoLeader)" class="p-4 sm:p-8 bg-gray-900 bg-opacity-90 rounded-lg shadow-lg">
+  <!-- Minas de la Alianza -->
+  <div class="bg-gray-800 bg-opacity-90 p-4 sm:p-8 rounded-lg shadow-2xl">
+    <!-- Minas en posesión -->
+    <div class="mb-4 sm:mb-8">
+      <h2 class="text-2xl sm:text-3xl font-semibold text-white mb-4 sm:mb-6">{{ 'ALLIANCE_MINES' | translate }}</h2>
+      <div *ngIf="ownedMines.length > 0; else noOwnedMines" class="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div *ngFor="let mine of ownedMines" class="bg-gray-700 text-white p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+          <h3 class="text-xl sm:text-2xl font-semibold mb-2 sm:mb-4">{{ mine.id }} - {{ 'MINE' | translate }}</h3>
+
+          <!-- Mostrar la imagen de la mina -->
+          <div class="mb-2">
+            <img [src]="'assets/' + mine.image_mine" alt="Imagen de la Mina" class="w-full h-48 object-cover rounded" *ngIf="mine.image_mine" style="object-fit: contain;" />
+            <span *ngIf="!mine.image_mine" class="text-gray-400">{{ 'NO_IMAGE' | translate }}</span>
+          </div>
+
+          <p class="text-gray-300 text-sm sm:text-base">{{ 'PRODUCTION_INTERVAL' | translate: { minutes: mine.production_interval_minutes } }}</p>
+          <p class="text-gray-300 text-sm sm:text-base">{{ 'PRICE' | translate: { price: mine.price } }}</p>
+          <ul class="mt-2 sm:mt-4">
+            <li *ngFor="let resource of mine.resources" class="flex items-center text-gray-400 text-sm">
+              <div *ngIf="resource.image" class="mr-2">
+                <img [src]="'assets/' + resource.image" alt="{{ resource.name }}" class="w-6 h-6 object-cover rounded" />
+              </div>
+              <span class="font-bold">{{resource.name}}-</span>
+              <span class="font-bold">{{ 'PROBABILITY' | translate }} : {{resource.view_probability }}%</span>
+            </li>
+          </ul>
+
+          <div *ngIf="isLoading" class="overlay">
+            <div class="loader">
+              <div class="spinner"></div>
+              <p>{{ 'LOADING' | translate }}</p>
+            </div>
+          </div>
+
+          <!-- Botón para reclamar recursos -->
+          <div *ngIf="showClaimResourceButton[mine.id] && !shouldShowEnableButton(mine.id)" class="mt-4 sm:mt-6">
+            <button (click)="claimResources(mine.id)" class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-indigo-600 hover:to-blue-700 text-white font-bold py-2 px-4 rounded-full w-full transition-all duration-300">
+              {{ 'CLAIM_RESOURCES' | translate }}
+            </button>
+          </div>
+          
+          <!-- Botón para habilitar la mina -->
+          <div *ngIf="shouldShowEnableButton(mine.id)" class="mt-4 sm:mt-6">
+            <p class="text-gray-300 mb-2 sm:mb-4 text-sm sm:text-base">{{ 'ENABLE_MINE_COST' | translate: { cost: minePrice } }}</p>
+            <button (click)="enableMine(mine.id)" class="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-2 px-4 rounded-full w-full transition-all duration-300">
+              {{ 'ENABLE_MINE' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <ng-template #noOwnedMines>
+        <p class="text-center text-gray-300 text-sm sm:text-base">{{ 'NO_OWNED_MINES' | translate }}</p>
+      </ng-template>
+    </div>
+
+    <!-- Minas no poseídas -->
+    <h2 class="text-2xl sm:text-3xl font-semibold text-white mb-4 sm:mb-6">{{ 'AVAILABLE_MINES' | translate }}</h2>
+    <div class="mb-4 sm:mb-8">
+      <div *ngIf="message && messageType === 'error'" class="bg-red-500 text-white p-4 rounded-md mb-4">
+        {{ message }}
+      </div>
+      <div *ngIf="unownedMines.length > 0; else noUnownedMines" class="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ng-container *ngFor="let mine of unownedMines">
+          <div *ngIf="mine.mostrar === 1" class="bg-gray-700 text-white p-4 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+            <h3 class="text-xl sm:text-2xl font-semibold mb-2 sm:mb-4">{{ mine.id }} - {{ 'MINE' | translate }}</h3>
+            <!-- Mostrar la imagen de la mina -->
+            <div class="mb-2">
+              <img [src]="'assets/' + mine.image_mine" alt="Imagen de la Mina" class="w-full h-48 object-cover rounded" *ngIf="mine.image_mine" style="object-fit: contain;" />
+              <span *ngIf="!mine.image_mine" class="text-gray-400">{{ 'NO_IMAGE' | translate }}</span>
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base">{{ 'PRODUCTION_INTERVAL' | translate: { minutes: mine.production_interval_minutes } }}</p>
+            <p class="text-gray-300 text-sm sm:text-base">{{ 'PRICE' | translate: { price: mine.price } }}</p>
+            <ul class="mt-2 sm:mt-4">
+              <li *ngFor="let resource of mine.resources" class="flex items-center text-gray-400 text-sm">
+                <div *ngIf="resource.image" class="mr-2">
+                  <img [src]="'assets/' + resource.image" alt="{{ resource.name }}" class="w-8 h-8 object-cover">
+                </div>
+                <span class="font-bold">{{resource.name}}-</span>
+                <span class="font-bold">{{ 'PROBABILITY' | translate }} : {{resource.view_probability }}%</span>
+              </li>
+            </ul>
+            <div *ngIf="isLoading" class="overlay">
+              <div class="loader">
+                <div class="spinner"></div>
+                <p>{{ 'LOADING' | translate }}</p>
+              </div>
+            </div>
+
+            <button (click)="purchaseMine(mine.id)" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-2 px-4 rounded-full w-full transition-all duration-300">
+              {{ 'PURCHASE_MINE' | translate }}
+            </button>
+          </div>
+        </ng-container>
+      </div>
+      <ng-template #noUnownedMines>
+        <p class="text-center text-gray-300 text-sm sm:text-base">{{ 'NO_UNOWNED_MINES' | translate }}</p>
+      </ng-template>
+    </div>
+ 
+
+    
+    </div>
+  </div>
+</div>

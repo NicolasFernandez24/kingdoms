@@ -1,0 +1,39 @@
+<div class="container mx-auto my-4">
+    <h1 class="text-2xl font-bold mb-4">Administrar Soldados</h1>
+    
+    <div class="mb-4">
+      <h2 class="text-xl">{{ editingSoldadoId ? 'Editar Soldado' : 'Crear Nuevo Soldado' }}</h2>
+      <form (submit)="saveSoldado()">
+        <input [(ngModel)]="newSoldado.tipo" name="tipo" placeholder="Tipo" class="border p-2" required />
+        <input [(ngModel)]="newSoldado.fuerza" name="fuerza" placeholder="Fuerza" type="number" class="border p-2" required />
+        <input [(ngModel)]="newSoldado.vida" name="vida" placeholder="Vida" type="number" class="border p-2" required />
+        <input [(ngModel)]="newSoldado.precio" name="precio" placeholder="Precio" type="number" class="border p-2" required />
+        <button type="submit" class="bg-blue-500 text-white p-2">{{ editingSoldadoId ? 'Guardar Soldado' : 'Crear Soldado' }}</button>
+      </form>
+    </div>
+  
+    <h2 class="text-xl mb-2">Lista de Soldados</h2>
+    <table class="min-w-full border border-gray-300">
+      <thead>
+        <tr>
+          <th class="border">Tipo</th>
+          <th class="border">Fuerza</th>
+          <th class="border">Vida</th>
+          <th class="border">Precio</th>
+          <th class="border">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let soldado of soldados">
+          <td class="border">{{ soldado.tipo }}</td>
+          <td class="border">{{ soldado.fuerza }}</td>
+          <td class="border">{{ soldado.vida }}</td>
+          <td class="border">{{ soldado.precio }}</td>
+          <td class="border">
+            <button (click)="editSoldado(soldado.id)" class="bg-yellow-500 text-white p-1">Editar</button>
+            <button (click)="deleteSoldado(soldado.id)" class="bg-red-500 text-white p-1">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+</div>

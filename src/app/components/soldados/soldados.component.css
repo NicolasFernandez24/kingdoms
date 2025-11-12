@@ -1,0 +1,16 @@
+/* File: src/app/admin/soldados/soldados.component.css */
+.container {
+    max-width: 800px;
+    margin: auto;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  th, td {
+    padding: 10px;
+    text-align: left;
+  }
+  

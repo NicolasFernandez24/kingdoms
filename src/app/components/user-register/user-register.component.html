@@ -1,0 +1,56 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-900">
+  <div class="fixed top-[70px] right-4 bg-gray-700 p-2 rounded-lg shadow-lg flex space-x-2 z-50">
+    <button 
+      (click)="switchLanguage('en')" 
+      class="text-gray-300 hover:text-pink-500 focus:outline-none">
+      <img src="https://cdn-icons-png.flaticon.com/512/555/555526.png" alt="English" class="w-6 h-6 rounded-full">
+    </button>
+    <button 
+    (click)="switchLanguage('es')" 
+    class="text-gray-300 hover:text-pink-500 focus:outline-none">
+    <img src="https://cdn-icons-png.flaticon.com/512/197/197593.png" alt="Español" class="w-6 h-6 rounded-full">
+  </button>
+  </div>
+  <div class="bg-gray-800 p-8 rounded-lg shadow-md w-96">
+    <h2 class="text-2xl font-bold text-center text-white mb-6">{{ 'CREATE_ACCOUNT' | translate }}</h2>
+
+    <!-- Mostrar mensaje de error si existe -->
+    <div *ngIf="errorMessage" class="bg-red-600 text-white p-2 mb-4 rounded-md">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onRegister()">
+      <div class="mb-4">
+        <label class="block text-white">{{ 'USERNAMEr' | translate }}</label>
+        <input type="text" [(ngModel)]="username" name="username" class="w-full px-4 py-2 mt-2 bg-gray-700 text-white rounded-md focus:outline-none" required>
+      </div>
+      <div class="mb-4">
+        <label class="block text-white">{{ 'EMAILr' | translate }}</label>
+        <input type="email" [(ngModel)]="email" name="email" class="w-full px-4 py-2 mt-2 bg-gray-700 text-white rounded-md focus:outline-none" required>
+      </div>
+      <div class="mb-4">
+        <label class="block text-white">{{ 'WALLET_METAMASK_BSC' | translate }}</label>
+        <input type="text" [(ngModel)]="walletMetamaskBsc" name="walletMetamaskBsc" class="w-full px-4 py-2 mt-2 bg-gray-700 text-white rounded-md focus:outline-none">
+      </div>
+      <div class="mb-6 relative">
+        <label class="block text-white">{{ 'PASSWORD' | translate }}</label>
+        <div class="relative">
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password" class="w-full px-4 py-2 mt-2 bg-gray-700 text-white rounded-md focus:outline-none pr-10" required>
+          <button type="button" (click)="showPassword = !showPassword" class="absolute inset-y-0 right-0 flex items-center px-3 text-white">
+            <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </button>
+        </div>
+      </div>
+      <div class="mb-6">
+        <label class="block text-white">{{ 'CONFIRM_PASSWORD' | translate }}</label>
+        <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="confirmPassword" name="confirmPassword" class="w-full px-4 py-2 mt-2 bg-gray-700 text-white rounded-md focus:outline-none" required>
+      </div>
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-md">{{ 'REGISTER' | translate }}</button>
+    </form>
+    <p class="text-center text-white mt-4">
+      {{ 'ALREADY_HAVE_ACCOUNT' | translate }} <a routerLink="/login" class="text-blue-500 hover:underline">{{ 'LOGIN_HERE' | translate }}</a>
+    </p>
+  </div>
+</div>
+
+<app-success-modal [visible]="showSuccessModal" [message]="'Account created successfully!'" (close)="showSuccessModal = false"></app-success-modal>

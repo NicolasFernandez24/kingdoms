@@ -1,0 +1,110 @@
+<div class="container mx-auto p-4">
+    <h1 class="text-2xl font-bold mb-4">Minas de Alianzas</h1>
+  
+    <button (click)="openCreateModal()" class="btn btn-primary mb-4">Crear Nueva Mina</button>
+  
+    <!-- Tabla de minas de alianzas -->
+    <table class="min-w-full bg-white border border-gray-300 rounded-lg">
+      <thead>
+        <tr>
+          <th class="py-2 px-4 border-b">ID</th>
+          <th class="py-2 px-4 border-b">Imagen</th> <!-- Nueva columna para la imagen -->
+          <th class="py-2 px-4 border-b">Intervalo de Producción (min)</th>
+          <th class="py-2 px-4 border-b">Precio</th>
+          <th class="py-2 px-4 border-b">Recursos</th>
+          <th class="py-2 px-4 border-b">Activa</th>
+          <th class="py-2 px-4 border-b">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mine of mines">
+          <td class="py-2 px-4 border-b">{{ mine.id }}</td>
+          
+          <!-- Mostrar la imagen de la mina -->
+          <td class="py-2 px-4 border-b">
+            <img [src]="mine.image_mine" alt="Imagen de la Mina" class="h-16 w-16 object-cover" *ngIf="mine.image_mine" />
+            <span *ngIf="!mine.image_mine">No hay imagen</span>
+          </td>
+          
+          <td class="py-2 px-4 border-b">{{ mine.production_interval_minutes }}</td>
+          <td class="py-2 px-4 border-b">{{ mine.price | currency }}</td>
+          <td class="py-2 px-4 border-b">
+            <ul>
+              <li *ngFor="let resource of mine.resources">
+                Recurso ID: {{ resource.resource_id }}, Probabilidad: {{ resource.probability }}
+                Recurso ID: {{ resource.resource_id }}, Probabilidad visualizada: {{ resource.view_probability }}
+              </li>
+            </ul>
+          </td>
+          <td class="py-2 px-4 border-b">{{ mine.mostrar ? 'Sí' : 'No' }}</td>
+          <td class="py-2 px-4 border-b">
+            <button (click)="openEditModal(mine)" class="btn btn-secondary">Editar</button>
+            <button (click)="deleteMine(mine.id)" class="btn btn-danger">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Modal para crear/editar mina de alianza -->
+    <div *ngIf="showModal" class="fixed inset-0 flex items-center justify-center z-50">
+      <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+        <h2 class="text-xl font-bold mb-4">{{ isEditMode ? 'Editar Mina de Alianza' : 'Crear Mina de Alianza' }}</h2>
+    
+        <form (ngSubmit)="onSubmit()">
+          <div class="mb-4">
+            <label class="block text-gray-700">Intervalo de Producción (min)</label>
+            <input [(ngModel)]="currentMine.production_interval_minutes" name="production_interval_minutes" type="number" class="form-input mt-1 block w-full" required />
+          </div>
+          <div class="mb-4">
+            <label class="block text-gray-700">Precio</label>
+            <input [(ngModel)]="currentMine.price" name="price" type="number" class="form-input mt-1 block w-full" required />
+          </div>
+            <!-- Campo para cargar la imagen -->
+            <div class="mb-4">
+              <label class="block text-gray-700">Imagen de la Mina</label>
+              <input type="file" (change)="onFileSelected($event)" class="form-input mt-1 block w-full" />
+            </div>
+          <div class="mb-4">
+            <label class="block text-gray-700">Recursos</label>
+            <div class="flex flex-col">
+              <div *ngFor="let resource of currentMine.resources; let i = index" class="flex items-center mb-2">
+                <!-- Campo de probability -->
+                <input [(ngModel)]="resource.probability" name="probability{{i}}" type="number" min="0" max="100" class="form-input mt-1 block w-24" required />
+                <span class="ml-2">Recurso ID: {{ resource.resource_id }}</span>
+                
+                <!-- Nuevo campo para view_probability -->
+                <input [(ngModel)]="resource.view_probability" name="viewProbability{{i}}" type="number" min="0" max="100" class="form-input mt-1 block w-24 ml-4" placeholder="View Probabilidad" required />
+    
+                <button (click)="removeResource(i)" class="btn btn-danger ml-2" type="button">Eliminar</button>
+              </div>
+            </div>
+            <button (click)="openResourceSelector()" type="button" class="btn btn-primary">Seleccionar Recursos</button>
+          </div>
+          <div class="mb-4">
+            <label class="block text-gray-700">Activa</label>
+            <input [(ngModel)]="currentMine.mostrar" name="mostrar" type="checkbox" class="form-checkbox mt-1" />
+          </div>
+          <button type="submit" class="btn btn-primary">{{ isEditMode ? 'Actualizar' : 'Crear' }}</button>
+          <button (click)="closeModal()" type="button" class="btn btn-secondary ml-2">Cancelar</button>
+        </form>
+      </div>
+    </div>
+    
+    
+    <!-- Modal para seleccionar recursos -->
+    <div *ngIf="showResourceModal" class="fixed inset-0 flex items-center justify-center z-50">
+      <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+        <h2 class="text-xl font-bold mb-4">Seleccionar Recursos</h2>
+        <div class="mb-4">
+          <label class="block text-gray-700">Recursos Disponibles</label>
+          <div *ngFor="let resource of resources">
+            <input type="checkbox" [checked]="isResourceSelected(resource.id)" (change)="toggleResource(resource)" />
+            <span class="ml-2">ID: {{ resource.id }}, Nombre: {{ resource.name }}</span>
+          </div>
+        </div>
+        <button (click)="addSelectedResources()" class="btn btn-primary">Agregar Recursos Seleccionados</button>
+        <button (click)="closeResourceModal()" class="btn btn-secondary ml-2">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  

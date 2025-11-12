@@ -1,0 +1,44 @@
+<div *ngIf="isLoading" class="text-center text-gray-500">Cargando...</div>
+<div *ngIf="error" class="text-center text-red-500">{{ error }}</div>
+
+<div class="mb-4">
+  <label for="usernameFilter" class="block text-gray-600">Filtrar por nombre de usuario:</label>
+  <input 
+    id="usernameFilter" 
+    type="text" 
+    [(ngModel)]="usernameFilter" 
+    class="w-full px-4 py-2 border rounded-md focus:outline-none" 
+    placeholder="Ingrese el nombre de usuario"
+  />
+</div>
+
+<table *ngIf="!isLoading && !error" class="min-w-full bg-white border border-gray-200 rounded-lg shadow-lg">
+  <thead class="bg-gray-200 text-gray-600">
+    <tr>
+      <th class="px-4 py-2 text-left">Usuario</th>
+      <th class="px-4 py-2 text-left">Nombre del Recurso</th>
+      <th class="px-4 py-2 text-left">Cantidad Vendida</th>
+      <th class="px-4 py-2 text-left">Precio en Silver Coin</th>
+      <th class="px-4 py-2 text-left">Precio en Royal Gold</th>
+      <th class="px-4 py-2 text-left">Saldo Anterior (Silver Coin)</th>
+      <th class="px-4 py-2 text-left">Saldo Posterior (Silver Coin)</th>
+      <th class="px-4 py-2 text-left">Saldo Anterior (Royal Gold)</th>
+      <th class="px-4 py-2 text-left">Saldo Posterior (Royal Gold)</th>
+      <th class="px-4 py-2 text-left">Fecha de Venta</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let sale of filteredSales()" class="border-t">
+      <td class="px-4 py-2">{{ users[sale.user_id]?.username || 'Desconocido' }}</td>
+      <td class="px-4 py-2">{{ resources[sale.resource_id]?.name || 'Desconocido' }}</td>
+      <td class="px-4 py-2">{{ sale.quantity_sold }}</td>
+      <td class="px-4 py-2">{{ sale.value_silver }}</td>
+      <td class="px-4 py-2">{{ sale.value_royal_gold }}</td>
+      <td class="px-4 py-2">{{ sale.before_balance_silver }}</td>
+      <td class="px-4 py-2">{{ sale.after_balance_silver }}</td>
+      <td class="px-4 py-2">{{ sale.before_balance_royal_gold }}</td>
+      <td class="px-4 py-2">{{ sale.after_balance_royal_gold }}</td>
+      <td class="px-4 py-2">{{ sale.sale_date | date:'short' }}</td>
+    </tr>
+  </tbody>
+</table>

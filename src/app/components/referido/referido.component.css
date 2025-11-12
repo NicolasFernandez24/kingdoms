@@ -1,0 +1,156 @@
+.bottom-nav {
+    height: 80px; /* Altura de la barra de navegación */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.4);
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    background-color: #333; /* Color de fondo gris oscuro */
+    display: flex; /* Asegurarse de que sea flexible */
+    justify-content: center; /* Centrar contenido horizontalmente */
+    align-items: center; /* Centrar contenido verticalmente */
+  }
+  
+  /* Estilo de los botones */
+  .nav-item {
+    text-align: center;
+    color: #ccc;
+    transition: transform 0.2s, color 0.3s;
+    padding: 10px; /* Aumentar padding para más espacio alrededor del texto */
+    border-radius: 10px; /* Redondeado para diferenciar cada botón */
+    margin: 0 5px; /* Espacio entre los botones */
+  }
+  
+  .nav-item:hover {
+    transform: scale(1.1); /* Efecto al pasar el mouse */
+  }
+  
+  /* Imágenes más grandes */
+  .nav-item img {
+    width: 45px; /* Tamaño del icono */
+    height: 45px; /* Tamaño del icono cuadrado */
+    margin-bottom: 0.5rem; /* Espaciado debajo de la imagen */
+  }
+  
+  /* Texto sin subrayado y con mejor estilo */
+  .nav-item span {
+    font-size: 15px; /* Tamaño de fuente más pequeño */
+    font-weight: 500; /* Mantener negrita si es necesario */
+    border-bottom: none; /* Asegurarte de que no haya borde inferior */
+    text-decoration: none; /* Eliminar cualquier subrayado */
+    color: #ccc; /* Color por defecto del texto */
+  }
+  .bg-red-600 {
+    max-width: 600px; /* Ancho máximo del formulario */
+    margin: 0 auto; /* Centramos horizontalmente */
+    padding: 20px; /* Espaciado interno */
+  }
+  
+  .bg-gray-800 {
+    padding: 20px; /* Espaciado interno */
+  }
+  
+  @media (max-width: 600px) {
+    .bg-red-600 {
+      width: 90%; /* Ocupa el 90% del ancho en pantallas pequeñas */
+    }
+  }
+  
+  /* Cambiar color al pasar el mouse */
+  .nav-item:hover span {
+    text-decoration: underline; /* Efecto al pasar el mouse */
+    color: #ecc900; /* Cambiar el color del texto al pasar el mouse */
+  }
+  
+  /* Color activo */
+  .text-pink-500 {
+    color: #ecc900; /* Color amarillo dorado */
+  }
+  
+  /* Filtro amarillo para imágenes activas */
+  .active-item img {
+    filter: brightness(0) invert(1) sepia(1) saturate(500%) hue-rotate(45deg);
+    border: 2px solid #ecc900;
+    border-radius: 50%;
+    width: 45px; /* Asegúrate de que el ancho sea igual al alto */
+    height: 45px;
+    box-sizing: border-box; /* Incluye el borde en las dimensiones totales */
+  }
+  
+  @media (max-width: 500px) {
+    .nav-item img {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%; /* Mantén el redondeado completo en pantallas pequeñas */
+    }
+    
+    .nav-item span {
+      font-size: 14px;
+    }
+  }
+  .recompensas-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .recompensa-section h3 {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+  
+  .recompensa-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #333;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .recompensa-item:hover {
+    background-color: #444;
+  }
+  
+  .recompensa-item img {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+  }
+  
+  .btn-reclamar {
+    background-color: #2d9d78;
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn-reclamar:hover {
+    background-color: #27b572;
+  }
+  
+  .divider {
+    border-top: 1px solid #666;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .referido-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem; /* Ajusta el padding según sea necesario */
+  }
+  
+  .referido-item span {
+    flex: 1; /* Permite que el nombre ocupe el espacio disponible */
+  }
+  
+  .referido-item p {
+    margin-left: 1rem; /* Añade un margen a la izquierda para separar el grado */
+  }
+  

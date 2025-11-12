@@ -1,0 +1,39 @@
+.success-message img {
+    width: 100px; /* Ajusta el tamaño según tu preferencia */
+    height: auto; /* Mantiene la proporción de la imagen */
+  }
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semi-transparente */
+    z-index: 999; /* Asegúrate de que esté encima de otros elementos */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centrar el contenido vertical y horizontalmente */
+  }
+  
+  .loader {
+  
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center; /* Centrar el texto */
+  }
+  
+  .spinner {
+    border: 8px solid rgba(0, 123, 255, 0.3); /* Color de fondo */
+    border-top: 8px solid #007bff; /* Color del spinner */
+    border-radius: 50%;
+    width: 50px; /* Tamaño del spinner */
+    height: 50px; /* Tamaño del spinner */
+    animation: spin 1s linear infinite; /* Animación de giro */
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  

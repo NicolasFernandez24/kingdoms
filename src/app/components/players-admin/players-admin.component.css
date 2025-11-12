@@ -1,0 +1,10 @@
+/* Estilos adicionales para el diálogo */
+.fixed {
+    transition: transform 0.3s ease-out;
+  }
+  
+  .overflow-hidden {
+    overflow: hidden; /* Evita el desbordamiento en el contenedor principal */
+  }
+
+  

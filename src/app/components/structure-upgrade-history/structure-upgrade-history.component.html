@@ -1,0 +1,31 @@
+<div class="p-4">
+    <h2 class="text-2xl font-semibold mb-4">Historial de Mejora de Estructuras</h2>
+  
+    <input type="text" [(ngModel)]="filterInput" (input)="filterUpgrades()" placeholder="Buscar por usuario o tipo de estructura" class="border rounded p-2" />
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white border border-gray-200">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-2 px-4 border-b"> Usuario</th>
+            <th class="py-2 px-4 border-b">Estructura</th>
+            <th class="py-2 px-4 border-b">Costo Mejora</th>
+            <th class="py-2 px-4 border-b">Saldo Antes</th>
+            <th class="py-2 px-4 border-b">Saldo Después</th>
+            <th class="py-2 px-4 border-b">Fecha Mejora</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let upgrade of filteredUpgrades" class="hover:bg-gray-50">
+            <td class="py-2 px-4 border-b text-center">{{ upgrade.username }}</td>
+            <td class="py-2 px-4 border-b text-center">{{ upgrade.structure_type }}</td>
+            <td class="py-2 px-4 border-b text-center">{{ upgrade.upgrade_cost | currency }}</td>
+            <td class="py-2 px-4 border-b text-center">{{ upgrade.balance_before | currency }}</td>
+            <td class="py-2 px-4 border-b text-center">{{ upgrade.balance_after | currency }}</td>
+            <td class="py-2 px-4 border-b text-center">{{ upgrade.upgrade_date | date:'medium' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

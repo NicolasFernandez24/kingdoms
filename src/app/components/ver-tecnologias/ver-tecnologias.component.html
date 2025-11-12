@@ -1,0 +1,50 @@
+<div>
+    <h3 class="text-xl font-bold text-gray-700">Tecnologías</h3>
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Nombre
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Descripción
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Niveles
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Acciones
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <tr *ngFor="let tecnologia of tecnologias">
+          <td class="px-6 py-4 whitespace-nowrap">
+            {{ tecnologia.name }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap">
+            {{ tecnologia.description }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <ul>
+              <li *ngFor="let level of tecnologia.levels">
+                Nivel {{ level.level }}: {{ level.benefit *100 }}
+              </li>
+            </ul>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+            <button (click)="onlevel(tecnologia.id)" class="text-green-600 hover:text-blue-900">
+              Ver Niveles
+            </button>
+            <button (click)="onEdit(tecnologia.id)" class="text-blue-600 hover:text-blue-900 ml-4 ">
+              Editar
+            </button>
+            <button (click)="onDelete(tecnologia.id)" class="text-red-600 hover:text-red-900 ml-4">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

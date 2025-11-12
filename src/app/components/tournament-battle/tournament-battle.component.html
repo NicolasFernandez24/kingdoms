@@ -1,0 +1,232 @@
+
+<div class="w-screen min-h-screen bg-gray-900 p-4">
+<div class="top-nav fixed top-0 left-0 w-full bg-[#333] p-1 md:p-2 flex z-50 rounded-b-lg justify-between shadow-lg mb-20">
+  <!-- Botón de Tutorial -->
+  <a (click)="goToTutorial()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+    <i class="fas fa-book h-4 w-4 md:h-6 md:w-6"></i>
+    <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">Tutorial</span>
+  </a>
+
+  <!-- Botón de Comprar Gold -->
+  <a (click)="goToComprarGold()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+    <i class="fas fa-coins h-4 w-4 md:h-6 md:w-6"></i>
+    <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">Comprar GOLD</span>
+  </a>
+
+  <!-- Botón de Ranking -->
+  <a (click)="goToRanking(); setCurrentSection('ranking')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'ranking'}">
+    <i class="fas fa-chart-bar h-4 w-4 md:h-6 md:w-6"></i>
+    <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">Ranking</span>
+  </a>
+
+  <!-- Botón de Torneo -->
+  <a (click)="goToTournament(); setCurrentSection('torneo')" 
+  class="nav-item flex flex-col items-center transition duration-200" 
+  [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable, 'active-item': currentSection === 'torneo'}">
+ <i class="fas fa-trophy h-4 w-4 md:h-6 md:w-6" 
+    [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}"></i>
+ <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold" 
+       [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}">
+   Torneo
+ </span>
+</a>
+
+  <!-- Botón de Logout -->
+  <a (click)="logout()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+    <i class="fas fa-sign-out-alt h-4 w-4 md:h-6 md:w-6"></i>
+    <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">Logout</span>
+  </a>
+</div>
+<div class="user-info flex flex-col items-center mb-4 mt-24">
+  <!-- Nombre del usuario centrado y más grande -->
+  <span class="text-4xl font-semibold mb-2 text-white">{{ user.username }}</span>
+</div>
+<!-- Información del usuario -->
+<div class="navbar flex flex-col md:flex-row items-center justify-between mb-4 bg-gray-800 p-4 rounded-lg shadow-md border border-gray-700 ">
+ 
+<div class="user-info flex flex-col md:flex-row items-center mb-4 md:mb-0">
+  <div class="flex flex-col md:flex-row items-center justify-between mb-4 md:mb-0 w-full">
+    <!-- Silver Coin Balance -->
+    <div class="flex items-center space-x-2 flex-grow mb-2"> <!-- Agregado flex-grow y margen a la izquierda -->
+      <img src="assets/gold.jfif" alt="Royal Gold" class="w-8 h-8 rounded-full border-2 border-yellow-400" />
+      <span class="text-yellow-300 text-lg font-medium whitespace-nowrap">{{ user.balance_royal_gold }} Royal Gold</span> 
+    </div>
+
+    <div class="flex items-center space-x-2 flex-grow ml-5"> <!-- Agregado flex-grow -->
+      <img src="assets/silver.jfif" alt="Silver Coin" class="w-8 h-8 rounded-full border-2 border-gray-400" />
+      <span class="text-gray-200 text-lg font-medium whitespace-nowrap">{{ user.balance_silver }} Silver Coin</span>
+    </div>
+    <!-- Royal Gold Balance con margen a la izquierda -->
+   
+  </div>
+</div>
+<!-- Recursos del usuario -->
+<div class="resources-container grid grid-cols-2 md:grid-cols-3 gap-2 mt-4 md:mt-0">
+  <div *ngFor="let resource of user.resources" class="resource-item flex items-center justify-start m-2 bg-gray-700 p-2 rounded hover:shadow-lg transition-shadow duration-300">
+    <img [src]="resource.image" alt="{{ resource.name }}" class="resource-image w-8 h-8 mr-2 rounded" />
+    <span class="text-sm text-gray-200">{{ resource.name }}: {{ resource.quantity }}</span>
+  </div>
+</div>
+</div>
+
+<div class="tournament-container bg-gray-900 text-white py-8 px-4 rounded-lg shadow-lg">
+  <div class="bracket flex justify-around flex-wrap">
+    <!-- Rondas -->
+    <div *ngFor="let round of stages; let roundIndex = index" class="round w-full md:w-1/4 px-2">
+      <h2 class="text-lg font-bold text-center mb-6 text-yellow-400 underline">
+        Ronda {{ roundIndex + 1 }}
+      </h2>
+      
+      <div *ngFor="let match of round" class="match relative mb-12">
+        <!-- Línea hacia la siguiente ronda -->
+        <div *ngIf="roundIndex < stages.length - 1" class="line-to-next"></div>
+
+        <!-- Participante 1 -->
+        <div
+          class="participant bg-gradient-to-r from-purple-500 to-indigo-500 text-white p-4 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+          [class.eliminated]="match.participant1?.eliminated"
+          [ngClass]="{'eliminated-cross': match.participant1?.eliminated}"
+        >
+          <p class="text-base font-semibold flex items-center justify-center gap-2">
+            <span>⚔️</span>{{ match.participant1?.username || 'Descanso' }}
+          </p>
+        </div>
+
+        <div class="vs text-center text-2xl font-bold text-yellow-400 my-4">VS</div>
+
+        <!-- Participante 2 -->
+        <div
+          class="participant bg-gradient-to-r from-purple-500 to-indigo-500 text-white p-4 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
+          [class.eliminated]="match.participant2?.eliminated"
+          [ngClass]="{'eliminated-cross': match.participant2?.eliminated}"
+        >
+          <p class="text-base font-semibold flex items-center justify-center gap-2">
+            <span>⚔️</span>{{ match.participant2?.username || 'Descanso' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ganador final -->
+  <div
+    class="final-winner flex flex-col items-center mt-8 py-6 px-8 bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-lg shadow-2xl animate-pulse"
+    *ngIf="allMatchesHaveWinner && stages[stages.length - 1][0].winner"
+  >
+    <h2 class="text-3xl font-bold text-gray-900 mb-6">¡Felicidades al ganador final!</h2>
+    <div class="winner-details flex flex-col items-center">
+      <span class="text-7xl text-yellow-200 animate-bounce">🏆</span>
+      <p class="text-2xl font-extrabold text-white mt-4">
+        {{ stages[stages.length - 1][0].winner?.username }}
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<div class="p-4">
+  <button
+    class="bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white px-6 py-3 rounded-lg shadow-lg hover:scale-105 transition transform duration-300"
+    (click)="showUserBattles()"
+  >
+    <i class="fas fa-shield-alt mr-2"></i> Mostrar Detalles de Mis Batallas
+  </button>
+
+  <div *ngIf="userBattlesDetails.length > 0" class="mt-8">
+    <h2 class="text-2xl font-extrabold mb-6 text-center text-blue-700">
+      <i class="fas fa-trophy mr-2"></i> Detalles de tus Batallas
+    </h2>
+    
+    <div *ngFor="let battle of userBattlesDetails" class="mb-10 p-6 rounded-lg shadow-xl bg-gradient-to-br from-gray-100 via-white to-gray-200">
+      <h3 class="font-semibold text-xl text-purple-700 mb-4">
+       
+        <span class="text-blue-700">{{ battle.participant1.username }}</span> 
+        vs 
+        <span class="text-red-700">{{ battle.participant2.username }}</span>
+      </h3>
+
+      <div class="overflow-x-auto">
+        <table class="table-auto w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-gray-300 text-gray-800">
+              <th class="border px-4 py-2">Tipo Atacante</th>
+              <th class="border px-4 py-2">Tipo Defensor</th>
+              <th class="border px-4 py-2">Vida Inicial</th>
+              <th class="border px-4 py-2">Fuerza</th>
+           
+              <th class="border px-4 py-2">Pérdidas</th>
+              <th class="border px-4 py-2">Vida Restante</th>
+              <th class="border px-4 py-2">Soldados Restantes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let detalle of battle.detalles"
+              class="hover:bg-gray-100 transition duration-300"
+            >
+              <td class="border px-4 py-2 text-center">
+                <i [ngClass]="getSoldierIcon(detalle.tipoAtacante)" class="mr-2"></i>
+                {{ detalle.tipoAtacante }}
+              </td>
+              <td class="border px-4 py-2 text-center">
+                <i [ngClass]="getSoldierIcon(detalle.tipoDefensor)" class="mr-2"></i>
+                {{ detalle.tipoDefensor }}
+              </td>
+              <td class="border px-4 py-2 text-center">
+                {{ detalle.vidaInicial1 }} vs {{ detalle.vidaInicial2 }}
+              </td>
+              <td class="border px-4 py-2 text-center">
+                {{ detalle.fuerzaTotal1 }} vs {{ detalle.fuerzaTotal2 }}
+              </td>
+          
+              <td class="border px-4 py-2 text-center">
+                {{ detalle.perdidos1 }} / {{ detalle.perdidos2 }}
+              </td>
+              <td class="border px-4 py-2 text-center">
+                {{ detalle.vidaRestante1 }} vs {{ detalle.vidaRestante2 }}
+              </td>
+              <td class="border px-4 py-2 text-center">
+                {{ detalle.restantes1 }} vs {{ detalle.restantes2 }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-6 font-bold text-green-600 text-lg">
+        <i class="fas fa-crown mr-2"></i> Ganador: {{ battle.winner }}
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav fixed bottom-0 left-1/2 transform -translate-x-1/2 bg-gray-800 p-2 flex z-50 rounded-t-lg space-x-4 mt-32">
+  <a routerLink="/home" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'home'}" (click)="setCurrentSection('home')">
+      <img src="assets/images/casa.png" alt="Home" class="w-10 h-10 mb-1" />
+      <span class="text-l font-semibold">Home</span>
+  </a>
+  <a *ngIf="hasPortLand" (click)="sellResources(); setCurrentSection('vender')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'vender'}">
+      <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+      <span class="text-s font-semibold">Vender</span>
+  </a>
+  <a *ngIf="!hasPortLand" class="nav-item flex flex-col items-center text-gray-300 opacity-50 cursor-not-allowed" (click)="setCurrentSection('vender')">
+      <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+      <span class="text-s font-semibold">Vender</span>
+  </a>
+  <a (click)="goToAlliances(); setCurrentSection('alianza')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'alianza'}">
+      <img src="assets/images/alianza.png" alt="Alianza" class="w-10 h-10 mb-1" />
+      <span class="text-s font-semibold">Alianza</span>
+  </a>
+  <a (click)="goToCuartel(); setCurrentSection('cuartel')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'cuartel'}">
+      <img src="assets/images/cuartel.png" alt="Cuartel" class="w-10 h-10 mb-1" />
+      <span class="text-s font-semibold">Cuartel</span>
+  </a>
+  <a routerLink="/user-edit" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'perfil'}" (click)="setCurrentSection('perfil')">
+      <img src="assets/images/perfil.png" alt="Perfil" class="w-10 h-10 mb-1" />
+      <span class="text-s font-semibold">Perfil</span>
+  </a>
+</div>
+
+
+
+</div>

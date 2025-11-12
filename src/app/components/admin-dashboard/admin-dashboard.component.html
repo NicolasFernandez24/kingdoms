@@ -1,0 +1,471 @@
+<div class="flex h-screen">
+
+
+
+<!-- Barra lateral -->
+<div class="w-72 bg-gray-800 text-white flex-shrink-0 h-screen shadow-lg rounded-lg overflow-y-auto">
+  <ul class="space-y-4 p-6">
+      <li (click)="setActiveSection('habilitar')" 
+          [class.bg-teal-500]="activeSection === 'habilitar'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Habilitar
+      </li>
+      <li (click)="setActiveSection('torneos')" 
+      [class.bg-teal-500]="activeSection === 'torneos'" 
+      class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+      Torneos
+  </li>
+      <li (click)="setActiveSection('historial')" 
+          [class.bg-teal-500]="activeSection === 'historial'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Historial
+      </li>
+      <li (click)="setActiveSection('usuarios')" 
+          [class.bg-teal-500]="activeSection === 'usuarios'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Usuarios
+      </li>
+      <li (click)="setActiveSection('lands')" 
+          [class.bg-teal-500]="activeSection === 'lands'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Lands
+      </li>
+      <li (click)="setActiveSection('soldados')" 
+          [class.bg-teal-500]="activeSection === 'soldados'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Soldados
+      </li>
+      <li (click)="setActiveSection('recompensa referidos')" 
+      [class.bg-teal-500]="activeSection === 'recompensa referidos'" 
+      class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+      Recompensa Referidos
+  </li>
+      
+      <li (click)="setActiveSection('tecnologia_combate')" 
+          [class.bg-teal-500]="activeSection === 'tecnologia_combate'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Tecnología de Combate
+      </li>
+      <li (click)="setActiveSection('alianzas')" 
+          [class.bg-teal-500]="activeSection === 'alianzas'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Alianzas
+      </li>
+      <li (click)="setActiveSection('minas_alianzas')" 
+          [class.bg-teal-500]="activeSection === 'minas_alianzas'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Minas de Alianzas
+      </li>
+      <li (click)="setActiveSection('tecnologias')" 
+          [class.bg-teal-500]="activeSection === 'tecnologias'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Tecnologías
+      </li>
+      <li (click)="setActiveSection('recursos')" 
+          [class.bg-teal-500]="activeSection === 'recursos'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Recursos
+      </li>
+      <li (click)="setActiveSection('minas')" 
+          [class.bg-teal-500]="activeSection === 'minas'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Minas
+      </li>
+      <li (click)="setActiveSection('game_settings')" 
+          [class.bg-teal-500]="activeSection === 'game_settings'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Configuración del Juego
+      </li>
+      <li (click)="setActiveSection('estructuras')" 
+          [class.bg-teal-500]="activeSection === 'estructuras'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Estructuras
+      </li>
+      <li (click)="setActiveSection('retiros')" 
+          [class.bg-teal-500]="activeSection === 'retiros'" 
+          class="p-4 cursor-pointer rounded-lg bg-gray-700 hover:bg-teal-600 transition duration-300 ease-in-out">
+          Retiros
+      </li>
+  </ul>
+</div>
+
+  
+    <div class="flex-1 flex flex-col">
+      <!-- Barra superior con el botón de Logout -->
+      <div class="flex justify-end p-4 bg-gray-100">
+        <button (click)="logout()" class="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700">
+          Logout
+        </button>
+      </div>
+
+      <div *ngIf="activeSection === 'habilitar'" class="p-6 bg-white rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Habilitar/Deshabilitar</h2>
+        
+        <div class="space-y-6">
+
+          <div class="flex items-center justify-between p-4 bg-gray-100 rounded-lg shadow-sm transition-transform transform hover:scale-105">
+            <span class="text-lg font-medium text-gray-700">Vender Recursos</span>
+            <button (click)="toggleOption('recursos')"
+                    [class.bg-green-500]="isrecursosEnabled"
+                    [class.bg-red-500]="!isrecursosEnabled"
+                    class="px-4 py-2 text-white font-semibold rounded-lg transition-colors duration-300">
+              {{ isrecursosEnabled ? 'Deshabilitar' : 'Habilitar' }}
+            </button>
+          </div>
+          <!-- Opción Alianza -->
+           
+          <div class="flex items-center justify-between p-4 bg-gray-100 rounded-lg shadow-sm transition-transform transform hover:scale-105">
+            <span class="text-lg font-medium text-gray-700">Alianza</span>
+            <button (click)="toggleOption('alianza')"
+                    [class.bg-green-500]="isAlianzaEnabled"
+                    [class.bg-red-500]="!isAlianzaEnabled"
+                    class="px-4 py-2 text-white font-semibold rounded-lg transition-colors duration-300">
+              {{ isAlianzaEnabled ? 'Deshabilitar' : 'Habilitar' }}
+            </button>
+          </div>
+          
+          <!-- Opción Mina de Alianzas -->
+          <div class="flex items-center justify-between p-4 bg-gray-100 rounded-lg shadow-sm transition-transform transform hover:scale-105">
+            <span class="text-lg font-medium text-gray-700">Mina de Alianzas</span>
+            <button (click)="toggleOption('minas')"
+                    [class.bg-green-500]="isMinaAlianzasEnabled"
+                    [class.bg-red-500]="!isMinaAlianzasEnabled"
+                    class="px-4 py-2 text-white font-semibold rounded-lg transition-colors duration-300">
+              {{ isMinaAlianzasEnabled ? 'Deshabilitar' : 'Habilitar' }}
+            </button>
+          </div>
+          
+          <!-- Opción Tecnologías -->
+          <div class="flex items-center justify-between p-4 bg-gray-100 rounded-lg shadow-sm transition-transform transform hover:scale-105">
+            <span class="text-lg font-medium text-gray-700">Tecnologías</span>
+            <button (click)="toggleOption('tecnologias')"
+                    [class.bg-green-500]="isTecnologiasEnabled"
+                    [class.bg-red-500]="!isTecnologiasEnabled"
+                    class="px-4 py-2 text-white font-semibold rounded-lg transition-colors duration-300">
+              {{ isTecnologiasEnabled ? 'Deshabilitar' : 'Habilitar' }}
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div *ngIf="activeSection === 'torneos'">
+        <h2 class="text-2xl font-bold text-gray-800">Torneos</h2>
+        <app-tournament-admin></app-tournament-admin>
+      </div>
+    <!-- Contenido principal -->
+<div *ngIf="activeSection === 'historial'">
+  <h2 class="text-2xl font-bold text-gray-800">Historial</h2>
+
+  <!-- Navbar del historial -->
+  <div class="flex space-x-4 mt-4">
+    <button (click)="setActiveHistorial('jugadores')"
+            [class.bg-teal-500]="activeHistorial === 'jugadores'"
+            class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+      Jugadores
+    </button>
+
+    <button (click)="setActiveHistorial('ventas')"
+            [class.bg-teal-500]="activeHistorial === 'ventas'"
+            class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+      Ventas
+    </button>
+    <button (click)="setActiveHistorial('referidos')"
+    [class.bg-teal-500]="activeHistorial === 'referidos'"
+    class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+Referidos
+</button>
+<button (click)="setActiveHistorial('reclamos')"
+[class.bg-teal-500]="activeHistorial === 'reclamos'"
+class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+Reclamos Referidos
+</button>
+    <button (click)="setActiveHistorial('reparaciones')"
+            [class.bg-teal-500]="activeHistorial === 'reparaciones'"
+            class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+      Reparaciones
+    </button>
+
+    <button (click)="setActiveHistorial('lands_compradas')"
+            [class.bg-teal-500]="activeHistorial === 'lands_compradas'"
+            class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+      Lands Compradas
+    </button>
+    <button (click)="setActiveHistorial('recursos_reclamados')"
+    [class.bg-teal-500]="activeHistorial === 'recursos_reclamados'"
+    class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+Recursos Reclamados
+</button>
+    <button (click)="setActiveHistorial('Mejora_Estructuras')"
+    [class.bg-teal-500]="activeHistorial === 'Mejora_Estructuras'"
+    class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+  Mejora De Estructuras
+</button>
+
+
+    <!-- Nueva sección de Movimiento de Alianzas -->
+    <button (click)="toggleMovimientoAlianzas()"
+            [class.bg-teal-500]="isMovimientoAlianzasActive"
+            class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+      Movimiento de Alianzas
+    </button>
+  </div>
+
+  <!-- Contenido del historial según la opción seleccionada -->
+  <div class="mt-8">
+    <div *ngIf="activeHistorial === 'jugadores' && !isMovimientoAlianzasActive">
+      <h3 class="text-xl font-bold text-gray-700">Jugadores</h3>
+      <app-historial-jugadores></app-historial-jugadores>
+    </div>
+
+    <div *ngIf="activeHistorial === 'ventas' && !isMovimientoAlianzasActive">
+      <h3 class="text-xl font-bold text-gray-700">Ventas</h3>
+      <app-historial-ventas></app-historial-ventas>
+    </div>
+    <div *ngIf="activeHistorial === 'referidos' && !isMovimientoAlianzasActive">
+      <h3 class="text-xl font-bold text-gray-700">Referidos</h3>
+      <app-historial-referido-admin></app-historial-referido-admin>
+    </div>
+    <div *ngIf="activeHistorial === 'reclamos' && !isMovimientoAlianzasActive">
+      <h3 class="text-xl font-bold text-gray-700">Reclamos Referidos</h3>
+      <app-recompensas-admin></app-recompensas-admin>
+    </div>
+    <div *ngIf="activeHistorial === 'reparaciones' && !isMovimientoAlianzasActive">
+      <h3 class="text-xl font-bold text-gray-700">Reparaciones</h3>
+      <app-historial-repair></app-historial-repair>
+    </div>
+
+    <div *ngIf="activeHistorial === 'lands_compradas' && !isMovimientoAlianzasActive">
+      <h3 class="text-xl font-bold text-gray-700">Lands Compradas</h3>
+      <app-purchase-history></app-purchase-history>
+    </div>
+    <div *ngIf="activeHistorial === 'recursos_reclamados' && !isMovimientoAlianzasActive">
+      <h3 class="text-xl font-bold text-gray-700">Recursos Reclamados</h3>
+      <app-resource-historial></app-resource-historial>
+    </div>
+    <div *ngIf="activeHistorial === 'Mejora_Estructuras' && !isMovimientoAlianzasActive">
+      <h3 class="text-xl font-bold text-gray-700">Mejoras de Estructuras</h3>
+      <app-structure-upgrade-history></app-structure-upgrade-history>
+  </div>
+
+    <!-- Contenido para Movimiento de Alianzas -->
+    <div *ngIf="isMovimientoAlianzasActive" class="mt-4">
+      <h3 class="text-xl font-bold text-gray-700">Movimiento de Alianzas</h3>
+      <div class="flex space-x-4 mt-2">
+        <button (click)="setActiveMovimientoAlianzas('minas')"
+                [class.bg-teal-500]="activeMovimientoAlianzas === 'minas'"
+                class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+          Minas
+        </button>
+        
+        <button (click)="setActiveMovimientoAlianzas('tecnologias')"
+                [class.bg-teal-500]="activeMovimientoAlianzas === 'tecnologias'"
+                class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+          Tecnologías
+        </button>
+        
+        <button (click)="setActiveMovimientoAlianzas('aportes')"
+                [class.bg-teal-500]="activeMovimientoAlianzas === 'aportes'"
+                class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+          Aportes
+        </button>
+      </div>
+      
+      <!-- Contenido según la opción seleccionada -->
+      <div class="mt-4">
+        <div *ngIf="activeMovimientoAlianzas === 'minas'">
+          <app-movimiento-minas></app-movimiento-minas> <!-- Componente para el historial de minas -->
+        </div>
+        
+        <div *ngIf="activeMovimientoAlianzas === 'tecnologias'">
+          <app-movimiento-tecnologias></app-movimiento-tecnologias> <!-- Componente para el historial de tecnologías -->
+        </div>
+        
+        <div *ngIf="activeMovimientoAlianzas === 'aportes'">
+          <app-movimiento-aporte></app-movimiento-aporte> <!-- Componente para el historial de aportes -->
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+    
+      
+      <div *ngIf="activeSection === 'usuarios'">
+        <h2 class="text-2xl font-bold text-gray-800">Usuarios</h2>
+      <app-players-admin></app-players-admin>
+      </div>
+      <div *ngIf="activeSection === 'lands'">
+        <h2 class="text-2xl font-bold text-gray-800">Lands</h2>
+       <app-lands-admin></app-lands-admin>
+      </div>
+      <div *ngIf="activeSection === 'Soldados'">
+        <h2 class="text-2xl font-bold text-gray-800">Soldados</h2>
+       <app-soldados></app-soldados>
+      </div>
+      <div *ngIf="activeSection === 'recompensa referidos'">
+        <h2 class="text-2xl font-bold text-gray-800">Recompensa Referidos</h2>
+       <app-recompensas></app-recompensas>
+      </div>
+      <div *ngIf="activeSection === 'tecnologia_combate'">
+        <h2 class="text-2xl font-bold text-gray-800">tecnologias de combate</h2>
+       <app-tecnologia-combate-admin></app-tecnologia-combate-admin>
+      </div>
+      <div *ngIf="activeSection === 'alianzas'">
+        <h2 class="text-2xl font-bold text-gray-800">Alianzas</h2>
+      <app-alliances></app-alliances>
+      </div>
+      <div *ngIf="activeSection === 'minas_alianzas'">
+        <h2 class="text-2xl font-bold text-gray-800">Minas de Alianzas</h2>
+        <app-minas-alianzas-admin></app-minas-alianzas-admin>
+      </div>
+      
+      <div *ngIf="activeSection === 'recursos'">
+        <h2 class="text-2xl font-bold text-gray-800">Recursos</h2>
+        <app-resources-admin></app-resources-admin>
+      </div>
+    
+      <div *ngIf="activeSection === 'minas'">
+        <h2 class="text-2xl font-bold text-gray-800">Minas</h2>
+        <app-land-resource-admin></app-land-resource-admin>
+      </div>
+    
+      <div *ngIf="activeSection === 'game_settings'">
+        <h2 class="text-2xl font-bold text-gray-800">Configuración del Juego</h2>
+        <app-game-settings></app-game-settings>
+      </div>
+      <div *ngIf="activeSection === 'estructuras'">
+        <h2 class="text-2xl font-bold text-gray-800">Estructuras</h2>
+      
+        <!-- Navbar para estructuras -->
+        <div class="flex space-x-4 mt-4">
+          <button (click)="setActiveEstructuras('ver_estructuras')"
+                  [class.bg-teal-500]="activeEstructuras === 'ver_estructuras'"
+                  class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+            Ver Estructuras
+          </button>
+          <button (click)="setActiveEstructuras('crear_estructura')"
+                  [class.bg-teal-500]="activeEstructuras === 'crear_estructura'"
+                  class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+            Crear Estructura
+          </button>
+        </div>
+      
+        <!-- Contenido de estructuras según la opción seleccionada -->
+        <div class="mt-8">
+          <div *ngIf="activeEstructuras === 'ver_estructuras'">
+            <h3 class="text-xl font-bold text-gray-700">Lista de Estructuras</h3>
+            <app-ver-estructuras
+              (viewLevels)="setActiveEstructuras('ver_niveles', $event)"
+              (editStructure)="setActiveEstructuras('editar_estructura', $event)">
+            </app-ver-estructuras>
+          </div>
+      
+          <div *ngIf="activeEstructuras === 'crear_estructura'">
+            <h3 class="text-xl font-bold text-gray-700">Crear Nueva Estructura</h3>
+            <app-crear-estructura (structureCreated)="setActiveEstructuras('ver_estructuras')"></app-crear-estructura>
+          </div>
+      
+          <div *ngIf="activeEstructuras === 'ver_niveles'">
+            <h3 class="text-xl font-bold text-gray-700">Niveles de la Estructura</h3>
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex space-x-4">
+            
+                <button (click)="setActiveEstructuras('agregar_nivel',selectedEstructuraId!)"
+                        class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+                  Agregar Nivel
+                </button>
+              </div>
+            </div>
+            <app-ver-niveles [estructuraId]="selectedEstructuraId ?? 0"
+              (editLevel)="setActiveStructureUpgrade('editar_nivel', $event)">
+            </app-ver-niveles>
+          </div>
+          
+          <div *ngIf="activeEstructuras === 'agregar_nivel'">
+            <h3 class="text-xl font-bold text-gray-700">Agregar Nuevo Nivel</h3>
+            <app-agregar-mejora [estructuraId]="selectedEstructuraId ?? 0"
+              (upgradeAdded)="setActiveEstructuras('ver_niveles')">
+            </app-agregar-mejora>
+          </div>
+          
+      
+          <div *ngIf="activeEstructuras === 'editar_estructura'">
+            <h3 class="text-xl font-bold text-gray-700">Editar Estructura</h3>
+            <app-editar-estructura [estructuraId]="selectedEstructuraId ?? 0"
+              (structureUpdated)="setActiveEstructuras('ver_estructuras')">
+            </app-editar-estructura>
+          </div>
+      
+         
+        </div>
+      </div>
+      <div *ngIf="activeSection === 'tecnologias'">
+        <h2 class="text-2xl font-bold text-gray-800">Tecnologías</h2>
+        
+        <!-- Navbar para tecnologías -->
+        <div class="flex space-x-4 mt-4">
+          <button (click)="setActiveTecnologias('ver_tecnologias')"
+                  [class.bg-teal-500]="activeTecnologias === 'ver_tecnologias'"
+                  class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+            Ver Tecnologías
+          </button>
+          <button (click)="setActiveTecnologias('agregar_tecnologia')"
+                  [class.bg-teal-500]="activeTecnologias === 'agregar_tecnologia'"
+                  class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+            Agregar Tecnología
+          </button>
+        </div>
+      
+        <!-- Contenido de tecnologías según la opción seleccionada -->
+        <div class="mt-8">
+          <div *ngIf="activeTecnologias === 'ver_tecnologias'">
+            <h3 class="text-xl font-bold text-gray-700">Lista de Tecnologías</h3>
+            <app-ver-tecnologias
+              (viewLevels)="setActiveTecnologias('ver_niveles', $event)"
+              (editTecnologia)="setActiveTecnologias('editar_tecnologia', $event)">
+            </app-ver-tecnologias>
+          </div>
+      
+          <div *ngIf="activeTecnologias === 'agregar_tecnologia'">
+            <h3 class="text-xl font-bold text-gray-700">Agregar Nueva Tecnología</h3>
+            <app-agregar-tecnologia (tecnologiaAdded)="setActiveTecnologias('ver_tecnologias')"></app-agregar-tecnologia>
+          </div>
+      
+          <div *ngIf="activeTecnologias === 'ver_niveles'">
+            <h3 class="text-xl font-bold text-gray-700">Niveles de la Tecnología</h3>
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex space-x-4">
+                <button (click)="setActiveTecnologias('agregar_nivel', selectedTecnologiaId!)"
+                        class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-teal-500">
+                  Agregar Nivel
+                </button>
+              </div>
+            </div>
+            <app-ver-niveles-tecnologia [tecnologiaId]="selectedTecnologiaId ?? 0"
+              (editLevel)="setActiveTecnologias('editar_nivel', $event)">
+            </app-ver-niveles-tecnologia>
+          </div>
+          
+          <div *ngIf="activeTecnologias === 'agregar_nivel'">
+            <h3 class="text-xl font-bold text-gray-700">Agregar Nuevo Nivel</h3>
+            <app-agregar-nivel [tecnologiaId]="selectedTecnologiaId ?? 0"
+              (nivelAdded)="setActiveTecnologias('ver_niveles')">
+            </app-agregar-nivel>
+          </div>
+          
+          <div *ngIf="activeTecnologias === 'editar_tecnologia'">
+            <h3 class="text-xl font-bold text-gray-700">Editar Tecnología</h3>
+            <app-editar-tecnologia [tecnologiaId]="selectedTecnologiaId ?? 0"
+              (tecnologiaUpdated)="setActiveTecnologias('ver_tecnologias')">
+            </app-editar-tecnologia>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="activeSection === 'retiros'">
+        <h2 class="text-2xl font-bold text-gray-800">Retiros</h2>
+        <app-retiros-admin></app-retiros-admin>
+      </div>
+      
+    </div>
+  

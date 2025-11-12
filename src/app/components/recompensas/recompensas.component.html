@@ -1,0 +1,72 @@
+<div class="container">
+    <h2>Recompensas de Referidos</h2>
+  
+    <form [formGroup]="recompensaForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="cantidad">Cantidad:</label>
+        <input type="number" formControlName="cantidad" id="cantidad" class="form-control" />
+        <div *ngIf="recompensaForm.get('cantidad')?.invalid && recompensaForm.get('cantidad')?.touched" class="text-danger">
+          La cantidad es obligatoria y debe ser mayor a 0.
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="recompensa">Recompensa:</label>
+        <select formControlName="recompensa" id="recompensa" class="form-control">
+          <option value="">Seleccione una recompensa</option>
+          <option *ngFor="let tipo of tiposRecompensas" [value]="tipo.value">{{ tipo.label }}</option>
+        </select>
+        <div *ngIf="recompensaForm.get('recompensa')?.invalid && recompensaForm.get('recompensa')?.touched" class="text-danger">
+          La recompensa es obligatoria.
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="referidos">Referidos:</label>
+        <input type="number" formControlName="referidos" id="referidos" class="form-control" />
+        <div *ngIf="recompensaForm.get('referidos')?.invalid && recompensaForm.get('referidos')?.touched" class="text-danger">
+          La cantidad de referidos es obligatoria y debe ser mayor o igual a 0.
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="grado">Grado:</label>
+        <select formControlName="grado" id="grado" class="form-control">
+          <option value="">Seleccione un grado</option>
+          <option *ngFor="let grado of grados" [value]="grado.value">{{ grado.label }}</option>
+        </select>
+        <div *ngIf="recompensaForm.get('grado')?.invalid && recompensaForm.get('grado')?.touched" class="text-danger">
+          El grado es obligatorio.
+        </div>
+      </div>
+  
+      <button type="submit" class="btn btn-primary">{{ editingRecompensa ? 'Actualizar' : 'Crear' }} Recompensa</button>
+      <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+    </form>
+  
+    <h3 class="mt-4">Lista de Recompensas</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Cantidad</th>
+          <th>Recompensa</th>
+          <th>Referidos</th>
+          <th>Grado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let recompensa of recompensas">
+          <td>{{ recompensa.cantidad }}</td>
+          <td>{{ recompensa.recompensa }}</td>
+          <td>{{ recompensa.referidos }}</td>
+          <td>{{ recompensa.grado }}</td>
+          <td>
+            <button class="btn btn-warning" (click)="editRecompensa(recompensa)">Editar</button>
+            <button class="btn btn-danger" (click)="deleteRecompensa(recompensa.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

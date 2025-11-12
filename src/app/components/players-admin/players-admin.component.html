@@ -1,0 +1,316 @@
+<!-- Lista de usuarios -->
+<!-- Campo de búsqueda -->
+<div class="mb-4">
+  <input
+    type="text"
+    [(ngModel)]="searchQuery"
+    placeholder="Buscar por nombre..."
+    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+  />
+</div>
+
+<!-- Campo de búsqueda por email -->
+<div class="mb-4">
+  <input
+    type="text"
+    [(ngModel)]="emailQuery"
+    placeholder="Buscar por email..."
+    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+  />
+</div>
+
+<!-- Campo de búsqueda por wallet -->
+<div class="mb-4">
+  <input
+    type="text"
+    [(ngModel)]="walletQuery"
+    placeholder="Buscar por wallet..."
+    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+  />
+</div>
+<div *ngIf="!isLoading">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Username</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+        <th (click)="sortRoyalGold()" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer">
+          Balance Royal Gold 
+          <span *ngIf="isRoyalGoldAsc !== undefined">{{ isRoyalGoldAsc ? '↑' : '↓' }}</span>
+        </th>
+        <th (click)="sortSilver()" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer">
+          Balance Silver 
+          <span *ngIf="isSilverAsc !== undefined">{{ isSilverAsc ? '↑' : '↓' }}</span>
+        </th>
+        <th (click)="sortDailyIncome()" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer">
+          Ingreso Diario 
+          <span *ngIf="isDailyIncomeAsc !== undefined">{{ isDailyIncomeAsc ? '↑' : '↓' }}</span>
+        </th>
+        
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Wallet MetaMask</th>
+        <th (click)="sortGoldNugget()" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer">
+          Gold Nugget 
+          <span *ngIf="isGoldNuggetAsc !== undefined">{{ isGoldNuggetAsc ? '↑' : '↓' }}</span>
+        </th>
+        <th (click)="sortSapphire()" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer">
+          Sapphire 
+          <span *ngIf="isSapphireAsc !== undefined">{{ isSapphireAsc ? '↑' : '↓' }}</span>
+        </th>
+        <th (click)="sortEmerald()" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer">
+          Emerald 
+          <span *ngIf="isEmeraldAsc !== undefined">{{ isEmeraldAsc ? '↑' : '↓' }}</span>
+        </th>
+        <th (click)="sortRuby()" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer">
+          Ruby 
+          <span *ngIf="isRubyAsc !== undefined">{{ isRubyAsc ? '↑' : '↓' }}</span>
+        </th>
+        <th (click)="sortWood()" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer">
+          Wood 
+          <span *ngIf="isWoodAsc !== undefined">{{ isWoodAsc ? '↑' : '↓' }}</span>
+        </th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+      </tr>
+    </thead>
+    
+    <tbody class="bg-white divide-y divide-gray-200">
+      <tr *ngFor="let user of users | filterUsers: searchQuery : emailQuery : walletQuery">
+        <td class="px-6 py-4 whitespace-nowrap">{{ user.username }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ user.email }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ user.balance_royal_gold }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ user.balance_silver }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ user.dailyIncome }}</td> <!-- Muestra el ingreso diario calculado -->
+        <td class="px-6 py-4 whitespace-nowrap">{{ user.wallet_metamask_bsc }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ getResourceQuantity(user.id, 'Gold Nugget') }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ getResourceQuantity(user.id, 'Sapphire') }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ getResourceQuantity(user.id, 'Emerald') }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ getResourceQuantity(user.id, 'Ruby') }}</td>
+        <td class="px-6 py-4 whitespace-nowrap">{{ getResourceQuantity(user.id, 'madera') }}</td>
+    
+        <td class="px-6 py-4 whitespace-nowrap">
+          <button (click)="showEditUserDialog(user)" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Modificar</button>
+          <button (click)="showUserDetails(user)" class="bg-teal-500 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Ver Detalles</button>
+          <button (click)="confirmDeleteUser(user)" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+    
+  </table>
+</div>
+
+
+
+
+<div *ngIf="selectedUser && isUserDetailsVisible" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white p-4 rounded shadow-lg w-1/2 max-h-[90vh] overflow-hidden">
+    <div class="max-h-[80vh] overflow-y-auto">
+      <h3 class="text-lg font-semibold">{{ selectedUser.username }} - Detalles</h3>
+      <div class="mt-4">
+        <h4 class="font-semibold">Recursos</h4>
+        <ul>
+          <li *ngFor="let resource of selectedUserResources">
+            {{ resource.name }}: {{ resource.quantity }}
+            <button (click)="editSingleResource(resource)" class="text-red-500 hover:text-red-700 ml-4">editar</button>
+          </li>
+        </ul>
+      </div>
+      <div class="mt-4">
+        <div *ngIf="successMessage" class="bg-green-500 text-white p-4 rounded mt-4">
+          {{ successMessage }}
+          <button (click)="successMessage = ''" class="ml-4 text-sm underline">Cerrar</button>
+        </div>
+        
+        <!-- Resto del código HTML -->
+        
+        <h4 class="font-semibold">Tierras</h4>
+        <ul>
+          <li *ngFor="let land of selectedUserLands">
+            {{ land.zone }} - {{ land.type }} - nivel {{ land.level }}
+            <span *ngIf="land.inteligencia === 1">(Civilización Avanzada)</span>
+            <button (click)="confirmDelete('land', land.id)" class="text-red-500 hover:text-red-700 ml-4">Eliminar</button>
+
+            <!-- Modificar Nivel directamente aquí -->
+            <div *ngIf="land.type === 'Structure'" class="mt-2">
+              <button (click)="loadlevel(land.id)" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded">
+                Modificar Nivel
+              </button>
+              
+              <div *ngIf="selectedStructureUpgrades.length > 0" class="mt-2">
+                <label for="levelSelect{{land.id}}">Seleccionar Nivel:</label>
+                <select id="levelSelect{{land.id}}" [(ngModel)]="selectedLevel">
+                  <option *ngFor="let upgrade of selectedStructureUpgrades" [value]="upgrade.level">{{ upgrade.level }}</option>
+                </select>
+                <button (click)="selectedLevel !== null ? updateStructureLevel(selectedUser.id, selectedLevel) : null" 
+                        class="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-2 rounded ml-2">
+                  Confirmar
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <button (click)="showAddLandDialog(selectedUser)" class="mt-2 bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Agregar Tierra</button>
+      </div>
+      <div class="mt-4 flex justify-end">
+        <button (click)="closeUserDetails()" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- Diálogo para modificar recursos -->
+<div *ngIf="isEditResourcesDialogVisible && selectedResourceToEdit" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white p-6 rounded-lg shadow-lg w-1/3">
+    <h3 class="text-xl font-semibold text-center mb-4">Modificar Recurso: {{ selectedResourceToEdit.name }}</h3>
+    
+    <!-- Campo numérico para cambiar la cantidad -->
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-lg">Cantidad: </span>
+      <input [(ngModel)]="selectedResourceToEdit.quantity" type="number" min="0" class="w-20 text-center border border-gray-300 rounded px-2 py-1">
+    </div>
+    
+    <div class="flex justify-end">
+      <button (click)="saveUpdatedResource()" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition mr-2">Guardar Cambios</button>
+      <button (click)="isEditResourcesDialogVisible = false" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-4 rounded transition">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Diálogo para agregar tierra -->
+<div *ngIf="isAddLandDialogVisible" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white p-4 rounded shadow-lg w-3/4 max-h-screen overflow-y-auto"> <!-- Añadir scroll y altura máxima -->
+    <h3 class="text-lg font-semibold">Agregar Tierra</h3>
+
+    <!-- Selección de Zona -->
+    <div class="mt-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Seleccionar Zona</h2>
+      <div class="flex justify-start space-x-4 mb-4">
+        <button 
+          *ngFor="let zone of zones" 
+          (click)="onSelectZone(zone)"
+          [class.bg-blue-500]="selectedZone === zone.toLowerCase()" 
+          class="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400">
+          {{ zone | titlecase }} <!-- Para mostrar la zona con la primera letra en mayúscula -->
+        </button>
+      </div>
+    </div>
+
+    <!-- Selección de Nivel -->
+    <div *ngIf="selectedZone">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Seleccionar Nivel</h2>
+      <div class="flex justify-start space-x-4 mb-4">
+        <button 
+          *ngFor="let level of levels" 
+          (click)="onSelectLevel(level)"
+          [class.bg-blue-500]="selectedLevel === level" 
+          class="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400">
+          Nivel {{ level }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabla de Lands Filtradas -->
+    <div *ngIf="selectedZone && selectedLevel">
+      <h2 class="text-xl font-bold text-gray-800">Lands en {{ selectedZone | titlecase }} - Nivel {{ selectedLevel }}</h2>
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-800 text-white">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">ID</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Zona</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Nivel</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Tipo</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Acción</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <tr *ngFor="let land of filteredLands">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ land.id }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.zone }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.level }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.type }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <button (click)="onSelectLand(land)" 
+                      class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 rounded">
+                Seleccionar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Mostrar tierra seleccionada -->
+      <div *ngIf="selectedLandId" class="mt-4 p-4 border border-gray-300 rounded">
+        <h3 class="text-lg font-semibold">Tierra Seleccionada:</h3>
+        <p><strong>ID:</strong> {{ getSelectedLandDetails().id }}</p>
+        <p><strong>Zona:</strong> {{ getSelectedLandDetails().zone }}</p>
+        <p><strong>Nivel:</strong> {{ getSelectedLandDetails().level }}</p>
+        <p><strong>Tipo:</strong> {{ getSelectedLandDetails().type }}</p>
+        <label for="inteligencia" class="block mt-4">
+          <input type="checkbox" id="inteligencia" [(ngModel)]="inteligenciaTierra" /> ¿Tierra con Inteligencia Avanzada?
+        </label>
+      </div>
+    </div>
+
+    <!-- Botones de Agregar y Cancelar -->
+    <div class="mt-4 flex justify-end">
+      <button (click)="addLandToUser()" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+        Agregar
+      </button>
+      <button (click)="isAddLandDialogVisible = false" class="ml-4 bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Diálogo para editar usuario -->
+<div *ngIf="isEditUserDialogVisible" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">Editar Usuario</h2>
+
+    <div class="mb-4">
+      <label class="block text-gray-700 text-sm font-bold mb-2">Username:</label>
+      <input [(ngModel)]="selectedUser.username" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+      <input [(ngModel)]="selectedUser.email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-gray-700 text-sm font-bold mb-2">Balance Royal Gold:</label>
+      <input [(ngModel)]="selectedUser.balance_royal_gold" type="number" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+    </div>
+
+    <div class="mb-6">
+      <label class="block text-gray-700 text-sm font-bold mb-2">Balance Silver:</label>
+      <input [(ngModel)]="selectedUser.balance_silver" type="number" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" />
+    </div>
+
+    <div class="flex justify-end">
+      <button (click)="updateUser(selectedUser, selectedUser.id)" class="flex items-center bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M17.59 5.59l-1.17-1.17a1.5 1.5 0 00-2.12 0L9 9.83V13h3.17l5.42-5.41a1.5 1.5 0 000-2.12zM3 16V9.59l5.59-5.59L11 7.41l-5.59 5.59H3v2h2v2H3a1 1 0 01-1-1v-3H1v5a2 2 0 002 2h5v-1H3zm16 2h-4v-1h4a1 1 0 001-1v-4h1v5a2 2 0 01-2 2z"/>
+        </svg>
+        Guardar Cambios
+      </button>
+
+      <button (click)="isEditUserDialogVisible = false" class="flex items-center ml-4 bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1-9a1 1 0 00-1 1v3a1 1 0 001 1h2a1 1 0 001-1v-3a1 1 0 00-1-1H9zm0-2h2a1 1 0 100-2H9a1 1 0 100 2z" clip-rule="evenodd" />
+        </svg>
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+

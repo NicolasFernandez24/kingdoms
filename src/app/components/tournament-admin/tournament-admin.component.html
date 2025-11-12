@@ -1,0 +1,150 @@
+<div class="container mx-auto py-8">
+    <h1 class="text-3xl font-bold text-center mb-8">Torneo Admin</h1>
+    <div class="flex justify-center mb-8">
+        <button (click)="openCreateTournamentModal()" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">
+            Crear Torneo
+        </button>
+    </div>
+    <!-- Lista de Torneos -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let tournament of tournaments" class="bg-white p-4 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold mb-2">{{ tournament.name }}</h2>
+        <p class="mb-1">Estado: <span class="font-bold">{{ tournament.status }}</span></p>
+        <p class="mb-1">Participantes: {{ tournament.current_participants }}/{{ tournament.participants_limit }}</p>
+        <p class="mb-1">Recompensa: {{ tournament.reward }} monedas de plata</p>
+        <p class="mb-1">Precio: {{ tournament.price === 0 ? 'Gratis' : tournament.price + ' monedas de plata' }}</p>
+  
+        <!-- Botones de acciones -->
+        <div class="mt-4 space-x-2">
+          <button 
+            *ngIf="tournament.status === 'closed'" 
+            (click)="enableTournament(tournament.id!)"
+            class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">
+            Habilitar
+          </button>
+          <button 
+            *ngIf="tournament.status === 'open'" 
+            (click)="startTournament(tournament.id!)"
+            class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+            Iniciar
+          </button>
+          <button 
+            *ngIf="tournament.status === 'in_progress'" 
+            (click)="finishTournament(tournament.id!)"
+            class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">
+            Finalizar
+          </button>
+          <button 
+            (click)="editTournament(tournament)"
+            class="bg-indigo-500 text-white px-4 py-2 rounded-lg hover:bg-indigo-600">
+            Editar
+          </button>
+          <button 
+            (click)="deleteTournament(tournament.id!)"
+            class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+            Eliminar
+          </button>
+        </div>
+  
+        <!-- Ver participantes -->
+        <div class="mt-4">
+          <button (click)="loadParticipants(tournament.id!)" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400">
+            Ver Participantes
+          </button>
+        </div>
+      </div>
+    </div>
+   <!-- Modal de creación de torneo -->
+   <div *ngIf="isCreateTournamentModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg">
+        <h2 class="text-2xl font-bold mb-4">Crear Nuevo Torneo</h2>
+        <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700">Nombre del Torneo</label>
+            <input [(ngModel)]="newTournament.name" type="text" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+        </div>
+        <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700">Límite de Participantes</label>
+            <input [(ngModel)]="newTournament.participants_limit" type="number"
+                class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+        </div>
+        <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700">Recompensa (silver coin)</label>
+            <input [(ngModel)]="newTournament.reward" type="number"
+                class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+        </div>
+        <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700">Precio de Inscripción</label>
+            <input [(ngModel)]="newTournament.price" type="number"
+                class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+        </div>
+
+        <!-- Botones de acción en el modal -->
+        <div class="flex justify-end space-x-2">
+            <button (click)="createTournament()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                Crear
+            </button>
+            <button (click)="closeCreateTournamentModal()" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+    <!-- Modal de edición -->
+    <div *ngIf="selectedTournament" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+      <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg">
+        <h2 class="text-2xl font-bold mb-4">Editar Torneo: {{ selectedTournament.name }}</h2>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700">Nombre del Torneo</label>
+          <input [(ngModel)]="selectedTournament.name" type="text" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700">Límite de Participantes</label>
+          <input [(ngModel)]="selectedTournament.participants_limit" type="number" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700">Recompensa (monedas de plata)</label>
+          <input [(ngModel)]="selectedTournament.reward" type="number" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700">Precio de Inscripción</label>
+          <input [(ngModel)]="selectedTournament.price" type="number" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+        </div>
+        
+        <!-- Botones de acción en el modal -->
+        <div class="flex justify-end space-x-2">
+          <button (click)="onTournamentUpdated(selectedTournament)" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+            Guardar
+          </button>
+          <button (click)="closeEditForm()" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Lista de participantes -->
+    <div *ngIf="participants.length > 0" class="mt-8">
+      <h2 class="text-2xl font-bold mb-4">Participantes de {{ selectedTournament?.name }}</h2>
+      <table class="min-w-full bg-white">
+        <thead>
+          <tr>
+            <th class="py-2">Usuario</th>
+            <th class="py-2">Correo</th>
+            <th class="py-2">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let participant of participants">
+            <td class="py-2">{{ participant.username }}</td>
+            <td class="py-2">{{ participant.email }}</td>
+            <td class="py-2">
+              <button (click)="removeParticipant(participant.id!)" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

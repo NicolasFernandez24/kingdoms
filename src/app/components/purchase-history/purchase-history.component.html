@@ -1,0 +1,49 @@
+<div class="p-6 bg-gray-50 rounded-lg shadow-lg">
+    <h3 class="text-3xl font-semibold text-gray-800 mb-6 text-center">Historial de Compras de Lands</h3>
+    
+    <!-- Barra de búsqueda -->
+    <div class="mb-4">
+        <input
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="filterPurchases()"
+            type="text"
+            placeholder="Buscar por usuario"
+            class="w-full p-2 border border-gray-300 rounded"
+        />
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white rounded-lg shadow-md">
+            <thead class="bg-indigo-600 text-white">
+                <tr class="text-left">
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium">Usuario</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium">Tipo</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium">Nivel</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium">Zona</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium">Fecha de Compra</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium text-right">Saldo Antes (Silver)</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium text-right">Costo (Silver)</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium text-right">Saldo Después (Silver)</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium text-right">Saldo Antes (Gold)</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium text-right">Costo (Gold)</th>
+                    <th class="py-3 px-4 border-b-2 border-indigo-500 font-medium text-right">Saldo Después (Gold)</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-700">
+                <tr *ngFor="let purchase of filteredPurchases" class="hover:bg-gray-50 transition-colors duration-200">
+                    <td class="py-3 px-4 border-b border-gray-200">{{ purchase.username }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200">{{ purchase.land_type }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200">{{ purchase.land_level }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200">{{ purchase.land_zone }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200">{{ purchase.acquired_at }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200 text-right">{{ purchase.balance_silver_before | number:'1.2-2' }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200 text-right">{{ purchase.cost_silver | number:'1.2-2' }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200 text-right">{{ purchase.balance_silver_after | number:'1.2-2' }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200 text-right">{{ purchase.balance_royal_gold_before | number:'1.2-2' }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200 text-right">{{ purchase.cost_royal_gold | number:'1.2-2' }}</td>
+                    <td class="py-3 px-4 border-b border-gray-200 text-right">{{ purchase.balance_royal_gold_after | number:'1.2-2' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

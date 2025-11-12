@@ -1,0 +1,32 @@
+<div class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50">
+    <div class="bg-white p-6 rounded-lg shadow-lg">
+      <h2 class="text-2xl font-bold mb-4">{{ resource ? 'Editar Recurso' : 'Crear Nuevo Recurso' }}</h2>
+      <form (ngSubmit)="submit()">
+        <div class="mb-4">
+          <label class="block text-gray-700">Nombre</label>
+          <input type="text" [(ngModel)]="formData.name" name="name" class="form-input mt-1 block w-full">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700">Valor en Silver Coin</label>
+          <input type="number" [(ngModel)]="formData.value_silver" name="value_silver" class="form-input mt-1 block w-full">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700">Valor en Royal Gold</label>
+          <input type="number" [(ngModel)]="formData.value_royal_gold" name="value_royal_gold" class="form-input mt-1 block w-full">
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700">Imagen</label>
+          <input type="file" (change)="onImageChange($event)" class="form-input mt-1 block w-full">
+          <div *ngIf="imagePreview" class="mt-4">
+            <p class="text-gray-700">Vista previa:</p>
+            <img [src]="imagePreview" alt="Image Preview" class="w-32 h-32 object-cover">
+          </div>
+        </div>
+        <div class="flex justify-end mt-6">
+          <button type="button" (click)="close()" class="bg-gray-500 text-white px-4 py-2 rounded mr-2 hover:bg-gray-600">Cancelar</button>
+          <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  

@@ -1,0 +1,567 @@
+<div class="p-6 bg-gray-900 text-white min-h-screen">
+  
+  <div class="top-nav fixed top-0 left-0 w-full bg-[#333] p-1 md:p-2 flex z-50 rounded-b-lg justify-between shadow-lg">
+    <!-- Botón de Tutorial -->
+    <a (click)="goToTutorial();" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-book h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'tutorial' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Comprar Gold -->
+    <a (click)="goToComprarGold();" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-coins h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'comprar_gold' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Ranking -->
+    <a (click)="goToRanking(); setCurrentSection('ranking')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'ranking'}">
+      <i class="fas fa-chart-bar h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'ranking' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Torneo -->
+    <a (click)="goToTournament(); setCurrentSection('torneo')" 
+    class="nav-item flex flex-col items-center transition duration-200" 
+    [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable, 'active-item': currentSection === 'torneo'}">
+   <i class="fas fa-trophy h-4 w-4 md:h-6 md:w-6" 
+      [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}"></i>
+   <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold" 
+         [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}">
+     {{ 'torneo' | translate }}
+   </span>
+ </a>
+
+    <!-- Botón de Logout -->
+    <a (click)="logout()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-sign-out-alt h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'logout' | translate }}</span>
+    </a>
+  </div>
+  <div class="fixed top-[70px] right-4 bg-gray-700 p-2 rounded-lg shadow-lg flex space-x-2 z-50">
+    <button 
+      (click)="switchLanguage('en')" 
+      class="text-gray-300 hover:text-pink-500 focus:outline-none">
+      <img src="https://cdn-icons-png.flaticon.com/512/555/555526.png" alt="English" class="w-6 h-6 rounded-full">
+    </button>
+    <button 
+    (click)="switchLanguage('es')" 
+    class="text-gray-300 hover:text-pink-500 focus:outline-none">
+    <img src="https://cdn-icons-png.flaticon.com/512/197/197593.png" alt="Español" class="w-6 h-6 rounded-full">
+  </button>
+  </div>
+
+  <div class="user-info flex flex-col items-center mb-4 mt-20">
+    <!-- Nombre del usuario centrado y más grande -->
+    <span class="text-4xl font-semibold mb-2">{{ user.username }}</span>
+  </div>
+<!-- Información del usuario -->
+<div class="navbar flex flex-col md:flex-row items-center justify-between mb-4 bg-gray-800 p-4 rounded-lg shadow-md border border-gray-700 ">
+   
+  <div class="user-info flex flex-col md:flex-row items-center mb-4 md:mb-0">
+    <div class="flex flex-col md:flex-row items-center justify-between mb-4 md:mb-0 w-full">
+      <!-- Silver Coin Balance -->
+      <div class="flex items-center space-x-2 flex-grow mb-2"> <!-- Agregado flex-grow y margen a la izquierda -->
+        <img src="assets/gold.jfif" alt="Royal Gold" class="w-8 h-8 rounded-full border-2 border-yellow-400" />
+        <span class="text-yellow-300 text-lg font-medium whitespace-nowrap">{{ user.balance_royal_gold }} Royal Gold</span> 
+      </div>
+
+      <div class="flex items-center space-x-2 flex-grow ml-5"> <!-- Agregado flex-grow -->
+        <img src="assets/silver.jfif" alt="Silver Coin" class="w-8 h-8 rounded-full border-2 border-gray-400" />
+        <span class="text-gray-200 text-lg font-medium whitespace-nowrap">{{ user.balance_silver }} Silver Coin</span>
+      </div>
+      <!-- Royal Gold Balance con margen a la izquierda -->
+     
+    </div>
+  </div>
+  <!-- Recursos del usuario -->
+  <div class="resources-container grid grid-cols-2 md:grid-cols-3 gap-2 mt-4 md:mt-0">
+    <div *ngFor="let resource of user.resources" class="resource-item flex items-center justify-start m-2 bg-gray-700 p-2 rounded hover:shadow-lg transition-shadow duration-300">
+      <img [src]="resource.image" alt="{{ resource.name }}" class="resource-image w-8 h-8 mr-2 rounded" />
+      <span class="text-sm text-gray-200">{{ resource.name }}: {{ resource.quantity }}</span>
+    </div>
+  </div>
+</div>
+<!-- Mensaje de éxito o error -->
+<div *ngIf="showAlert" class="fixed inset-0 flex items-center justify-center z-50">
+  <div class="bg-green-600 text-white p-4 rounded shadow-lg">
+    {{ alertMessage }}
+  </div>
+</div>
+<div *ngIf="isLoading" class="flex justify-center items-center h-32">
+  <div class="loader"></div>
+</div>
+  <!-- Condicional: Mostrar si el usuario no pertenece a una alianza -->
+  <div *ngIf="!userAlliance" class="mb-24">
+    <button (click)="createAlliance()" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded mb-8">
+     {{'crear_alianza'|translate}}
+    </button>
+  
+    <h1 class="text-4xl font-bold mb-6">{{'alianzas_disponibles'|translate}}</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <!-- Lista de Alianzas -->
+      <div *ngFor="let alliance of alliances" class="bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+        <div class="p-4">
+          <!-- Mostrar la imagen de la alianza dentro del marco -->
+          <div class="relative inline-block w-32 h-32 mb-4"> <!-- Ajustar el tamaño del contenedor -->
+            <!-- Imagen de la alianza -->
+            <img [src]="'assets/' + alliance.imagen" alt="Imagen de la alianza" class="w-full h-full object-cover"/> <!-- Imagen al tamaño completo del contenedor -->
+            
+            <!-- Marco seleccionado superpuesto encima -->
+            <img [src]="'assets/marcos/' + alliance.marcos" alt="Marco seleccionado" class="w-full h-full object-cover absolute inset-0 pointer-events-none"/> <!-- El marco cubre toda el área -->
+          </div>
+          
+          
+    
+          <h2 class="text-2xl font-semibold">{{ alliance.name }}</h2>
+          <p class="mt-2">Balance: {{ alliance.balance_silver_coin }} Silver Coins</p>
+          <p class="mt-2">Balance: {{ alliance.balance_royal_gold}} Royal Gold</p>
+          <p class="mt-2">{{'aporte_diario'|translate}}: {{ (alliance.aporte * 100).toFixed(1) }}%</p> <!-- Muestra el aporte diario como porcentaje -->
+          <div class="mt-4 flex justify-between space-x-2">
+            <button (click)="viewMore(alliance.id)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+             {{'ver_mas'|translate}}
+            </button>
+            <button (click)="requestJoinAlliance(alliance.id)" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+              {{'solicitar_unirse'|translate}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="showAllianceDetailsModal" class="fixed inset-0 flex items-center justify-center z-50">
+      <div class="fixed inset-0 bg-gray-800 opacity-50"></div>
+      <div class="bg-gray-900 text-white p-6 rounded-lg shadow-lg z-10">
+        <h2 class="text-2xl font-bold mb-4">{{ selectedAlliance?.name }}</h2>
+        <p>Balance: {{ selectedAlliance?.balance_silver_coin }} Silver Coins</p>
+        <p class="mt-2">Balance: {{ selectedAlliance?.balance_royal_gold}} Royal Gold</p>
+        <p>{{'descipcion'|translate}}: {{ selectedAlliance?.description }}</p>
+        
+        <h3 class="mt-4">{{'minas'|translate}}:</h3>
+        <p>{{'total_minas'|translate}}: {{ selectedAlliance?.mines?.length || 0 }}</p>
+    
+        <h3 class="mt-4">{{'tecnologias'|translate}}:</h3>
+        <p>{{'total_tecnologias'|translate}}: {{ selectedAlliance?.technologies?.length || 0 }}</p>
+        
+        <h3 class="mt-4">{{'aporte_diario'|translate}}:</h3>
+        <p>{{ (selectedAlliance?.aporte * 100).toFixed(1) }}%</p> <!-- Muestra el aporte diario en el modal -->
+    
+        <button (click)="showAllianceDetailsModal = false" class="bg-gray-500 text-white px-4 py-2 rounded mt-4">
+          {{'Cerrar'|translate}}
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Condicional: Mostrar si el usuario es miembro pero no líder de una alianza -->
+<!-- allianza.component.html -->
+<div *ngIf="userAlliance && !isLeader && !isCoLeader" class="mb-24">
+  <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+    <div class="flex justify-star mt-4">
+      <div class="relative inline-block w-32 h-32"> <!-- Ajustar el tamaño del contenedor -->
+        <!-- Imagen de la alianza -->
+        <img [src]="'assets/' + userAlliance.imagen" alt="Imagen de la alianza" class="w-full h-full object-cover"/>
+    
+        <!-- Marco seleccionado superpuesto encima -->
+        <img [src]="'assets/marcos/' + userAlliance.marcos" alt="Marco seleccionado" class="w-full h-full object-cover absolute inset-0 pointer-events-none"/>
+      </div>
+    </div>
+    <h2 class="text-2xl font-semibold">{{'Alianza'|translate}}: {{ userAlliance.name }}</h2>
+    <p class="mt-2">Balance: {{ userAlliance.balance_silver_coin }} Silver Coins</p>
+    <p class="mt-2">{{'Aporte'|translate}}: {{ (userAlliance.aporte * 100).toFixed(1) }}% diario</p>
+    <p class="mt-2">{{'descipcion'|translate}}: {{ userAlliance.description }}</p>
+  
+    <!-- Imagen de la alianza con el marco -->
+    
+  </div>
+  
+  <h1 class="text-4xl font-bold mb-6">{{'Noticias de la Alianza'|translate}}</h1>
+  
+  <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+    <h3 class="text-xl font-bold mt-4">{{'Noticias'|translate}}</h3>
+    <div *ngIf="allianceNews.length > 0; else noNews">
+      <ul>
+        <li *ngFor="let news of allianceNews" class="mt-2">
+          <div class="flex justify-between items-center">
+            <span>{{ news.message }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <ng-template #noNews>
+      <p>{{'No hay noticias disponibles.'|translate}}</p>
+    </ng-template>
+  </div>
+
+  <!-- Opciones de la Alianza -->
+  <div class="mt-8">
+    <h3 class="text-xl font-bold">{{'Opciones de la Alianza'|translate}}</h3>
+
+    <!-- Botones de Gestión -->
+    <div class="flex flex-col space-y-4">
+      <ng-container *ngIf="isMinesEnabled">
+        <h3 class="text-xl font-bold mt-4">{{'Minas'|translate}}</h3>
+        <button (click)="manageMines()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-2">
+         {{' Ver Minas'|translate}}
+        </button>
+      </ng-container>
+    
+      <ng-container *ngIf="isTechnologiesEnabled">
+        <h3 class="text-xl font-bold mt-4">{{'tecnologias'|translate}}</h3>
+        <button (click)="manageTechnologies()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-2">
+         {{'Ver Tecnologías'|translate}}
+        </button>
+      </ng-container>
+
+      <div *ngIf="userAlliance && donationsEnabled">
+        <button (click)="goToDonationComponent()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+          {{'Aportar'|translate}}
+        </button>
+      </div>
+    </div>
+  </div>
+ <!-- Miembros de la Alianza -->
+ <h3 class="text-xl font-bold mt-4 text-yellow-300">{{'Miembros de la Alianza'|translate}}</h3>
+ <ul class="bg-white shadow-md rounded-lg p-4 divide-y divide-gray-200">
+   <li *ngFor="let member of members" 
+       class="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-2 p-2 hover:bg-gray-100 rounded-md transition duration-150 ease-in-out text-sm sm:text-base">
+     
+     <!-- Información del miembro -->
+     <div class="flex items-center space-x-2 mb-2 sm:mb-0">
+       <!-- Nombre del usuario -->
+       <span class="font-semibold text-gray-800">{{ member.username }}</span>
+ 
+       <!-- Rol del usuario con íconos de Tailwind -->
+       <div class="flex items-center space-x-1 text-gray-600">
+         <span>
+           {{ member.role === 'leader' ? 'Líder' : member.role === 'co-leader' ? 'Co-Líder' : 'Miembro' }}
+         </span>
+         <ng-container *ngIf="member.role === 'leader'">
+          <i class="fas fa-crown text-yellow-500"></i> <!-- Ícono de líder -->
+          {{ 'leader' | translate }}
+        </ng-container>
+        <ng-container *ngIf="member.role === 'co-leader'">
+          <i class="fas fa-user-shield text-blue-500"></i> <!-- Ícono de co-líder -->
+          {{ 'coLeader' | translate }}
+        </ng-container>
+        
+       </div>
+     </div>
+     
+
+  </li>
+</ul>
+
+
+  
+  <!-- Modal de Donación -->
+  <app-donation
+    *ngIf="showDonationModal"
+    [userId]="userId"
+    [allianceId]="userAlliance.id"
+    (donationComplete)="onDonationComplete()"
+    (donationCancel)="DonationCancel()"
+  ></app-donation>
+
+  <!-- Botón para Abandonar Alianza -->
+  <button (click)="leaveAlliance()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded mt-6">
+   {{'Abandonar Alianza'|translate}}
+  </button>
+
+  <!-- ConfirmDialog -->
+  <confirm-dialog 
+    *ngIf="showConfirmDialog" 
+    [message]="'¿Estás seguro de que quieres abandonar la alianza? No podrás unirte a otra alianza durante un tiempo.'" 
+    (confirmed)="onLeaveAllianceConfirm($event)">
+  </confirm-dialog>
+</div>
+
+ <!-- Condicional: Mostrar si el usuario es líder de una alianza -->
+<div *ngIf="userAlliance && (isLeader || isCoLeader)" class="mb-24">
+  <h1 class="text-4xl font-bold mb-6">{{ 'gestion_alianza' | translate }}</h1>
+  
+  <div class="bg-gray-800 p-6 rounded-lg shadow-lg relative">
+    <div class="flex justify-star mt-4">
+      <div class="relative inline-block w-32 h-32">
+        <img [src]="'assets/' + userAlliance.imagen" alt="Imagen de la alianza" class="w-full h-full object-cover"/>
+        <img [src]="'assets/marcos/' + userAlliance.marcos" alt="Marco seleccionado" class="w-full h-full object-cover absolute inset-0 pointer-events-none"/>
+      </div>
+    </div>
+    <h2 class="text-2xl font-semibold">{{ 'alianza' | translate }}: {{ userAlliance.name }}</h2>
+    <p class="mt-2">{{ 'balance' | translate }}: {{ userAlliance.balance_silver_coin }} {{ 'silver_coins' | translate }}</p>
+    <p class="mt-2">{{ 'balance' | translate }}: {{ userAlliance.balance_royal_gold }} {{ 'royal_gold' | translate }}</p>
+    <p class="mt-2">{{ 'aporte' | translate }}: {{ (userAlliance.aporte * 100).toFixed(1) }}% {{ 'diario' | translate }}</p>
+    <p class="mt-2">{{ 'descripcion' | translate }}: {{ userAlliance.description }}</p>
+    
+    <button (click)="openEditAllianceModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4">
+      {{ 'modificar_alianza' | translate }}
+    </button>
+  </div>
+
+  <!-- Modal de edición de la alianza -->
+  <div *ngIf="showEditAllianceModal" class="fixed inset-0 flex items-center justify-center z-50">
+    <div class="fixed inset-0 bg-gray-800 opacity-50"></div>
+    <div class="bg-gray-900 text-white p-6 rounded-lg shadow-lg z-10 modal-content w-full max-w-2xl">
+      <h2 class="text-xl font-bold mb-4">{{ 'modificar_alianza' | translate }}</h2>
+
+      <div class="border border-gray-600 rounded-lg p-4 mb-4">
+        <h3 class="text-lg font-medium mb-4">{{ 'informacion_general' | translate }}</h3>
+        <div class="mb-4">
+          <label class="block text-sm font-bold mb-2">{{ 'nombre' | translate }}</label>
+          <div class="flex items-center">
+            <input [(ngModel)]="updatedAlliance.name" placeholder="{{ 'nombre_alianza' | translate }}" class="bg-gray-900 text-white p-2 rounded w-full" [disabled]="!nameChangeAllowed">
+            <button (click)="openChangeNameModal()" class="ml-2 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">{{ 'modificar_nombre' | translate }}</button>
+          </div>
+        </div>
+        
+        <div *ngIf="showChangeNameModal" class="fixed inset-0 flex items-center justify-center z-50">
+          <div class="fixed inset-0 bg-gray-800 opacity-50"></div>
+          <div class="bg-gray-900 text-white p-6 rounded-lg shadow-lg z-10">
+            <h2 class="text-xl font-bold mb-4">{{ 'modificar_nombre_alianza' | translate }}</h2>
+            <p>{{ 'pago_confirmacion' | translate:{cost: nameChangeCost} }}</p>
+            <div class="flex justify-end mt-4">
+              <button (click)="confirmNameChange()" class="bg-green-500 text-white px-4 py-2 rounded mr-2 hover:bg-green-600">{{ 'aceptar' | translate }}</button>
+              <button (click)="closeChangeNameModal()" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">{{ 'cancelar' | translate }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border border-gray-600 rounded-lg p-4 mb-4">
+        <h3 class="text-lg font-medium mb-4">{{ 'aporte_alianza' | translate }}</h3>
+        <div class="mb-4">
+          <label class="block text-sm font-bold mb-2">{{ 'aporte' | translate }} (%)</label>
+          <input [(ngModel)]="updatedAlliance.aporte" placeholder="{{ 'aporte_diario' | translate }}" class="bg-gray-900 text-white p-2 rounded w-full" type="number" min="0" max="100" step="0.1" (input)="validateAporte()" [ngClass]="{'border-red-500': aporteInvalid}" title="{{ 'aporte_rango' | translate }}">
+          <p *ngIf="aporteInvalid" class="text-red-500 text-sm">{{ 'error_aporte' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="border border-gray-600 rounded-lg p-4 mb-4">
+        <h3 class="text-lg font-medium mb-4">{{ 'descripcion_alianza' | translate }}</h3>
+        <div class="mb-4">
+          <label class="block text-sm font-bold mb-2">{{ 'descripcion' | translate }}</label>
+          <textarea [(ngModel)]="updatedAlliance.description" placeholder="{{ 'descripcion_placeholder' | translate }}" class="bg-gray-900 text-white p-2 rounded w-full"></textarea>
+        </div>
+      </div>
+
+      <div class="border border-gray-600 rounded-lg p-4 mb-4">
+        <h3 class="text-lg font-medium mb-4 text-yellow-300">{{ 'seleccionar_marco' | translate }}</h3>
+        <div class="relative grid grid-cols-3 gap-4">
+          <div *ngFor="let frame of frames" (click)="selectFrame(frame)" class="cursor-pointer">
+            <img [src]="'assets/marcos/' + frame" alt="{{ 'marco' | translate }}" class="w-32 h-22 sm:h-32 object-cover border-2" [class.border-yellow-500]="frame === selectedFrame" [class.border-transparent]="frame !== selectedFrame"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="border border-gray-600 rounded-lg p-4">
+        <h3 class="text-lg font-medium mb-4 text-yellow-300">{{ 'cargar_imagen' | translate }}</h3>
+        <input type="file" (change)="onImageSelected($event)" accept=".png, .jpg, .jpeg" class="form-input w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" required/>
+
+        <div *ngIf="previewImage" class="relative mt-4">
+          <h3 class="text-yellow-300">{{ 'vista_previa' | translate }}</h3>
+          <div class="relative inline-block">
+            <img [src]="'assets/marcos/' + selectedFrame" alt="{{ 'marco_seleccionado' | translate }}" class="w-64 h-64 object-cover absolute inset-0 pointer-events-none"/>
+            <img [src]="previewImage" alt="{{ 'imagen_cargada' | translate }}" class="w-64 h-64 object-cover"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end mt-4">
+        <button (click)="saveAllianceChanges()" class="bg-blue-500 text-white px-4 py-2 rounded mr-2 hover:bg-blue-600">{{ 'guardar' | translate }}</button>
+        <button (click)="closeEditAllianceModal()" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">{{ 'cancelar' | translate }}</button>
+      </div>
+    </div>
+  </div>
+
+
+  
+      <!-- Gestión de Noticias -->
+
+<div class="container mx-auto p-4">
+  <!-- Gestión de Noticias -->
+  <div class="bg-gray-800 p-4 rounded-lg shadow-lg mb-4">
+    <h3 class="text-xl font-bold text-yellow-300">{{ 'noticias_alianza' | translate }}</h3>
+    <div class="mt-4">
+      <input [(ngModel)]="newNews" placeholder="{{ 'nueva_noticia' | translate }}" class="bg-gray-900 text-white p-2 rounded w-full focus:outline-none focus:ring focus:ring-blue-400">
+      <button (click)="addNews()" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded mt-2 w-full transition duration-300 shadow-md hover:shadow-lg">
+        {{ 'anadir_noticia' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Gestión de Minas y Tecnologías -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="bg-gray-800 p-4 rounded-lg shadow-lg">
+      <h3 class="text-xl font-bold text-yellow-300">{{ 'minas' | translate }}</h3>
+      <button (click)="manageMines()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-2 w-full transition duration-300 shadow-md hover:shadow-lg">
+        {{ 'gestionar_minas' | translate }}
+      </button>
+    </div>
+    
+    <div class="bg-gray-800 p-4 rounded-lg shadow-lg">
+      <h3 class="text-xl font-bold text-yellow-300">{{ 'tecnologias' | translate }}</h3>
+      <button (click)="manageTechnologies()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-2 w-full transition duration-300 shadow-md hover:shadow-lg">
+        {{ 'gestionar_tecnologias' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Gestión de Aportes -->
+  <div class="bg-gray-800 p-4 rounded-lg shadow-lg mt-4">
+    <h3 class="text-xl font-bold text-yellow-300">{{ 'aportes' | translate }}</h3>
+    <button *ngIf="!donationsEnabled; else donateButton"
+            (click)="openEnableDonationsModal()"
+            class="bg-blue-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-2 w-full transition duration-300 shadow-md hover:shadow-lg">
+      {{ 'habilitar_aportes' | translate }}
+    </button>
+    
+    <ng-template #donateButton>
+      <button (click)="goToDonationComponent()"
+              class="bg-blue-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-2 w-full transition duration-300 shadow-md hover:shadow-lg">
+        {{ 'aportar' | translate }}
+      </button>
+    </ng-template>
+  </div>
+
+  <!-- Cuartel de Alianza -->
+  <div class="bg-gray-800 p-4 rounded-lg shadow-lg mt-4">
+    <h3 class="text-xl font-bold text-yellow-300">{{ 'cuartel_alianza' | translate }}</h3>
+    <button (click)="irACuartelDeAlianza()" class="bg-red-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded mt-2 w-full transition duration-300 shadow-md hover:shadow-lg">
+      {{ 'ir_cuartel' | translate }}
+    </button>
+  </div>
+
+  <!-- Gestión de Solicitudes -->
+  <div class="bg-gray-800 p-4 rounded-lg shadow-lg mt-4">
+    <h3 class="text-xl font-bold text-yellow-300">{{ 'solicitudes' | translate }}</h3>
+    <button (click)="manageRequest()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-2 w-full transition duration-300 shadow-md hover:shadow-lg">
+      {{ 'gestionar_solicitudes' | translate }}
+    </button>
+  </div>
+
+  <!-- Miembros de la Alianza -->
+  <h3 class="text-xl font-bold mt-4 text-yellow-300">{{ 'miembros_alianza' | translate }}</h3>
+  <ul class="bg-white shadow-md rounded-lg p-4 divide-y divide-gray-200">
+    <li *ngFor="let member of members" 
+        class="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-2 p-2 hover:bg-gray-100 rounded-md transition duration-150 ease-in-out text-sm sm:text-base">
+      
+      <!-- Información del miembro -->
+      <div class="flex items-center space-x-2 mb-2 sm:mb-0">
+        <!-- Nombre del usuario -->
+        <span class="font-semibold text-gray-800">{{ member.username }}</span>
+
+        <!-- Rol del usuario con íconos de Tailwind -->
+        <div class="flex items-center space-x-1 text-gray-600">
+          <span>
+            {{ member.role === 'leader' ? ('lider' | translate) : member.role === 'co-leader' ? ('co_lider' | translate) : ('miembro' | translate) }}
+          </span>
+          <ng-container *ngIf="member.role === 'leader'">
+            <i class="fas fa-crown text-yellow-500"></i>
+          </ng-container>
+          <ng-container *ngIf="member.role === 'co-leader'">
+            <i class="fas fa-user-shield text-blue-500"></i>
+          </ng-container>
+        </div>
+      </div>
+      
+      <!-- Botones de acción -->
+      <div class="flex space-x-2 sm:space-x-4 w-full sm:w-auto sm:justify-end">
+        <!-- Botón de expulsar -->
+        <button *ngIf="isLeader && member.role !== 'leader'" 
+                (click)="openExpelMemberConfirmDialog(member.id)" 
+                class="bg-red-600 hover:bg-red-700 text-white font-bold py-1 px-2 rounded-md transition duration-150 ease-in-out text-xs sm:text-sm w-full sm:w-auto">
+          {{ 'expulsar' | translate }}
+        </button>
+        
+        <!-- Botón de designar como Co-Líder -->
+        <button *ngIf="isLeader && member.role !== 'co-leader' && member.role !== 'leader' && !coLeaderExists" 
+                (click)="designarCoLider(member.id)" 
+                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded-md transition duration-150 ease-in-out text-xs sm:text-sm w-full sm:w-auto">
+          {{ 'designar_co_lider' | translate }}
+        </button>
+        
+        <!-- Botón de quitar Co-Líder -->
+        <button *ngIf="isLeader && member.role === 'co-leader'" 
+                (click)="quitarCoLider(member.id)" 
+                class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-1 px-2 rounded-md transition duration-150 ease-in-out text-xs sm:text-sm w-full sm:w-auto">
+          {{ 'quitar_co_lider' | translate }}
+        </button>
+      </div>
+    </li>
+  </ul>
+
+
+
+
+  <div class="flex justify-end mt-4">
+    <button *ngIf="isLeader || isCoLeader"
+            (click)="confirmLeaveAlliance()"
+            class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
+      {{ 'abandonar_alianza' | translate }}
+    </button>
+  </div>
+</div>
+</div>
+  <confirm-dialog 
+    *ngIf="showConfirmDialog" 
+    [message]="'¿Estás seguro de que quieres expulsar a este miembro de la alianza?' | translate" 
+    (confirmed)="onExpelMemberConfirm($event)">
+  </confirm-dialog>
+  
+  <!-- Modal para confirmar habilitación de aportes -->
+  <div *ngIf="showEnableDonationsModal" class="fixed inset-0 flex items-center justify-center z-50">
+    <div class="fixed inset-0 bg-gray-800 opacity-50"></div>
+    <div class="bg-gray-900 text-white p-6 rounded-lg shadow-lg z-10">
+      <h2 class="text-xl font-bold mb-4">{{ 'confirmar_habilitacion_aportes' | translate }}</h2>
+      <p>{{ 'costo_habilitar_aportes' | translate: { cost: donationCost } }}</p>
+      <div class="flex justify-end mt-4">
+        <button (click)="enableDonations()" class="bg-blue-500 text-white px-4 py-2 rounded mr-2 hover:bg-blue-600">
+          {{ 'confirmar' | translate }}
+        </button>
+        <button (click)="closeEnableDonationsModal()" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+          {{ 'cancelar' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  
+    <!-- Modal de Donación -->
+    <app-donation
+      *ngIf="showDonationModal"
+      [userId]="userId"
+      [allianceId]="userAlliance.id"
+      (donationComplete)="onDonationComplete()"
+      (donationCancel)="DonationCancel()"
+    ></app-donation>
+    <div class="bottom-nav fixed bottom-0 left-1/2 transform -translate-x-1/2 bg-gray-800 p-2 flex z-50 rounded-t-lg space-x-4">
+      <a routerLink="/home" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'home'}" (click)="setCurrentSection('home')">
+          <img src="assets/images/casa.png" alt="Home" class="w-10 h-10 mb-1" />
+          <span class="text-l font-semibold">{{ 'home' | translate }}</span>
+      </a>
+      <a *ngIf="hasPortLand" (click)="sellResources(); setCurrentSection('vender')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'vender'}">
+          <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+          <span class="text-s font-semibold">{{ 'vender' | translate }}</span>
+      </a>
+      <a *ngIf="!hasPortLand" class="nav-item flex flex-col items-center text-gray-300 opacity-50 cursor-not-allowed" (click)="setCurrentSection('vender')">
+          <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+          <span class="text-s font-semibold">{{ 'vender' | translate }}</span>
+      </a>
+      <a (click)="goToAlliances(); setCurrentSection('alianza')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'alianza'}">
+          <img src="assets/images/alianza.png" alt="Alianza" class="w-10 h-10 mb-1" />
+          <span class="text-s font-semibold">{{ 'alianza' | translate }}</span>
+      </a>
+      <a (click)="goToCuartel(); setCurrentSection('cuartel')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'cuartel'}">
+          <img src="assets/images/cuartel.png" alt="Cuartel" class="w-10 h-10 mb-1" />
+          <span class="text-s font-semibold">{{ 'cuartel' | translate }}</span>
+      </a>
+      <a routerLink="/user-edit" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'perfil'}" (click)="setCurrentSection('perfil')">
+          <img src="assets/images/perfil.png" alt="Perfil" class="w-10 h-10 mb-1" />
+          <span class="text-s font-semibold">{{ 'perfil' | translate }}</span>
+      </a>
+    </div>
+ 
+      
+  </div>
+  
+  <!-- Modal de Donación -->
+

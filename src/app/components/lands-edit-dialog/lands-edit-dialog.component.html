@@ -1,0 +1,85 @@
+<div class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50">
+  <div class="bg-white p-6 rounded-lg shadow-lg max-h-screen overflow-y-auto w-full max-w-lg">
+    <h2 class="text-2xl font-bold mb-4">{{ land ? 'Editar Land' : 'Crear Nueva Land' }}</h2>
+    <form (ngSubmit)="submit()">
+
+      <!-- Nombre -->
+      <div class="mb-4">
+        <label class="block text-gray-700">Nombre</label>
+        <input type="text" [(ngModel)]="formData.name" name="name" class="form-input mt-1 block w-full">
+      </div>
+
+      <!-- Zona -->
+      <div class="mb-4">
+        <label class="block text-gray-700">Zona</label>
+        <select [(ngModel)]="formData.zone" name="zone" class="form-select mt-1 block w-full">
+          <option *ngFor="let zone of allowedZones" [value]="zone">{{ zone }}</option>
+        </select>
+      </div>
+
+      <!-- Nivel -->
+      <div class="mb-4">
+        <label class="block text-gray-700">Nivel</label>
+        <input type="number" [(ngModel)]="formData.level" name="level" class="form-input mt-1 block w-full" min="1">
+      </div>
+
+      <!-- Tipo -->
+      <div class="mb-4">
+        <label class="block text-gray-700">Tipo</label>
+        <select [(ngModel)]="formData.type" name="type" class="form-select mt-1 block w-full">
+          <option *ngFor="let type of landTypes" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+
+      <!-- Imagen normal -->
+      <div class="mb-4">
+        <label class="block text-gray-700">Imagen</label>
+        <input type="file" (change)="onImageChange($event)" name="image" class="mt-1 block w-full">
+        <div *ngIf="imagePreview" class="mt-2">
+          <img [src]="imagePreview" alt="Vista previa" class="w-32 h-32 object-cover">
+        </div>
+      </div>
+
+      <!-- Imagen comprada -->
+      <div class="mb-4">
+        <label class="block text-gray-700">Imagen Comprada</label>
+        <input type="file" (change)="onImageCompradaChange($event)" name="image_comprada" class="mt-1 block w-full">
+        <div *ngIf="imageCompradaPreview" class="mt-2">
+          <img [src]="imageCompradaPreview" alt="Vista previa" class="w-32 h-32 object-cover">
+        </div>
+      </div>
+
+      <!-- Imagen de fondo -->
+      <div class="mb-4">
+        <label class="block text-gray-700">Imagen de Fondo</label>
+        <input type="file" (change)="onFondoChange($event)" name="fondo" class="mt-1 block w-full">
+        <div *ngIf="fondoPreview" class="mt-2">
+          <img [src]="fondoPreview" alt="Vista previa" class="w-32 h-32 object-cover">
+        </div>
+      </div>
+
+      <!-- Durabilidad y Cantidad (solo si el tipo es 'Mina') -->
+      <div *ngIf="formData.type === 'Mine'" class="mb-4">
+        <label class="block text-gray-700">Durabilidad Mínima</label>
+        <input type="number" [(ngModel)]="formData.durabilidad_minima" name="durabilidad_minima" class="form-input mt-1 block w-full" min="0">
+      </div>
+
+      <div *ngIf="formData.type === 'Mine'" class="mb-4">
+        <label class="block text-gray-700">Durabilidad Máxima</label>
+        <input type="number" [(ngModel)]="formData.durabilidad_maxima" name="durabilidad_maxima" class="form-input mt-1 block w-full" min="0">
+      </div>
+
+      <div *ngIf="formData.type === 'Mine'" class="mb-4">
+        <label class="block text-gray-700">Cantidad</label>
+        <input type="number" [(ngModel)]="formData.cantidad" name="cantidad" class="form-input mt-1 block w-full" min="0">
+      </div>
+
+
+      <!-- Botones de acción -->
+      <div class="flex justify-end">
+        <button type="button" (click)="close()" class="mr-2 bg-gray-500 text-white px-4 py-2 rounded">Cancelar</button>
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>

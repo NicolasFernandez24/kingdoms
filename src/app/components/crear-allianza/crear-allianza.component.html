@@ -1,0 +1,126 @@
+<div *ngIf="isLoading" class="loader-container">
+  <div class="loader"></div>
+  <p class="text-yellow-300 text-lg">{{ 'creando_alianza' | translate }}</p>
+</div>
+ 
+<div class="fixed top-[70px] right-4 bg-gray-700 p-2 rounded-lg shadow-lg flex space-x-2 z-50">
+  <button 
+    (click)="switchLanguage('en')" 
+    class="text-gray-300 hover:text-pink-500 focus:outline-none">
+    <img src="https://cdn-icons-png.flaticon.com/512/555/555526.png" alt="English" class="w-6 h-6 rounded-full">
+  </button>
+  <button 
+  (click)="switchLanguage('es')" 
+  class="text-gray-300 hover:text-pink-500 focus:outline-none">
+  <img src="https://cdn-icons-png.flaticon.com/512/197/197593.png" alt="Español" class="w-6 h-6 rounded-full">
+</button>
+</div>
+
+<div *ngIf="!isLoading">
+  <div class="p-6 bg-gray-900 text-white min-h-screen">
+    <div class="max-w-3xl mx-auto bg-gray-800 p-6 rounded-lg shadow-lg border border-gray-700">
+      <h1 class="text-4xl font-bold mb-6 text-yellow-500">{{ 'crear_nueva_alianza' | translate }}</h1>
+      <button 
+        class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg"
+        (click)="router.navigate(['/home'])">
+        {{ 'home' | translate }}
+      </button>
+
+      <!-- Mensaje de alerta -->
+      <div *ngIf="showAlert" class="bg-red-600 text-white p-4 rounded-lg mb-4">
+        {{ alertMessage }}
+      </div>
+
+      <!-- Formulario de creación de alianza -->
+      <form (ngSubmit)="createAlliance()">
+        <div class="mb-4">
+          <label class="block text-lg font-medium mb-2 text-yellow-300">{{ 'nombre_alianza' | translate }}:</label>
+          <input 
+            [(ngModel)]="allianceName" 
+            name="name" 
+            type="text" 
+            class="form-input w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" 
+            placeholder="{{ 'nombre_alianza_placeholder' | translate }}" 
+            required 
+            (blur)="checkAllianceNameAvailability()"
+          />
+          <p *ngIf="!nameAvailable" class="text-red-400 text-sm mt-2">{{ 'nombre_alianza_en_uso' | translate }}</p>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-lg font-medium mb-2 text-yellow-300">{{ 'descripcion' | translate }}:</label>
+          <textarea 
+            [(ngModel)]="allianceDescription" 
+            name="description" 
+            class="form-input w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" 
+            placeholder="{{ 'descripcion_placeholder' | translate }}" 
+            required
+          ></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-lg font-medium mb-2 text-yellow-300">{{ 'aporte' | translate }} ({{ '%' | translate }}):</label>
+          <input 
+            [(ngModel)]="contribution" 
+            name="contribution" 
+            type="number" 
+            min="0" 
+            max="100" 
+            class="form-input w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" 
+            placeholder="{{ 'aporte_placeholder' | translate }}" 
+            required 
+          />
+          <p class="text-gray-400 text-sm mt-2">{{ 'nota_aporte' | translate }}</p>
+        </div>
+
+        <div class="border border-gray-600 rounded-lg p-4 mb-4">
+          <h3 class="text-lg font-medium mb-4 text-yellow-300">{{ 'selecciona_marco' | translate }}:</h3>
+          <div class="relative grid grid-cols-3 gap-4">
+            <div *ngFor="let frame of frames" (click)="selectFrame(frame)" class="cursor-pointer">
+              <img 
+                [src]="'assets/marcos/' + frame" 
+                alt="Marco" 
+                class="w-32 h-22 sm:h-32 object-cover border-2" 
+                [class.border-yellow-500]="frame === selectedFrame" 
+                [class.border-transparent]="frame !== selectedFrame"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mostrar vista previa de la imagen dentro del marco seleccionado -->
+        <div class="mt-4">
+          <label class="block text-lg font-medium mb-2 text-yellow-300">{{ 'cargar_imagen' | translate }}:</label>
+          <input 
+            type="file" 
+            (change)="onImageSelected($event)" 
+            accept="image/*" 
+            class="form-input w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500" 
+            required
+          />
+        
+          <!-- Mostrar la vista previa solo si hay una imagen cargada -->
+          <div *ngIf="previewImage" class="relative mt-4">
+            <h3 class="text-yellow-300">{{ 'vista_previa_imagen' | translate }}:</h3>
+
+            <!-- Contenedor del marco y la imagen cargada -->
+            <div class="relative inline-block">
+              <!-- Marco seleccionado -->
+              <img [src]="'assets/marcos/' + selectedFrame" alt="Marco seleccionado" class="w-64 h-64 object-cover absolute inset-0 pointer-events-none"/>
+              
+              <!-- Imagen cargada -->
+              <img [src]="previewImage" alt="Imagen cargada" class="w-64 h-64 object-cover"/>
+            </div>
+          </div>
+        </div>
+
+        <button 
+          type="submit" 
+          class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 ease-in-out transform hover:scale-105"
+          [disabled]="!nameAvailable || existingAlliance">
+          {{ 'crear_alianza' | translate }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="lands-container p-4 bg-gray-800 rounded-lg shadow-lg" 
+     [ngStyle]="{
+       'background-image': 'url(' + fondoZonaImage + ')', 
+       'background-size': '100% 100%', 
+       'background-repeat': 'no-repeat', 
+       'background-position': 'center'
+     }">
+
+  <h2 class="text-2xl font-bold text-white mb-4">Lands in {{ zone }}</h2>
+  <div *ngFor="let level of getLevels()" class="level-container mb-4">
+    <div class="lands-grid grid grid-cols-5 gap-2 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-5">
+      <div *ngFor="let land of groupedLands[level]" class="land-item relative" (click)="onLandClick(land)">
+        <img [src]="getLandImage(land)" alt="{{ land.name }}" class="land-image">
+
+<!-- Barra de progreso estilo Clash of Clans para conquista -->
+<div *ngIf="land.isConquering && getConquestProgress(land) < 100" class="absolute bottom-0 left-0 w-full">
+  <div class="progress-container w-full flex justify-center items-center">
+    <div class="progress-square bg-white border-2 border-yellow-600 rounded-md flex items-center justify-center p-1">
+      <div class="progress bg-gradient-to-r from-yellow-400 to-red-500 h-4 rounded-md transition-all duration-500 ease-in-out shadow-lg" 
+           [style.width]="getConquestProgress(land) + '%'" 
+           style="width: 100%;"></div>
+    </div>
+  </div>
+  <p class="text-xs text-white text-center mt-1">{{ getConquestProgress(land) | number: '1.0-1' }}%</p>
+</div>
+
+<!-- Barra de progreso de mejora de estructura -->
+<div *ngIf="land.isUpgrading" class="absolute bottom-0 left-0 w-full">
+  <div class="progress-container w-full flex justify-center items-center">
+    <div class="progress-square bg-white border-2 border-green-600 rounded-md flex items-center justify-center p-1">
+      <div class="progress bg-gradient-to-r from-green-400 to-green-600 h-4 rounded-md transition-all duration-500 ease-in-out shadow-lg" 
+           [style.width]="getUpgradeProgress(land) + '%'" 
+           style="width: 100%;"></div>
+    </div>
+  </div>
+  <p class="text-xs text-white text-center mt-1">{{ getUpgradeProgress(land) }}%</p>
+</div>
+
+
+
+
+        <!-- Ícono de exclamación si hay recurso pendiente -->
+        <div *ngIf="land.hasPendingResource && land.isPurchased" class="absolute top-1 right-1">
+          <span class="animate-bounce bg-red-600 text-white rounded-full h-7 w-7 flex items-center justify-center text-lg">!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

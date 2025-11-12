@@ -1,0 +1,413 @@
+/* Estructura general */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #2b2d2f, #1f2937);
+  min-height: 100vh;
+  padding: 2rem;
+  margin: 0;
+}
+
+/* Barra de navegación superior */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  background-color: rgba(31, 41, 55, 0.9);
+  padding: 0.5rem 1rem;
+}
+
+/* Elementos del navbar */
+.user-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Menú desplegable */
+.dropdown-menu {
+  background: #1f2937;
+  border-radius: 8px;
+  position: absolute;
+  top: calc(100% + 0.5rem); /* Asegúrate de que esté justo debajo del botón */
+  right: 0;
+  width: 200px;
+  z-index: 100; /* Aumentar z-index para asegurarte de que esté encima de otros elementos */
+  overflow: hidden;
+}
+
+
+/* Navegación de zonas */
+.zones-navigation {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto; /* Solo scroll horizontal */
+}
+
+.zones-navigation button {
+  background-color: #1f2937;
+  border: none;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Iconos personalizados */
+.icon {
+  width: 30px;
+  height: 30px;
+  margin-left: 0.2rem;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 2px;
+}
+
+/* Colores personalizados para los iconos */
+.gold-icon {
+  color: #fbbf24;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-in;
+}
+
+/* Efectos de interacción */
+.daily-income {
+  border-radius: 0.5rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.daily-income:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Cargando */
+.loading-overlay {
+  z-index: 10;
+}
+
+.loader {
+  border-top-color: transparent;
+}
+
+/* Otros ajustes de texto y colores */
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.bg-blue-500 {
+  background-color: #3b82f6;
+}
+
+/* Contenedor de cuartel */
+.cuartel-container {
+  padding: 80px 0; /* Ajuste para espacios superior e inferior */
+  background-color: #1f2937;
+}
+
+/* Barras superior e inferior */
+
+
+.bottom-nav {
+  height: 80px; /* Altura de la barra de navegación */
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.4);
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  background-color: #333; /* Color de fondo gris oscuro */
+  display: flex; /* Asegurarse de que sea flexible */
+  justify-content: center; /* Centrar contenido horizontalmente */
+  align-items: center; /* Centrar contenido verticalmente */
+}
+
+/* Estilo de los botones */
+.nav-item {
+  text-align: center;
+  color: #ccc;
+  transition: transform 0.2s, color 0.3s;
+  padding: 10px; /* Aumentar padding para más espacio alrededor del texto */
+  border-radius: 10px; /* Redondeado para diferenciar cada botón */
+  margin: 0 5px; /* Espacio entre los botones */
+}
+
+.nav-item:hover {
+  transform: scale(1.1); /* Efecto al pasar el mouse */
+}
+
+/* Imágenes más grandes */
+.nav-item img {
+  width: 45px; /* Tamaño del icono */
+  height: 45px; /* Tamaño del icono cuadrado */
+  margin-bottom: 0.5rem; /* Espaciado debajo de la imagen */
+}
+
+/* Texto sin subrayado y con mejor estilo */
+.nav-item span {
+  font-size: 15px; /* Tamaño de fuente más pequeño */
+  font-weight: 500; /* Mantener negrita si es necesario */
+  border-bottom: none; /* Asegurarte de que no haya borde inferior */
+  text-decoration: none; /* Eliminar cualquier subrayado */
+  color: #ccc; /* Color por defecto del texto */
+}
+
+/* Cambiar color al pasar el mouse */
+.nav-item:hover span {
+  text-decoration: underline; /* Efecto al pasar el mouse */
+  color: #ecc900; /* Cambiar el color del texto al pasar el mouse */
+}
+
+/* Color activo */
+.text-pink-500 {
+  color: #ecc900; /* Color amarillo dorado */
+}
+
+/* Filtro amarillo para imágenes activas */
+.active-item img {
+  filter: brightness(0) invert(1) sepia(1) saturate(500%) hue-rotate(45deg); /* Hace la imagen amarilla */
+  border: 2px solid #ecc900; /* Contorno amarillo alrededor de la imagen */
+  border-radius: 50%; /* Para dar un aspecto redondeado al contorno */
+}
+/* Ajuste para pantallas más pequeñas */
+@media (max-width: 500px) {
+  .nav-item img {
+    width: 37px; /* Reducción del tamaño del icono */
+    height: 37px;
+  }
+
+  .nav-item span {
+    font-size: 14px; /* Reducir el tamaño de la fuente */
+  }
+}
+
+
+/* Contenedor para hacer que las zonas VIP sean responsive */
+.vip-zones-container {
+  background-color: rgba(255, 215, 0, 0.1); /* Fondo dorado claro */
+  border-color: gold; /* Borde dorado */
+}
+
+/* Hacer que los botones ocupen todo el espacio disponible en pantallas pequeñas */
+.vip-zone-button {
+  font-size: 16px; /* Tamaño de fuente uniforme */
+  flex-grow: 1; /* Crece en pantallas pequeñas */
+}
+
+/* Estilo responsive para eliminar la barra de desplazamiento */
+.vip-zones-navigation {
+  flex-wrap: wrap; /* Los elementos se ajustan en varias filas si es necesario */
+  justify-content: center; /* Centrar en pantallas pequeñas */
+  overflow: hidden; /* Elimina la barra de desplazamiento horizontal */
+}
+
+/* Estilo para cada botón */
+.vip-zone-button {
+  transition: transform 0.2s;
+  padding: 10px;
+}
+
+.vip-zone-button:hover {
+  background-color: rgba(255, 255, 255, 0.2); /* Efecto al pasar el mouse */
+  transform: scale(1.05); /* Aumentar el tamaño ligeramente */
+}
+
+/* Elimina cualquier borde, sombra o fondo alrededor del icono */
+.icon  {
+  margin: 0; 
+  padding: 0;
+  border: none; /* Elimina cualquier borde */
+  box-shadow: none; /* Elimina cualquier sombra que pueda estar causando el recuadro */
+  background: none; 
+  width: 20px; /* Tamaño ajustado */
+  margin-right: 8px; /* Separación entre ícono y texto */
+}
+
+/* Estilo solo para Cyberpunk (neón, LED) */
+.font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+  color: #ff0080; /* Color rosa neón */
+  text-shadow: 0 0 5px rgba(255, 0, 128, 0.7), 0 0 10px rgba(255, 0, 128, 0.7);
+  background-color: rgba(255, 0, 128, 0.1); /* Fondo tenue rosa */
+  border: 2px solid rgba(255, 0, 128, 0.7); /* Borde neón */
+  box-shadow: 0 0 10px rgba(255, 0, 128, 0.7); /* Efecto de LED */
+  font-size: 16px;
+}
+
+/* Estilo para Zombies (verde radiactivo) */
+.font-creepster {
+  font-family: 'Creepster', cursive;
+  color: #00ff00; /* Verde neón */
+  background-color: rgba(0, 255, 0, 0.1); /* Fondo tenue verde */
+  border: 2px solid rgba(0, 255, 0, 0.7); /* Borde verde radiactivo */
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.7), 0 0 10px rgba(0, 255, 0, 0.7);
+  font-size: 16px;
+}
+
+/* Estilo para Vikingos (frío, azul) */
+.font-uncial {
+  font-family: "Metamorphous", serif;
+  color: #1e90ff; /* Celeste */
+  background-color: rgba(30, 144, 255, 0.1); /* Fondo tenue azul */
+  border: 2px solid rgba(30, 144, 255, 0.7); /* Borde de hielo */
+  text-shadow: 0 0 5px rgba(30, 144, 255, 0.7), 0 0 10px rgba(30, 144, 255, 0.7);
+  font-size: 16px;
+}
+
+/* Estilo para Egipcios (dorado brillante) */
+.font-medieval {
+  font-family: 'MedievalSharp', cursive;
+  color: #ffd700; /* Amarillo dorado */
+  background-color: rgba(255, 215, 0, 0.1); /* Fondo tenue dorado */
+  border: 2px solid rgba(255, 215, 0, 0.7); /* Borde dorado */
+  text-shadow: 0 0 5px rgba(255, 215, 0, 0.7), 0 0 10px rgba(255, 215, 0, 0.7);
+  font-size: 16px;
+}
+
+/* Para darle más protagonismo al botón seleccionado */
+.vip-zone-button.selected {
+  transform: scale(1.05);
+  transition: transform 0.2s;
+}
+
+/* Para pantallas más pequeñas (por debajo de 600px) */
+@media (max-width: 600px) {
+  .vip-zones-container {
+    padding: 0px; /* Reduce el relleno general */
+    display: flex; /* Usa flexbox para alinear los botones */
+    flex-wrap: wrap; /* Permite que los botones se ajusten en múltiples filas */
+    justify-content: flex-start; /* Alinea los botones a la izquierda */
+    width: 100%; /* Asegura que el contenedor ocupe el 100% del ancho disponible */
+    max-width: 1200px; /* Define un ancho máximo */
+  }
+
+  .vip-zone-button {
+    font-size: 5px; /* Reduce el tamaño de fuente */
+    padding: 5px; /* Espaciado interno uniforme */
+    flex: 1 1 20%; /* Hacer que todos los botones ocupen el mismo espacio */
+    display: flex; /* Asegura que el botón actúe como un contenedor flexible */
+    flex-direction: column; /* Cambia a dirección de columna */
+    align-items: center; /* Centra horizontalmente */
+    margin: 0; /* Elimina espacio entre botones */
+    box-sizing: border-box; /* Asegura que el padding no afecte el tamaño total */
+  }
+
+  .vip-zone-button:hover {
+    transform: scale(1.03); /* Efecto más suave en pantallas pequeñas */
+  }
+
+  .icon {
+    width: 14px; /* Ajustar tamaño del icono para pantallas pequeñas */
+    margin-bottom: 0px; /* Espacio entre el icono y el texto */
+  }
+
+  /* Ajusta las fuentes especiales para que sean más pequeñas o más grandes en pantallas chicas */
+  .font-orbitron {
+    font-size: 11px; /* Reduce el tamaño de la fuente para Orbitron */
+  }
+
+  .font-creepster {
+    font-size: 12px; /* Tamaño de fuente estándar */
+  }
+
+  .font-uncial {
+    font-size: 14px; 
+  }
+
+  .font-medieval {
+    font-size: 13px; /* Aumenta el tamaño de las fuentes especiales */
+  }
+
+  /* Los contenedores de navegación eliminan la barra de desplazamiento y se ajustan */
+  .vip-zones-navigation {
+    display: flex; /* Asegura que la navegación use flexbox */
+    flex-wrap: wrap; /* Se ajustan a múltiples filas si es necesario */
+    justify-content: flex-start; /* Alineación centrada en pantallas pequeñas */
+  }
+}
+
+/* Opcional: Estilos para pantallas medianas (entre 600px y 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .vip-zones-container {
+    width: 100%; /* Asegura que el contenedor ocupe el 100% del ancho disponible */
+    max-width: 1200px; /* Define un ancho máximo */
+    display: flex; /* Mantiene el uso de flexbox en pantallas medianas */
+    justify-content: flex-start; /* Alinea los botones a la izquierda */
+  }
+
+  .vip-zone-button {
+    font-size: 14px; /* Tamaño de fuente intermedio */
+    padding: 4px;
+    flex: 1; /* Todos los botones ocuparán el mismo espacio */
+    margin: 0; /* Elimina espacio entre botones */
+  }
+
+  .icon {
+    width: 20px; /* Tamaño del icono para pantallas medianas */
+  }
+
+  .font-orbitron {
+    font-size: 12px; /* Tamaño más pequeño para Orbitron */
+  }
+
+  .font-creepster {
+    font-size: 14px; /* Tamaño de fuente estándar */
+  }
+
+  .font-uncial,
+  .font-medieval {
+    font-size: 16px; /* Aumenta el tamaño de las fuentes especiales */
+  }
+}
+.loaderla {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 20px;
+  z-index: 9999; /* Asegúrate de que esté por encima de otros elementos */
+}
+
+.success-dialog {
+  background-color: rgb(255, 252, 252); /* Fondo semitransparente para el diálogo */
+  color: rgb(0, 0, 0); /* Color de texto blanco */
+  border-radius: 8px; /* Bordes redondeados */
+  padding: 20px; /* Espaciado interno */
+  position: fixed; /* Posición fija para centrar el diálogo */
+  top: 50%; /* Centrar verticalmente */
+  left: 50%; /* Centrar horizontalmente */
+  transform: translate(-50%, -50%); /* Ajustar para centrar */
+  z-index: 1000; /* Asegurarse de que esté en la parte superior */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Sombra para dar profundidad */
+}
+
+.success-dialog button {
+  background-color: #4CAF50; /* Color del botón (verde) */
+  color: white; /* Color de texto del botón */
+  border: none; /* Sin borde */
+  padding: 10px 20px; /* Espaciado interno del botón */
+  border-radius: 5px; /* Bordes redondeados del botón */
+  cursor: pointer; /* Cursor de puntero en hover */
+}
+
+.success-dialog button:hover {
+  background-color: #45a049; /* Color al pasar el mouse sobre el botón */
+}

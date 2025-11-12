@@ -1,0 +1,144 @@
+.tournament-container {
+  background: linear-gradient(to bottom, #1e293b, #0f172a);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+}
+
+.bracket {
+  gap: 1rem;
+}
+
+.round {
+  margin-bottom: 2rem;
+}
+
+.participant {
+  border: 2px solid transparent;
+  transition: border-color 0.5s ease, transform 0.3s ease;
+}
+
+.participant:hover {
+  border-color: #facc15;
+}
+
+.line-to-next {
+  position: absolute;
+  top: 50%;
+  right: -1.5rem;
+  width: 3rem;
+  height: 2px;
+  background-color: #facc15;
+  animation: pulse-line 1.5s infinite alternate;
+}
+
+@keyframes pulse-line {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.eliminated {
+  background: rgba(220, 38, 38, 0.8);
+  opacity: 0.7;
+}
+
+.eliminated-cross::after {
+  content: "❌";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  color: #dc2626;
+}
+
+.final-winner {
+  background: linear-gradient(to bottom, #f59e0b, #d97706);
+  border: 3px solid #facc15;
+  box-shadow: 0 10px 20px rgba(250, 204, 21, 0.8);
+}
+
+
+
+  .bottom-nav {
+    height: 80px; /* Altura de la barra de navegación */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.4);
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    background-color: #333; /* Color de fondo gris oscuro */
+    display: flex; /* Asegurarse de que sea flexible */
+    justify-content: center; /* Centrar contenido horizontalmente */
+    align-items: center; /* Centrar contenido verticalmente */
+  }
+  
+  /* Estilo de los botones */
+  .nav-item {
+    text-align: center;
+    color: #ccc;
+    transition: transform 0.2s, color 0.3s;
+    padding: 10px; /* Aumentar padding para más espacio alrededor del texto */
+    border-radius: 10px; /* Redondeado para diferenciar cada botón */
+    margin: 0 5px; /* Espacio entre los botones */
+  }
+  
+  .nav-item:hover {
+    transform: scale(1.1); /* Efecto al pasar el mouse */
+  }
+  
+  /* Imágenes más grandes */
+  .nav-item img {
+    width: 45px; /* Tamaño del icono */
+    height: 45px; /* Tamaño del icono cuadrado */
+    margin-bottom: 0.5rem; /* Espaciado debajo de la imagen */
+  }
+  
+  /* Texto sin subrayado y con mejor estilo */
+  .nav-item span {
+    font-size: 15px; /* Tamaño de fuente más pequeño */
+    font-weight: 500; /* Mantener negrita si es necesario */
+    border-bottom: none; /* Asegurarte de que no haya borde inferior */
+    text-decoration: none; /* Eliminar cualquier subrayado */
+    color: #ccc; /* Color por defecto del texto */
+  }
+  
+  /* Cambiar color al pasar el mouse */
+  .nav-item:hover span {
+    text-decoration: underline; /* Efecto al pasar el mouse */
+    color: #ecc900; /* Cambiar el color del texto al pasar el mouse */
+  }
+  
+  /* Color activo */
+  .text-pink-500 {
+    color: #ecc900; /* Color amarillo dorado */
+  }
+  
+  /* Filtro amarillo para imágenes activas */
+  .active-item img {
+    filter: brightness(0) invert(1) sepia(1) saturate(500%) hue-rotate(45deg); /* Hace la imagen amarilla */
+    border: 2px solid #ecc900; /* Contorno amarillo alrededor de la imagen */
+    border-radius: 50%; /* Para dar un aspecto redondeado al contorno */
+  }
+  
+  
+  /* Estilos para los elementos de la interfaz */
+  .home-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+  }
+  
+  @media (max-width: 500px) {
+    .nav-item img {
+      width: 37px; /* Reducción del tamaño del icono */
+      height: 37px;
+    }
+  
+    .nav-item span {
+      font-size: 14px; /* Reducir el tamaño de la fuente */
+    }
+  }

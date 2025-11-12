@@ -1,0 +1,234 @@
+<div class="fixed inset-0 flex items-center justify-center z-50">
+  <!-- Fondo semitransparente -->
+  <div class="absolute inset-0 bg-black bg-opacity-50 z-40"></div>
+
+  <!-- Contenido del modal con imagen de fondo -->
+  <div class="lands-container relative p-4 rounded-lg shadow-lg max-w-xs w-full overflow-y-auto max-h-[70vh] z-50"
+     [ngStyle]="{
+         'background-image': land.fondo ? 'url(assets/' + land.fondo + ')' : 'none',
+         'background-color': land.fondo ? 'transparent' : 'white',
+         'background-size': 'cover',
+         'background-position': 'center'
+       }">
+    
+    <!-- Botón de cerrar -->
+    <button (click)="closeModal()" class="absolute top-2 right-2 text-gray-700 hover:text-gray-900 focus:outline-none z-20">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+ 
+    
+    <div 
+    class="relative w-full max-w-md mx-auto mb-2" 
+    style="height: 350px;">
+    
+    <!-- Imagen de la Land si es tipo 'Mine' y está comprada -->
+    <ng-container *ngIf="land.type === 'Mine' && isLandConquered; else defaultLand">
+      <img *ngIf="getDurabilityStyle() && getDurabilityStyle().label" 
+           [src]="'assets/durabilidad/' + land.zone.toLowerCase() + '/' + getDurabilityStyle().label + '.gif'" 
+           alt="{{ land.name }}" 
+           class="object-cover rounded-md" 
+           style="max-width: 100%; height: 90%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20;">
+    </ng-container>
+    
+    
+    <!-- Imagen default de la Land si no cumple las condiciones anteriores -->
+    <ng-template #defaultLand>
+      <img *ngIf="land.image" 
+           [src]="'assets/' + land.image" 
+           alt="{{ land.name }}" 
+           class="object-cover rounded-md" 
+           style="max-width: 80%; height: 60%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20;">
+    </ng-template>
+    
+  </div>
+  
+  
+
+  
+  
+    
+ <!-- Detalles de la Land debajo de la imagen -->
+<div class="text-xs text-gray-700 text-left mx-auto w-full mt-2">
+  <p class="mb-1"><strong>{{ 'LEVEL' | translate }}:</strong> {{ land.level }}</p>
+  <p class="mb-1"><strong>{{ 'ZONE' | translate }}:</strong> {{ land.zone }}</p>
+  <p class="mb-1"><strong>{{ 'TYPE' | translate }}:</strong> {{ land.type }}</p>
+  <p class="mb-1"><strong>{{ 'CONQUEST_TIME' | translate }}:</strong> {{ conquestTime }} {{ 'MINUTES' | translate }}</p>
+  <p class="mb-1"><strong>{{ 'DAILY_SILVER' | translate }}:</strong> {{ silverDia }}</p>
+
+  <ng-container *ngIf="land.type === 'gratis'; else showPrice">
+    <p class="mb-1"><strong>{{ 'PRICE_SILVER' | translate }}:</strong> {{ 'FREE' | translate }}</p>
+    <p class="mb-1"><strong>{{ 'PRICE_ROYAL_GOLD' | translate }}:</strong> {{ 'FREE' | translate }}</p>
+  </ng-container>
+
+  <ng-template #showPrice>
+    <p class="mb-1"><strong>{{ 'PRICE_SILVER' | translate }}:</strong> {{ price }}</p>
+    <p class="mb-1"><strong>{{ 'PRICE_ROYAL_GOLD' | translate }}:</strong> {{ goldSettings }}</p>
+  </ng-template>
+
+<!-- Selector de método de pago -->
+<div *ngIf="!isLandConquered && canConquer && land.type !== 'gratis'" class="mb-2">
+<label class="block text-xs">{{ 'PAYMENT_METHOD' | translate }}:</label>
+<select [(ngModel)]="paymentMethod" class="form-select mt-1 block w-full text-xs">
+<option value="silver">{{ 'SILVER_COIN' | translate }}</option>
+<option value="gold">{{ 'ROYAL_GOLD' | translate }}</option>
+</select>
+</div>
+
+<!-- Sección de Minería -->
+<ng-container *ngIf="land.type === 'Mine'">
+<!-- Durabilidad Mínima y Máxima -->
+<div class="mt-2 font-medium text-xs">
+{{ 'DURABILITY' | translate }}: {{ land.durabilidad_minima }} - {{ land.durabilidad_maxima }}
+</div>
+
+<!-- Barra de Vida (sin cambios) -->
+<div class="durability-bar mt-2" [ngStyle]="{ 'background-color': getDurabilityStyle().color }">
+<div class="progress-overlay"
+     [ngStyle]="{ 
+       'width.%': (land.desgasteActual / land.durabilidad) * 100 
+     }"></div>
+<span class="progress-text">
+   {{ getDurabilityStyle().label }} - {{ land.durabilidad }} / {{ land.durabilidad - land.desgasteActual }}
+</span>
+</div>
+
+<!-- Recursos y Producción -->
+<h3 class="mt-2 text-xs font-medium">{{ 'PROBABILITIES' | translate }}:</h3>
+<ng-container *ngIf="loading">{{ 'LOADING_RESOURCES' | translate }}...</ng-container>
+<ng-container *ngIf="!loading && resources.length">
+<ul class="mb-2">
+  <li *ngFor="let resource of resources" class="flex items-center mb-1 text-xs">
+    <img [src]="'assets/' + resource.image" alt="{{ resource.name }}" 
+         class="resource-image w-6 h-6 mr-1" />
+    <span class="font-semibold">{{ resource.name }}</span>
+    <span class="text-xs text-gray-500 ml-2">- {{ 'PROBABILITY' | translate }}: {{ viewProbabilities[resource.id] }}%</span>
+  </li>
+</ul>
+</ng-container>
+
+<div class="mt-2 text-xs font-medium">
+<ng-container *ngIf="land.cantidad === 1">
+  {{ 'PRODUCTION' | translate }}: 1 {{ 'RESOURCE' | translate }}
+</ng-container>
+<ng-container *ngIf="land.cantidad > 1">
+  {{ 'PRODUCTION' | translate }}: 1-{{ land.cantidad }} {{ 'RESOURCES' | translate }}
+</ng-container>
+</div>
+</ng-container>
+
+
+      
+         
+    <div *ngIf="loading" class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-75 z-50">
+      <div class="loader w-12 h-12 border-4 border-t-4 border-blue-500 rounded-full animate-spin"></div>
+    </div>
+    
+<!-- Sección de Land Conquistada -->
+<div *ngIf="isLandConquered" class="flex items-center space-x-2 animate-pulse">
+  <span class="text-green-500 font-bold">{{ 'land.acquired' | translate }}</span>
+  <svg class="w-6 h-6 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+  </svg>
+  <button (click)="closeModal()" class="bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500">{{ 'button.close' | translate }}</button>
+</div>
+
+<!-- Botón de Reclamar Recurso -->
+<div *ngIf="showClaimResourceButton && isLandConquered && !loading" class="mt-4">
+  <button (click)="claimResource()" class="bg-gradient-to-r from-blue-400 to-blue-600 text-white py-2 px-4 rounded-lg shadow-md hover:from-blue-500 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-50 transition duration-200 ease-in-out flex items-center mb-10">
+    {{ 'button.claimResource' | translate }}
+  </button>
+</div>
+
+<!-- Barra de Progreso de Conquista -->
+<div *ngIf="conquestInProgress">
+  <p class="text-gray-700 mb-4">{{ 'conquest.inProgress' | translate }} {{ conquestProgress | number: '1.0-0' }}%</p>
+  <div class="w-full bg-gray-200 rounded-full h-4">
+    <div class="bg-blue-500 h-4 rounded-full" [style.width.%]="conquestProgress"></div>
+  </div>
+  <button (click)="closeModal()" class="bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500">{{ 'button.close' | translate }}</button>
+</div>
+
+<!-- Mensaje de Éxito -->
+<div *ngIf="showSuccessMessage" class="success-modal">
+  <div class="modal-content">
+    <h2>{{ succesMessage }}</h2>
+    <div class="resources-grid">
+      <div *ngFor="let resource of reclaimedResources" class="resource-item">
+        <img [src]="'assets/' +resource.image" alt="{{ resource.name }}">
+        <p>{{ resource.name }}</p>
+      </div>
+    </div>
+    <button (click)="closeModalres()">{{ 'button.close' | translate }}</button>
+  </div>
+</div>
+
+<!-- Mensaje de Error -->
+<div *ngIf="showErrorMessage" class="notification notification-error">
+  {{ errorMessage }}
+</div>
+
+<!-- Botones para Conquistar o Cerrar -->
+<div *ngIf="!isLandConquered && !conquestInProgress" class="flex justify-between mt-4">
+  <button *ngIf="!isLandConquered && canConquer" (click)="startConquest()" class="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500">
+    {{ 'button.conquerLand' | translate }}
+  </button>
+  <button (click)="closeModal()" class="bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500">{{ 'button.close' | translate }}</button>
+</div>
+
+<!-- Mensaje sobre Civilización Avanzada -->
+<div *ngIf="land.inteligencia === 1" class="mt-4 bg-green-100 text-green-800 p-4 rounded-lg shadow-md">
+  <strong>{{ 'land.advancedCivilization' | translate }}</strong> {{ 'land.extraSilver' | translate }}
+</div>
+
+<!-- Detalles de la Estructura -->
+<div *ngIf="structure && land.type === 'Structure'" class="mt-4">
+  <h3 class="text-lg font-semibold mb-2">{{ 'structure.details' | translate }}</h3>
+  <p class="text-gray-700"><strong>{{ 'structure.currentLevel' | translate }}:</strong> {{ structure.current_level }}</p>
+  <p class="text-gray-700"><strong>{{ 'structure.currentBenefit' | translate }}:</strong> {{ structure.benefit * 100 }}%</p>
+  <p class="text-gray-700"><strong>{{ 'structure.upgradeCost' | translate }}:</strong> {{ structure.upgrade_cost }} silver coins</p>
+  <p class="text-gray-700"><strong>{{ 'structure.upgradeTime' | translate }}:</strong> {{ structure.upgrade_time }} minutos</p>
+  <p class="text-gray-700"><strong>{{ 'structure.type' | translate }}:</strong> {{ structure.type }} </p>
+  <div *ngIf="structure.type === 'universidad'">
+    <p class="text-blue-700"><strong>{{ 'structure.effect.university' | translate }}</strong></p>
+  </div>
+  <div *ngIf="structure.type === 'ayuntamiento'">
+    <p class="text-green-700"><strong>{{ 'structure.effect.townhall' | translate }}</strong></p>
+  </div>
+  <div *ngIf="structure.type === 'constructor'">
+    <p class="text-red-700"><strong>{{ 'structure.effect.builder' | translate }}</strong></p>
+  </div>
+  <button 
+  *ngIf="upgradeAvailable && !upgradeService.isUpgradeInProgress()" 
+  (click)="startUpgrade()" 
+  class="mt-4 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+  {{ 'button.upgradeStructure' | translate }}
+</button>
+
+
+  <div *ngIf="upgradeInProgress" class="mt-4">
+    <p class="text-gray-700">{{ 'structure.upgradeInProgress' | translate }}</p>
+    <div class="w-full bg-gray-200 rounded-full h-4 mt-2">
+      <div class="bg-blue-500 h-4 rounded-full" [style.width]="upgradeProgress + '%'"></div>
+    </div>
+  </div>
+
+
+  <div class="mt-4 max-h-96 overflow-y-auto">
+    <h4 class="text-lg font-semibold mb-4 text-gray-800">{{ 'structure.levels' | translate }}</h4>
+    <ul class="flex flex-col space-y-4">
+      <li *ngFor="let level of levels" class="bg-white shadow-md rounded-lg p-4 border border-gray-200 transition duration-200 hover:shadow-xl hover:bg-gray-50">
+        <h5 class="text-xl font-bold text-gray-800">{{ 'structure.level' | translate }} {{ level.level }}</h5>
+        <p class="text-gray-600">{{ 'structure.cost' | translate }}: <span class="font-semibold">{{ level.cost }}</span> silver coins</p>
+        <p class="text-gray-600">{{ 'structure.time' | translate }}: <span class="font-semibold">{{ level.time }}</span> minutos</p>
+        <p class="text-gray-600">{{ 'structure.benefit' | translate }}: <span class="font-semibold">{{ level.benefit_increase * 100 }}</span>%</p>
+        <!-- Aquí puedes agregar un botón si es necesario para cada nivel, como un botón de "Mejorar" -->
+
+      </li>
+    </ul>
+  </div>
+      </div>
+    </div>
+  </div>
+</div>

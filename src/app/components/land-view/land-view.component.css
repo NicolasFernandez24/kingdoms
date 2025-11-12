@@ -1,0 +1,76 @@
+.lands-container {
+  background-color: #1f2937; /* Gray 800 */
+  padding: 16px;
+}
+
+.level-container {
+  margin-bottom: 0.5rem; /* Reduce el margen inferior para reducir espacio entre niveles */
+}
+
+.land-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 0.1rem; /* Reduce el espacio entre las filas de lands */
+}
+
+.land-image {
+  width: 100%;
+  height: auto;
+  max-height: 120px; /* Aumenta el tamaño para mejorar la visibilidad */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.lands-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 0.1rem; /* Ajuste del espacio entre elementos */
+}
+
+@media (max-width: 1024px) {
+  .lands-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .land-image {
+    max-height: 150px; /* Aumenta el tamaño de las lands en pantallas más pequeñas */
+  }
+}
+
+@media (max-width: 480px) {
+  .land-image {
+    max-height: 180px; /* Tamaño aún más grande en pantallas muy pequeñas */
+  }
+}
+
+/* Animación en hover */
+.animate-bounce {
+  transition: transform 0.2s ease-in-out;
+}
+
+.land-item:hover .land-image {
+  transform: scale(1.05); /* Un pequeño aumento de tamaño en hover */
+}
+
+.progress-container {
+  position: relative;
+  width: 100%;
+}
+
+.progress-square {
+  width: 80%; /* Ajusta este valor según el tamaño deseado del cuadrado */
+  height: 30px; /* Ajusta la altura del cuadrado */
+  border-radius: 8px;
+  overflow: hidden; /* Asegúrate de que la barra de progreso no sobresalga */
+  display: flex;
+  align-items: center; /* Centra verticalmente la barra de progreso */
+  justify-content: flex-start; /* Alinea la barra a la izquierda */
+}
+
+.progress {
+  height: 100%; /* Que la barra ocupe todo el alto del cuadrado */
+  border-radius: 4px; /* Bordes redondeados para la barra de progreso */
+}

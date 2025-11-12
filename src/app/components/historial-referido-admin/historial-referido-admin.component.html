@@ -1,0 +1,48 @@
+<div class="container mx-auto p-4">
+    <h2 class="text-2xl font-bold mb-4 text-gray-800">Historial de Referidos</h2>
+  
+    <ul class="space-y-4">
+      <li *ngFor="let referidor of referidores" class="flex justify-between items-center p-4 border border-gray-200 rounded-md">
+        <span class="font-medium text-gray-800">{{ referidor.referidor_name }}</span>
+        <span class="text-gray-600">Referidos: {{ referidor.cantidad_referidos }}</span>
+        <button (click)="openModal(referidor.referidor_id)" class="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-md">
+          Ver Más
+        </button>
+      </li>
+    </ul>
+  
+    <!-- Modal -->
+    <div *ngIf="isModalOpen" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+      <div class="bg-white rounded-lg shadow-lg p-6 w-11/12 md:w-1/2">
+        <h3 class="text-xl font-bold mb-4">Referidos de {{ selectedReferidor?.referidor_name }}</h3>
+  
+        <div *ngIf="referidosDetails">
+          <div class="mb-4">
+            <h4 class="text-lg font-bold text-gray-500">Silver</h4>
+            <ul>
+              <li *ngFor="let referido of referidosDetails.silver">{{ referido.username}}</li>
+            </ul>
+          </div>
+  
+          <div class="mb-4">
+            <h4 class="text-lg font-bold text-yellow-500">Gold</h4>
+            <ul>
+              <li *ngFor="let referido of referidosDetails.gold">{{ referido.referido_name }}</li>
+            </ul>
+          </div>
+  
+          <div>
+            <h4 class="text-lg font-bold text-purple-500">VIP</h4>
+            <ul>
+              <li *ngFor="let referido of referidosDetails.vip">{{ referido.username}}</li>
+            </ul>
+          </div>
+        </div>
+  
+        <button (click)="closeModal()" class="mt-4 bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-md">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+  

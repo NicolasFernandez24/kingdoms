@@ -1,0 +1,53 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-900">
+  <div class="fixed top-[70px] right-4 bg-gray-700 p-2 rounded-lg shadow-lg flex space-x-2 z-50">
+    <button 
+      (click)="switchLanguage('en')" 
+      class="text-gray-300 hover:text-pink-500 focus:outline-none">
+      <img src="https://cdn-icons-png.flaticon.com/512/555/555526.png" alt="English" class="w-6 h-6 rounded-full">
+    </button>
+    <button 
+    (click)="switchLanguage('es')" 
+    class="text-gray-300 hover:text-pink-500 focus:outline-none">
+    <img src="https://cdn-icons-png.flaticon.com/512/197/197593.png" alt="Español" class="w-6 h-6 rounded-full">
+  </button>
+  </div>
+  <div class="bg-gray-800 p-8 rounded-lg shadow-md w-96">
+    <h2 class="text-2xl font-bold text-center text-white mb-6">{{ 'LOGIN' | translate }}</h2>
+    <form (ngSubmit)="onLogin()">
+      <div class="mb-4">
+        <label class="block text-white">{{ 'USERNAME_OR_EMAIL' | translate }}</label>
+        <input type="text" [(ngModel)]="login" name="login" class="w-full px-4 py-2 mt-2 bg-gray-700 text-white rounded-md focus:outline-none" required>
+      </div>
+      <div class="mb-6">
+        <label class="block text-white">{{ 'PASSWORD' | translate }}</label>
+        <input type="password" [(ngModel)]="password" name="password" class="w-full px-4 py-2 mt-2 bg-gray-700 text-white rounded-md focus:outline-none" required>
+      </div>
+      <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-md">{{ 'LOGIN' | translate }}</button>
+    </form>
+    <p class="text-center text-white mt-8">
+      <a routerLink="/register" class="inline-block w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-md text-center">
+        {{ 'CREATE_ACCOUNT' | translate }}
+      </a>
+    </p>
+  
+    <p class="text-center text-white mt-4">
+      <button (click)="toggleRecovery()" class="text-green-500 hover:underline">{{ 'FORGOT_PASSWORD' | translate }}</button>
+    </p>
+  
+    <!-- Sección para recuperación de contraseña -->
+    <div *ngIf="showRecovery" class="mt-6">
+      <h3 class="text-xl text-white text-center mb-4">{{ 'PASSWORD_RECOVERY' | translate }}</h3>
+      <form (ngSubmit)="onPasswordRecovery()">
+        <div class="mb-4">
+          <label class="block text-white">{{ 'ENTER_EMAIL' | translate }}</label>
+          <input type="email" [(ngModel)]="recoveryEmail" name="recoveryEmail" class="w-full px-4 py-2 mt-2 bg-gray-700 text-white rounded-md focus:outline-none" required>
+        </div>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-md">{{ 'RECOVER_PASSWORD' | translate }}</button>
+      </form>
+      <!-- Mensaje de estado de recuperación -->
+      <div *ngIf="recoveryMessage" class="mt-4 text-center" [ngClass]="{'text-green-500': recoveryMessageType === 'success', 'text-red-500': recoveryMessageType === 'error'}">
+        {{ recoveryMessage }}
+      </div>
+    </div>
+  </div>
+  

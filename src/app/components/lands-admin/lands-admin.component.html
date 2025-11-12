@@ -1,0 +1,154 @@
+<div class="p-4">
+  <!-- Cargando y Error -->
+  <div *ngIf="isLoading" class="text-center mt-4">
+    <p class="text-gray-500">Cargando...</p>
+  </div>
+
+  <div *ngIf="error" class="text-center mt-4">
+    <p class="text-red-500">{{ error }}</p>
+  </div>
+  <div class="flex justify-end mb-4">
+    <button (click)="openAssignImageModal()" class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">
+      Asignar Imagen a Zona VIP
+    </button>
+  </div>
+  <div class="flex justify-end mb-4">
+    <button (click)="createLand()" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+      Crear Nueva Land
+    </button>
+  </div>
+
+  <!-- Selección de Zona -->
+  <div *ngIf="!isLoading && !error">
+    <h2 class="text-2xl font-bold text-gray-800">Seleccionar Zona</h2>
+    <div class="flex justify-start space-x-4 mb-4">
+      <button 
+        *ngFor="let zone of zones" 
+        (click)="onSelectZone(zone)"
+        [class.bg-blue-500]="selectedZone === zone.toLowerCase()" 
+        class="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400">
+        {{ zone | titlecase }} <!-- Para mostrar la zona con la primera letra en mayúscula -->
+      </button>
+    </div>
+
+    <!-- Selección de Nivel -->
+    <div *ngIf="selectedZone">
+      <h2 class="text-xl font-bold text-gray-800">Seleccionar Nivel</h2>
+      <div class="flex justify-start space-x-4 mb-4">
+        <button 
+          *ngFor="let level of levels" 
+          (click)="onSelectLevel(level)"
+          [class.bg-blue-500]="selectedLevel === level" 
+          class="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400">
+          Nivel {{ level }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabla de Lands Filtradas -->
+    <div *ngIf="selectedZone && selectedLevel">
+      <h2 class="text-xl font-bold text-gray-800">Lands en {{ selectedZone | titlecase }} - Nivel {{ selectedLevel }}</h2>
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-800 text-white">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">ID</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Nombre</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Zona</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Nivel</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Tipo</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Imagen</th>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Imagen de land comprada</th>
+            <!-- Nuevas columnas para lands de tipo Mine -->
+       
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <tr *ngFor="let land of filteredLands">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ land.id }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.name }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.zone }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.level }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.type }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <img [src]="getFoto(land.image)" alt="{{ land.name }}" class="w-16 h-16 object-cover">
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <img [src]="getFoto(land.image_comprada)" alt="{{ land.name }}" class="w-16 h-16 object-cover">
+            </td>
+            <!-- Mostrar durabilidad y cantidad solo si el tipo de land es 'Mine' -->
+            <td *ngIf="land.type === 'Mine'" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.durabilidad_minima }}</td>
+            <td *ngIf="land.type === 'Mine'" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.durabilidad_maxima }}</td>
+            <td *ngIf="land.type === 'Mine'" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ land.cantidad }}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <button (click)="editLand(land)" class="text-blue-600 hover:text-blue-900">Editar</button>
+              <button (click)="deleteLand(land.id)" class="text-red-600 hover:text-red-900 ml-4">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+        
+      </table>
+    </div>
+  </div>
+</div>
+
+  <!-- Modal para asignar imagen a zona VIP -->
+<div *ngIf="isAssignImageModalVisible" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white p-6 rounded shadow-md w-96">
+    <h2 class="text-xl font-bold mb-4">Asignar Imagen a Zona VIP</h2>
+    <label for="zoneName" class="block mb-2">Nombre de la Zona:</label>
+    <select id="zoneName" [(ngModel)]="selectedZoneName" class="border border-gray-300 p-2 mb-4 w-full">
+      <option value="ciberpunk">Cyberpunk</option>
+      <option value="zombies">Zombies</option>
+      <option value="vikingos">Vikingos</option>
+      <option value="egipcios">Egipcios</option>
+    </select>
+
+    <label for="imageUpload" class="block mb-2">Seleccionar Imagen:</label>
+    <input type="file" id="imageUpload" (change)="onImageSelected($event)" accept="image/*" class="border border-gray-300 p-2 mb-4 w-full" />
+
+    <div class="flex justify-end">
+      <button (click)="createFondoZona()" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+        Crear Fondo Zona
+      </button>
+      <button (click)="closeAssignImageModal()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 ml-2">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+<div *ngIf="!isLoading && !error">
+  <h2 class="text-2xl font-bold text-gray-800">Fondo Zonas</h2>
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-800 text-white">
+      <tr>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Nombre</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Foto</th>
+        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Acciones</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-200">
+      <tr *ngFor="let fondo of fondoZonas">
+        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+          <input type="text" [(ngModel)]="fondo.name" class="border border-gray-300 p-2" />
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+          <img [src]="getFoto(fondo.imagen)" alt="{{ fondo.name }}" class="w-16 h-16 object-cover">
+          <input type="file" (change)="onImageSelectedup($event, fondo)" accept="image/*" class="border border-gray-300 p-2 mt-2" />
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+          <button (click)="updateFondoZona(fondo)" class="text-blue-600 hover:text-blue-900">Guardar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+  <!-- Confirm Dialog -->
+  <confirm-dialog *ngIf="isConfirmDialogVisible" [message]="confirmMessage" (confirmed)="onConfirmDelete($event)"></confirm-dialog>
+  
+  <!-- Edit Dialog -->
+  <land-edit-dialog *ngIf="isEditDialogVisible" [land]="selectedLand"  (save)="onSaveLand($event)" ></land-edit-dialog>
+
+  

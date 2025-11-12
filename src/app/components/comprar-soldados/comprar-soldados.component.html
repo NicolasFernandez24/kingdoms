@@ -1,0 +1,166 @@
+<div *ngIf="isLoading" class="loading-overlay">
+  <div class="spinner"></div>
+  <p>{{ 'procesando_compra' | translate }}</p>
+</div>
+
+
+<div *ngIf="!isLoading"class="comprar-soldados-container bg-gray-900 text-white p-8 min-h-screen">
+  <!-- Información del Usuario -->
+  
+  <div class="top-nav fixed top-0 left-0 w-full bg-[#333] p-1 md:p-2 flex z-50 rounded-b-lg justify-between shadow-lg">
+    <!-- Botón de Tutorial -->
+    <a (click)="goToTutorial();" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-book h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'tutorial' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Comprar Gold -->
+    <a (click)="goToComprarGold();" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-coins h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'comprar_gold' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Ranking -->
+    <a (click)="goToRanking(); setCurrentSection('ranking')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'ranking'}">
+      <i class="fas fa-chart-bar h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'ranking' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Torneo -->
+    <a (click)="goToTournament(); setCurrentSection('torneo')" 
+    class="nav-item flex flex-col items-center transition duration-200" 
+    [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable, 'active-item': currentSection === 'torneo'}">
+   <i class="fas fa-trophy h-4 w-4 md:h-6 md:w-6" 
+      [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}"></i>
+   <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold" 
+         [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}">
+     {{ 'torneo' | translate }}
+   </span>
+ </a>
+
+    <!-- Botón de Logout -->
+    <a (click)="logout()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-sign-out-alt h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'logout' | translate }}</span>
+    </a>
+  </div>
+  <div class="fixed top-[70px] right-4 bg-gray-700 p-2 rounded-lg shadow-lg flex space-x-2 z-50">
+    <button 
+      (click)="switchLanguage('en')" 
+      class="text-gray-300 hover:text-pink-500 focus:outline-none">
+      <img src="https://cdn-icons-png.flaticon.com/512/555/555526.png" alt="English" class="w-6 h-6 rounded-full">
+    </button>
+    <button 
+    (click)="switchLanguage('es')" 
+    class="text-gray-300 hover:text-pink-500 focus:outline-none">
+    <img src="https://cdn-icons-png.flaticon.com/512/197/197593.png" alt="Español" class="w-6 h-6 rounded-full">
+  </button>
+  </div>
+  <div class="user-info flex flex-col items-center mb-4 mt-12">
+    <!-- Nombre del usuario centrado y más grande -->
+    <span class="text-4xl font-semibold mb-2">{{ user.username }}</span>
+  </div>
+<!-- Información del usuario -->
+<div class="navbar flex flex-col md:flex-row items-center justify-between mb-4 bg-gray-800 p-4 rounded-lg shadow-md border border-gray-700 ">
+   
+  <div class="user-info flex flex-col md:flex-row items-center mb-4 md:mb-0">
+    <div class="flex flex-col md:flex-row items-center justify-between mb-4 md:mb-0 w-full">
+      <!-- Silver Coin Balance -->
+      <div class="flex items-center space-x-2 flex-grow mb-2"> <!-- Agregado flex-grow y margen a la izquierda -->
+        <img src="assets/gold.jfif" alt="Royal Gold" class="w-8 h-8 rounded-full border-2 border-yellow-400" />
+        <span class="text-yellow-300 text-lg font-medium whitespace-nowrap">{{ user.balance_royal_gold }} Royal Gold</span> 
+      </div>
+
+      <div class="flex items-center space-x-2 flex-grow ml-5"> <!-- Agregado flex-grow -->
+        <img src="assets/silver.jfif" alt="Silver Coin" class="w-8 h-8 rounded-full border-2 border-gray-400" />
+        <span class="text-gray-200 text-lg font-medium whitespace-nowrap">{{ user.balance_silver }} Silver Coin</span>
+      </div>
+      <!-- Royal Gold Balance con margen a la izquierda -->
+     
+    </div>
+  </div>
+  <!-- Recursos del usuario -->
+  <div class="resources-container grid grid-cols-2 md:grid-cols-3 gap-2 mt-4 md:mt-0">
+    <div *ngFor="let resource of user.resources" class="resource-item flex items-center justify-start m-2 bg-gray-700 p-2 rounded hover:shadow-lg transition-shadow duration-300">
+      <img [src]="resource.image" alt="{{ resource.name }}" class="resource-image w-8 h-8 mr-2 rounded" />
+      <span class="text-sm text-gray-200">{{ resource.name }}: {{ resource.quantity }}</span>
+    </div>
+  </div>
+</div>
+<div class="text-center">
+  <button (click)="goToCuartel()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition duration-300 ease-in-out">
+    {{ 'ir_al_cuartel' | translate }}
+  </button>
+</div>
+<h1 class="text-4xl font-bold text-center mb-8 text-yellow-400">{{ 'comprar_soldados' | translate }}</h1>
+
+<!-- Modal de Compra Exitosa -->
+<div *ngIf="mostrarModalCompraExitosa" class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+  <div class="bg-green-500 text-white p-6 rounded-lg shadow-lg max-w-md w-full animate-bounce">
+    <h2 class="text-3xl font-bold mb-4 text-center">{{ 'compra_exitosa' | translate }}</h2>
+    <p class="text-center">{{ 'has_comprado' | translate }} {{ cantidadComprada }} {{ 'soldados_tipo' | translate }} {{ tipoSoldadoComprado }} {{ 'por' | translate }} {{ totalPrecioComprado }} {{ 'silver_coins' | translate }}.</p>
+    <div class="text-center mt-4">
+      <button (click)="cerrarModal()" class="bg-white text-green-500 font-bold py-2 px-4 rounded mt-4">{{ 'aceptar' | translate }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lista de soldados disponibles para comprar -->
+<div *ngFor="let soldado of availableSoldados" class="soldado-item bg-gray-800 p-6 rounded-lg mb-6 shadow-lg max-w-3xl mx-auto">
+  <div class="flex flex-col sm:flex-row items-center justify-between">
+    <!-- Imagen del soldado -->
+    <img [src]="soldado.imagen" alt="{{ soldado.tipo }}" class="soldado-image w-24 h-24 sm:w-32 sm:h-32 rounded-full border-2 border-gray-700 object-cover mb-4 sm:mb-0"/>
+
+    <!-- Información del soldado -->
+    <div class="soldado-info text-center sm:text-left flex-1 sm:ml-6">
+      <h3 class="text-2xl font-bold mb-2">{{ 'soldado.' + soldado.tipo | translate }}</h3>
+      <p class="text-sm text-gray-300">{{ 'fuerza' | translate }}: <span class="text-yellow-300">{{ soldado.fuerza }}</span></p>
+      <p class="text-sm text-gray-300">{{ 'vida' | translate }}: <span class="text-yellow-300">{{ soldado.vida }}</span></p>
+      <p class="text-lg font-bold text-yellow-400 mt-2">{{ 'precio' | translate }}: {{ soldado.precio }} {{ 'silver_coins' | translate }}</p>
+    </div>
+
+    <!-- Control de compra -->
+    <div class="soldado-compra flex flex-col items-center sm:flex-row sm:items-center">
+      <input
+        [(ngModel)]="soldado.cantidadAComprar"
+        (keypress)="isNumberKey($event)"
+        type="number"
+        min="1"
+        class="text-black p-2 w-24 mr-4 rounded-lg focus:outline-none"
+        placeholder="{{ 'cantidad' | translate }}"
+      />
+      <button (click)="comprarSoldado(soldado)" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition duration-300 ease-in-out mt-4 sm:mt-0">
+        {{ 'comprar' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+  <div class="bottom-nav fixed bottom-0 left-1/2 transform -translate-x-1/2 bg-gray-800 p-2 flex z-50 rounded-t-lg space-x-4">
+    <a routerLink="/home" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'home'}" (click)="setCurrentSection('home')">
+        <img src="assets/images/casa.png" alt="Home" class="w-10 h-10 mb-1" />
+        <span class="text-l font-semibold">{{ 'home' | translate }}</span>
+    </a>
+    <a *ngIf="hasPortLand" (click)="sellResources(); setCurrentSection('vender')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'vender'}">
+        <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'vender' | translate }}</span>
+    </a>
+    <a *ngIf="!hasPortLand" class="nav-item flex flex-col items-center text-gray-300 opacity-50 cursor-not-allowed" (click)="setCurrentSection('vender')">
+        <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'vender' | translate }}</span>
+    </a>
+    <a (click)="goToAlliances(); setCurrentSection('alianza')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'alianza'}">
+        <img src="assets/images/alianza.png" alt="Alianza" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'alianza' | translate }}</span>
+    </a>
+    <a (click)="goToCuartel(); setCurrentSection('cuartel')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'cuartel'}">
+        <img src="assets/images/cuartel.png" alt="Cuartel" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'cuartel' | translate }}</span>
+    </a>
+    <a routerLink="/user-edit" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'perfil'}" (click)="setCurrentSection('perfil')">
+        <img src="assets/images/perfil.png" alt="Perfil" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'perfil' | translate }}</span>
+    </a>
+  </div>
+  
+  

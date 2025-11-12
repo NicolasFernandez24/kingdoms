@@ -1,0 +1,32 @@
+<div *ngIf="isLoading" class="text-center">
+    <p>Cargando detalles del nivel...</p>
+  </div>
+  
+  <div *ngIf="!isLoading">
+    <form [formGroup]="nivelForm" (ngSubmit)="onSubmit()">
+      <div class="mb-4">
+        <label for="level" class="block text-gray-700">Nivel</label>
+        <input id="level" formControlName="level" class="w-full px-3 py-2 border rounded" type="number">
+      </div>
+  
+      <div class="mb-4">
+        <label for="benefit_increase" class="block text-gray-700">Aumento de Beneficio</label>
+        <input id="benefit_increase" formControlName="benefit_increase" class="w-full px-3 py-2 border rounded" type="number">
+      </div>
+  
+      <div class="mb-4">
+        <label for="cost" class="block text-gray-700">Costo</label>
+        <input id="cost" formControlName="cost" class="w-full px-3 py-2 border rounded" type="number">
+      </div>
+  
+      <div class="mb-4">
+        <label for="time" class="block text-gray-700">Tiempo</label>
+        <input id="time" formControlName="time" class="w-full px-3 py-2 border rounded" type="number">
+      </div>
+  
+      <button [disabled]="isSubmitting" type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+        {{ isSubmitting ? 'Guardando...' : 'Guardar Cambios' }}
+      </button>
+    </form>
+  </div>
+  

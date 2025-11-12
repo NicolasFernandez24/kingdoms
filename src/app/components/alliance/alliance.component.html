@@ -1,0 +1,213 @@
+<div class="container mx-auto p-6 bg-white shadow-lg rounded-lg">
+
+  <!-- Formulario para crear una nueva alianza -->
+<!-- Formulario para crear una nueva alianza -->
+<div *ngIf="!isEditing" class="mb-6">
+  <h3 class="text-2xl font-bold text-gray-800 mb-4">Crear Nueva Alianza</h3>
+  <div class="flex flex-wrap mb-4">
+    <input [(ngModel)]="newAlliance.name" placeholder="Nombre de la alianza"
+           class="w-full md:w-1/2 p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500 mb-2 md:mb-0" />
+    <input [(ngModel)]="newAlliance.description" placeholder="Descripción de la alianza"
+           class="w-full md:w-1/2 p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500 ml-0 md:ml-2" />
+  </div>
+  
+  <!-- Campo para el aporte como porcentaje -->
+  <div class="flex mb-4">
+    <input [(ngModel)]="newAlliance.aporte" placeholder="Aporte (%)"
+           type="number" min="0" max="100"
+           class="w-full md:w-1/2 p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500" />
+    <span class="ml-2 text-gray-600">%</span>
+  </div>
+
+  <button (click)="createAlliance()"
+          class="bg-teal-500 hover:bg-teal-600 text-white font-semibold px-6 py-2 rounded">Crear Alianza</button>
+</div>
+
+
+  <!-- Lista de alianzas existentes -->
+  <div class="mb-6">
+    <h3 class="text-2xl font-bold text-gray-800 mb-4">Alianzas Existentes</h3>
+<!-- En el template alliance.component.html -->
+
+<ul class="space-y-3">
+  <li *ngFor="let alliance of alliances" 
+      class="flex flex-col items-start justify-between p-3 border border-gray-300 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+    <span class="font-medium">{{ alliance.name }}: {{ alliance.description }}</span>
+    <div class="flex items-center space-x-2">
+      <button (click)="selectAlliance(alliance)"
+              class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-1 rounded">Editar</button>
+      <button (click)="deleteAlliance(alliance.id)"
+              class="bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-1 rounded">Eliminar</button>
+      <button (click)="openAssignMineModal(alliance.id)"
+              class="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-1 rounded">Asignar Mina</button>
+              <button (click)="openAssignTechnologyModal(alliance.id)"
+              class="bg-teal-500 hover:bg-teal-600 text-white font-semibold px-6 py-2 mt-4 rounded">Asignar Tecnología</button>
+    
+    </div>
+
+    <div class="mt-3 w-full">
+      <h4 class="font-semibold">Minas:</h4>
+      <ng-container *ngIf="alliance.mines && alliance.mines.length > 0; else noMines">
+        <ul class="list-disc list-inside pl-5">
+          <li *ngFor="let mine of alliance.mines">
+            {{ mine.id }} - Producción: cada {{ mine.production_interval_minutes }} minutos
+          </li>
+        </ul>
+      </ng-container>
+      <ng-template #noMines>
+        <p>No posee minas</p>
+      </ng-template>
+    </div>
+
+    <div class="mt-3 w-full">
+      <h4 class="font-semibold">Tecnologías:</h4>
+      <ng-container *ngIf="alliance.technologies && alliance.technologies.length > 0; else noTechnologies">
+        <ul class="list-disc list-inside pl-5">
+          <li *ngFor="let tech of alliance.technologies">
+            {{ tech.name }} - Nivel: {{ tech.level }}
+          </li>
+        </ul>
+      </ng-container>
+      <ng-template #noTechnologies>
+        <p>No posee tecnologías</p>
+      </ng-template>
+    </div>
+  </li>
+</ul>
+<div *ngIf="isAssigningTechnology" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+  <div class="bg-white p-5 rounded-lg">
+    <h3 class="font-semibold mb-3">Asignar Tecnología a la Alianza</h3>
+    <label for="technologySelect" class="block mb-2">Selecciona una tecnología:</label>
+    <select id="technologySelect" [(ngModel)]="selectedTechnologyId" class="border p-2 mb-3">
+      <option *ngFor="let technology of availableTechnologies" [value]="technology.id">{{ technology.name }}</option>
+    </select>
+    <div class="flex justify-end">
+      <button (click)="assignTechnologyToAlliance()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-1 rounded">Asignar</button>
+      <button (click)="closeAssignTechnologyModal()" class="bg-gray-300 hover:bg-gray-400 text-black px-4 py-1 rounded ml-2">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para seleccionar mina -->
+<div *ngIf="isAssigningMine" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+  <div class="bg-white p-5 rounded-lg">
+    <h3 class="font-semibold mb-3">Asignar Mina a la Alianza</h3>
+    <label for="mineSelect" class="block mb-2">Selecciona una mina:</label>
+    <select id="mineSelect" [(ngModel)]="selectedMineId" class="border p-2 mb-3">
+      <option *ngFor="let mine of allMines" [value]="mine.id">{{ mine.id }} </option>
+    </select>
+    <div class="flex justify-end">
+      <button (click)="assignMineToAlliance()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-1 rounded">Asignar</button>
+      <button (click)="closeAssignMineModal()" class="bg-gray-300 hover:bg-gray-400 text-black px-4 py-1 rounded ml-2">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+    
+  </div>
+
+  <!-- Formulario para editar una alianza -->
+  <div *ngIf="isEditing" class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+    <h3 class="text-2xl font-bold text-gray-800 mb-4">Editar Alianza</h3>
+
+    <div class="flex flex-wrap mb-4">
+      <div class="w-full md:w-1/2 mb-2 md:mb-0">
+        <label class="block text-gray-700 font-semibold mb-2">Nombre de la Alianza:</label>
+        <input [(ngModel)]="selectedAlliance.name" placeholder="Nombre de la Alianza"
+               class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500" />
+      </div>
+      <div class="w-full md:w-1/2 ml-0 md:ml-2">
+        <label class="block text-gray-700 font-semibold mb-2">Descripción de la Alianza:</label>
+        <input [(ngModel)]="selectedAlliance.description" placeholder="Descripción de la Alianza"
+               class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500" />
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="block text-gray-700 font-semibold mb-2">Imagen de la Alianza:</label>
+      <input type="file" (change)="onImageSelected($event)" accept="imagen/*"
+             class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500" />
+      <div *ngIf="selectedAlliance.imagen" class="mt-4">
+        <p class="text-gray-700 font-semibold mb-2">Vista previa de la imagen:</p>
+        <img [src]="imagePreview" alt="Vista previa de imagen" class="w-32 h-32 object-cover rounded">
+      </div>
+    </div>
+    <div class="flex flex-wrap mb-4">
+      <div class="w-full md:w-1/2 mb-2 md:mb-0">
+        <label class="block text-gray-700 font-semibold mb-2">Balance Silver Coin:</label>
+        <input [(ngModel)]="selectedAlliance.balance_silver_coin" placeholder="Balance Silver Coin"
+               class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500" />
+      </div>
+      <div class="w-full md:w-1/2 mb-2 md:mb-0">
+        <label class="block text-gray-700 font-semibold mb-2">Balance Royal Gold:</label>
+        <input [(ngModel)]="selectedAlliance.balance_royal_gold" placeholder="Balance Royal Gold"
+               class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500" />
+      </div>
+      <div class="w-full md:w-1/2 ml-0 md:ml-2">
+        <label class="block text-gray-700 font-semibold mb-2">Aporte %:</label>
+        <input [(ngModel)]="selectedAlliance.aporte " placeholder="Aporte"
+               class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500" />
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-gray-700 mb-2 font-semibold">Donaciones Habilitadas:</label>
+      <select [(ngModel)]="selectedAlliance.donations_unlocked" 
+              class="w-full md:w-1/2 p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500">
+        <option [value]="1">Habilitada</option>
+        <option [value]="0">Deshabilitada</option>
+      </select>
+    </div>
+
+    <div class="flex items-center space-x-2">
+      <button (click)="updateAlliance()" 
+              class="bg-teal-500 hover:bg-teal-600 text-white font-semibold px-6 py-2 rounded">Actualizar</button>
+      <button (click)="cancelEditing()" 
+              class="bg-gray-500 hover:bg-gray-600 text-white font-semibold px-6 py-2 rounded">Cancelar</button>
+    </div>
+
+    <div class="mt-8 p-4 bg-white border border-gray-200 rounded-lg">
+      <h3 class="text-xl font-bold text-gray-800 mb-4">Miembros de la Alianza</h3>
+      <ul class="space-y-3">
+        <li *ngFor="let member of members"
+            class="flex items-center justify-between p-3 border border-gray-300 rounded-lg hover:bg-gray-100">
+          <span>{{ getUserNameById(member.user_id) }}</span>
+          <span class="text-sm font-medium text-gray-600">{{ member.role | titlecase }}</span> <!-- Mostrar el rol del miembro -->
+          <button (click)="deleteMember(member.id)" 
+                  class="bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-1 rounded">Eliminar</button>
+        </li>
+      </ul>
+    
+      <div class="mt-4">
+        <input [(ngModel)]="searchTerm" (input)="searchUsers()" 
+               placeholder="Buscar usuario por nombre" 
+               class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:border-teal-500 mb-2" />
+        <ul class="mt-2 border border-gray-300 rounded max-h-40 overflow-y-auto">
+          <li *ngFor="let user of filteredUsers" 
+              (click)="selectUser(user)" 
+              class="p-3 hover:bg-teal-100 cursor-pointer">
+            {{ user.username }}
+          </li>
+        </ul>
+      
+        <!-- Mostrar el nombre del usuario seleccionado -->
+        <div *ngIf="selectedUser" class="mt-2 p-2 bg-gray-200 rounded text-gray-700">
+          Usuario seleccionado: <strong>{{ selectedUser.username }}</strong>
+        </div>
+      
+        <!-- Campo para elegir el rol del miembro -->
+        <label for="role" class="block text-gray-700 font-semibold mt-4">Seleccionar Rol</label>
+        <select [(ngModel)]="newMember.role" id="role" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:border-teal-500">
+          <option value="member">Miembro</option>
+          <option value="co-leader">Co-Líder</option>
+          <option value="leader">Líder</option>
+        </select>
+      
+        <button (click)="addMember()" 
+                class="bg-teal-500 hover:bg-teal-600 text-white font-semibold px-6 py-2 mt-4 rounded">Agregar Miembro</button>
+      </div>
+      
+    </div>
+    
+  </div>
+
+</div>

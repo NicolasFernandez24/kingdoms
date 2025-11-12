@@ -1,0 +1,30 @@
+<div>
+    <table class="table-auto w-full">
+      <thead>
+        <tr>
+        
+          <th class="px-4 py-2">Tipo</th>
+          <th class="px-4 py-2">Beneficio</th>
+        
+          <th class="px-4 py-2">Costo de Mejora</th>
+          <th class="px-4 py-2">Tiempo de Mejora</th>
+          <th class="px-4 py-2">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let estructura of estructuras">
+          
+          <td class="border px-4 py-2">{{ estructura.type }}</td>
+          <td class="border px-4 py-2">{{ estructura.benefit }}</td>
+          
+          <td class="border px-4 py-2">{{ estructura.upgrade_cost }}</td>
+          <td class="border px-4 py-2">{{ estructura.upgrade_time }}</td>
+          <td class="border px-4 py-2">
+            <button (click)="verNiveles(estructura.id)" class="bg-blue-500 text-white px-2 py-1 rounded">Ver Niveles</button>
+            <button (click)="editarEstructura(estructura.id)" class="bg-green-500 text-white px-2 py-1 rounded">Editar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

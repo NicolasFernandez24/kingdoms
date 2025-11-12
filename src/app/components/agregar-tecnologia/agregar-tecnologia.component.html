@@ -1,0 +1,52 @@
+<div class="p-4">
+    <h2 class="text-2xl font-bold text-gray-800">Agregar Nueva Tecnología</h2>
+  
+    <div *ngIf="error" class="mt-4 p-2 bg-red-100 text-red-700 rounded-md">
+      {{ error }}
+    </div>
+  
+    <div class="mt-4">
+      <form (ngSubmit)="agregarTecnologia()">
+        <div class="mb-4">
+          <label for="nombre" class="block text-gray-700">Nombre</label>
+          <input id="nombre" [(ngModel)]="tecnologia.name" name="nombre" type="text" required class="border p-2 w-full"/>
+        </div>
+  
+        <div class="mb-4">
+          <label for="descripcion" class="block text-gray-700">Descripción</label>
+          <textarea id="descripcion" [(ngModel)]="tecnologia.description" name="descripcion" required class="border p-2 w-full"></textarea>
+        </div>
+        <div class="mb-4">
+          <label for="precio" class="block text-gray-700">Precio</label>
+          <textarea id="precio" [(ngModel)]="tecnologia.price" name="precio" required class="border p-2 w-full"></textarea>
+        </div>
+  
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-gray-700">Niveles</h3>
+  
+          <div *ngFor="let nivel of tecnologia.levels; let i = index" class="mb-4 border p-2 rounded-md">
+            <h4 class="text-md font-bold text-gray-600">Nivel {{ i + 1 }}</h4>
+  
+            <div class="mt-2">
+              <label for="beneficio-{{i}}" class="block text-gray-700">Beneficio (%)</label>
+              <input id="beneficio-{{i}}" [(ngModel)]="nivel.benefit" name="beneficio-{{i}}" type="number" required class="border p-2 w-full"/>
+            </div>
+  
+            <div class="mt-2">
+              <label for="costo-{{i}}" class="block text-gray-700">Costo</label>
+              <input id="costo-{{i}}" [(ngModel)]="nivel.cost" name="costo-{{i}}" type="number" required class="border p-2 w-full"/>
+            </div>
+  
+            <button type="button" (click)="eliminarNivel(i)" class="mt-2 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Eliminar Nivel</button>
+          </div>
+  
+          <button type="button" (click)="agregarNivel()" class="mt-2 bg-teal-500 text-white px-3 py-1 rounded hover:bg-teal-600">Agregar Nivel</button>
+        </div>
+  
+        <button type="submit" [disabled]="loading" class="px-4 py-2 mt-4 rounded-lg bg-teal-500 text-white hover:bg-teal-600">
+          {{ loading ? 'Guardando...' : 'Agregar Tecnología' }}
+        </button>
+      </form>
+    </div>
+  </div>
+  

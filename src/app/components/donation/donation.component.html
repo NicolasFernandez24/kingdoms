@@ -1,0 +1,72 @@
+<!-- Modal de Donación -->
+<div class="fixed inset-0 flex items-center justify-center z-50" *ngIf="isModalVisible">
+  <div class="fixed inset-0 bg-gray-900 opacity-50"></div>
+  
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-lg relative z-10">
+    <div class="p-6 border-b border-gray-200">
+      <h3 class="text-3xl font-semibold mb-4 text-gray-900">{{ 'donar_alianza' | translate }}</h3>
+      <button type="button" class="absolute top-4 right-4 text-gray-600 hover:text-gray-900" (click)="cancel()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Contenido del Modal -->
+    <div class="p-6" *ngIf="!isLoading; else loadingTemplate">
+      <p *ngIf="errorMessage" class="text-red-600 mb-4">{{ errorMessage }}</p>
+      <div *ngIf="user.balance_silver !== undefined && user.balance_royal_gold !== undefined">
+        <label for="currencyType" class="block text-base font-medium text-gray-800 mb-2">{{ 'tipo_moneda' | translate }}</label>
+        <select 
+          id="currencyType" 
+          [(ngModel)]="currencyType" 
+          class="form-select mt-2 block w-full border-gray-300 rounded-md bg-white text-gray-900"
+        >
+          <option value="silver">{{ 'silver_coin' | translate }}</option>
+          <option value="royal_gold">{{ 'royal_gold' | translate }}</option>
+        </select>
+    
+        <label for="donationAmount" class="block text-base font-medium text-gray-800 mt-4 mb-2">{{ 'cantidad_donar' | translate }}</label>
+        <input 
+          type="number" 
+          id="donationAmount" 
+          [(ngModel)]="donationAmount" 
+          class="form-input mt-2 block w-full border-gray-300 rounded-md shadow-sm bg-white text-gray-900" 
+          placeholder="{{ 'cantidad' | translate }}" 
+          (input)="validateDonationAmount()"
+        />
+    
+        <p class="mt-2 text-base text-gray-700">
+          {{ 'saldo_actual' | translate }}: 
+          {{ currencyType === 'silver' ? user.balance_silver : user.balance_royal_gold }} 
+          {{ currencyType === 'silver' ? ('silver_coin' | translate) : ('royal_gold' | translate) }}
+        </p>
+      </div>
+    </div>
+    
+    <!-- Footer del Modal -->
+    <div class="p-6 border-t border-gray-200 flex justify-end" *ngIf="!isLoading">
+      <button type="button" class="bg-gray-600 text-white px-4 py-2 rounded-md mr-2 hover:bg-gray-700" (click)="cancel()">{{ 'cancelar' | translate }}</button>
+      <button 
+        type="button" 
+        class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700" 
+        (click)="donate()" 
+        [disabled]="!canDonate()"
+      >
+        {{ 'donar' | translate }}
+      </button>
+    </div>
+
+    <!-- Loader Template -->
+    <ng-template #loadingTemplate>
+      <div class="absolute inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-20">
+        <div class="bg-white p-6 rounded-md shadow-lg">
+          <h4 class="text-lg font-semibold text-gray-800 mb-2">{{ 'procesando_donacion' | translate }}</h4>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-blue-600 h-2 animate-pulse" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>

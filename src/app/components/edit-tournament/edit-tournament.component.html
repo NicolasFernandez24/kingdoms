@@ -1,0 +1,21 @@
+<div *ngIf="tournament" class="modal">
+    <h2>Edit Tournament</h2>
+  
+    <form (ngSubmit)="saveChanges()">
+      <label for="name">Tournament Name:</label>
+      <input id="name" [(ngModel)]="tournament.name" name="name" required />
+  
+      <label for="participants_limit">Participants Limit:</label>
+      <input id="participants_limit" type="number" [(ngModel)]="tournament.participants_limit" name="participants_limit" required />
+  
+      <label for="price">Price (0 for free):</label>
+      <input id="price" type="number" [(ngModel)]="tournament.price" name="price" required />
+  
+      <label for="reward">Silver Coin Reward:</label>
+      <input id="reward" type="number" [(ngModel)]="tournament.reward" name="reward" required />
+  
+      <button type="submit">Save Changes</button>
+      <button type="button" (click)="close()">Cancel</button>
+    </form>
+  </div>
+  

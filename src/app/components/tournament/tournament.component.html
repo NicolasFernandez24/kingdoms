@@ -1,0 +1,148 @@
+<div class="w-screen min-h-screen bg-gray-900 p-4">
+
+
+  <!-- Barra superior fija -->
+  <div class="top-nav fixed top-0 left-0 w-full bg-[#333] p-1 md:p-2 flex z-50 rounded-b-lg justify-between shadow-lg">
+    <!-- Botón de Tutorial -->
+    <a (click)="goToTutorial()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-book h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">Tutorial</span>
+    </a>
+
+    <!-- Botón de Comprar Gold -->
+    <a (click)="goToComprarGold()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-coins h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">Comprar GOLD</span>
+    </a>
+
+    <!-- Botón de Ranking -->
+    <a (click)="goToRanking(); setCurrentSection('ranking')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'ranking'}">
+      <i class="fas fa-chart-bar h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">Ranking</span>
+    </a>
+
+    <!-- Botón de Torneo -->
+    <a (click)="goToTournament(); setCurrentSection('torneo')" 
+    class="nav-item flex flex-col items-center transition duration-200" 
+    [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable, 'active-item': currentSection === 'torneo'}">
+   <i class="fas fa-trophy h-4 w-4 md:h-6 md:w-6" 
+      [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}"></i>
+   <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold" 
+         [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}">
+     Torneo
+   </span>
+ </a>
+
+    <!-- Botón de Logout -->
+    <a (click)="logout()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-sign-out-alt h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">Logout</span>
+    </a>
+  </div>
+
+  <div class="user-info flex flex-col items-center mb-4 mt-12">
+    <!-- Nombre del usuario centrado y más grande -->
+    <span class="text-4xl font-semibold mb-2 text-white">{{ user.username }}</span>
+  </div>
+<!-- Información del usuario -->
+<div class="navbar flex flex-col md:flex-row items-center justify-between mb-4 bg-gray-800 p-4 rounded-lg shadow-md border border-gray-700 ">
+   
+  <div class="user-info flex flex-col md:flex-row items-center mb-4 md:mb-0">
+    <div class="flex flex-col md:flex-row items-center justify-between mb-4 md:mb-0 w-full">
+      <!-- Silver Coin Balance -->
+      <div class="flex items-center space-x-2 flex-grow mb-2"> <!-- Agregado flex-grow y margen a la izquierda -->
+        <img src="assets/gold.jfif" alt="Royal Gold" class="w-8 h-8 rounded-full border-2 border-yellow-400" />
+        <span class="text-yellow-300 text-lg font-medium whitespace-nowrap">{{ user.balance_royal_gold }} Royal Gold</span> 
+      </div>
+
+      <div class="flex items-center space-x-2 flex-grow ml-5"> <!-- Agregado flex-grow -->
+        <img src="assets/silver.jfif" alt="Silver Coin" class="w-8 h-8 rounded-full border-2 border-gray-400" />
+        <span class="text-gray-200 text-lg font-medium whitespace-nowrap">{{ user.balance_silver }} Silver Coin</span>
+      </div>
+      <!-- Royal Gold Balance con margen a la izquierda -->
+     
+    </div>
+  </div>
+  <!-- Recursos del usuario -->
+  <div class="resources-container grid grid-cols-2 md:grid-cols-3 gap-2 mt-4 md:mt-0">
+    <div *ngFor="let resource of user.resources" class="resource-item flex items-center justify-start m-2 bg-gray-700 p-2 rounded hover:shadow-lg transition-shadow duration-300">
+      <img [src]="resource.image" alt="{{ resource.name }}" class="resource-image w-8 h-8 mr-2 rounded" />
+      <span class="text-sm text-gray-200">{{ resource.name }}: {{ resource.quantity }}</span>
+    </div>
+  </div>
+</div>
+
+  <!-- Sección de torneos -->
+  <h1 class="text-3xl font-bold text-center mt-10 mb-6 text-white">Torneos Disponibles</h1>
+
+  <!-- Verifica si hay torneos -->
+  <div *ngIf="tournaments.length > 0; else noTournaments">
+    <!-- Pantalla de carga -->
+    <div *ngIf="loading" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex justify-center items-center z-50">
+      <div class="loader border-4 border-t-4 border-gray-200 border-t-blue-500 rounded-full w-16 h-16 animate-spin"></div>
+      <span class="text-white ml-4">Cargando...</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Tarjetas de Torneos -->
+      <div *ngFor="let tournament of tournaments" class="bg-gray-800 shadow-md rounded-lg overflow-hidden mb-20">
+        <div class="px-4 py-5">
+          <!-- Nombre del torneo -->
+          <h2 class="text-xl font-semibold text-white">{{ tournament.name }}</h2>
+          <!-- Precio de inscripción -->
+          <p class="text-gray-300 mt-2">Precio: <span class="text-green-400 font-bold">{{ tournament.price }} Silver</span></p>
+          <!-- Recompensa del torneo -->
+          <p class="text-gray-300 mt-1">Recompensa: <span class="text-yellow-300 font-bold">{{ tournament.reward }} Silver</span></p>
+          <!-- Participantes actuales y límite -->
+          <p class="text-gray-300 mt-1">Participantes: <span class="font-bold">{{ tournament.current_participants ?? 0 }}</span> / {{ tournament.participants_limit }}</p>
+        </div>
+        <div class="px-4 py-3 bg-gray-700 text-right">
+          <!-- Botón de Inscripción -->
+          <button 
+            class="bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 transition duration-300"
+            [disabled]="!canRegister(tournament)"
+            (click)="register(tournament)">
+            Inscribirse
+          </button>
+          <!-- Mensaje si el botón está deshabilitado -->
+          <p *ngIf="!canRegister(tournament)" class="text-sm text-red-500 mt-2">No puedes inscribirte en este torneo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="notification-container fixed top-4 right-4 z-50"></div>
+  
+  <!-- Mensaje si no hay torneos disponibles -->
+  <ng-template #noTournaments>
+    <p class="text-center text-gray-500 text-lg">No hay torneos disponibles en este momento.</p>
+  </ng-template>
+
+  <!-- Barra de navegación inferior fija -->
+  <div class="bottom-nav fixed bottom-0 left-1/2 transform -translate-x-1/2 bg-gray-800 p-2 flex z-50 rounded-t-lg space-x-4">
+    <a routerLink="/home" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'home'}" (click)="setCurrentSection('home')">
+        <img src="assets/images/casa.png" alt="Home" class="w-10 h-10 mb-1" />
+        <span class="text-l font-semibold">Home</span>
+    </a>
+    <a *ngIf="hasPortLand" (click)="sellResources(); setCurrentSection('vender')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'vender'}">
+        <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">Vender</span>
+    </a>
+    <a *ngIf="!hasPortLand" class="nav-item flex flex-col items-center text-gray-300 opacity-50 cursor-not-allowed" (click)="setCurrentSection('vender')">
+        <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">Vender</span>
+    </a>
+    <a (click)="goToAlliances(); setCurrentSection('alianza')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'alianza'}">
+        <img src="assets/images/alianza.png" alt="Alianza" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">Alianza</span>
+    </a>
+    <a (click)="goToCuartel(); setCurrentSection('cuartel')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'cuartel'}">
+        <img src="assets/images/cuartel.png" alt="Cuartel" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">Cuartel</span>
+    </a>
+    <a routerLink="/user-edit" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'perfil'}" (click)="setCurrentSection('perfil')">
+        <img src="assets/images/perfil.png" alt="Perfil" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">Perfil</span>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,201 @@
+<div class="bg-gray-900 p-6">
+  
+  <div class="top-nav fixed top-0 left-0 w-full bg-[#333] p-1 md:p-2 flex z-50 rounded-b-lg justify-between shadow-lg">
+    <!-- Botón de Tutorial -->
+    <a (click)="goToTutorial();" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-book h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'tutorial' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Comprar Gold -->
+    <a (click)="goToComprarGold();" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-coins h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'comprar_gold' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Ranking -->
+    <a (click)="goToRanking(); setCurrentSection('ranking')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'ranking'}">
+      <i class="fas fa-chart-bar h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'ranking' | translate }}</span>
+    </a>
+  
+    <!-- Botón de Torneo -->
+    <a (click)="goToTournament(); setCurrentSection('torneo')" 
+    class="nav-item flex flex-col items-center transition duration-200" 
+    [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable, 'active-item': currentSection === 'torneo'}">
+   <i class="fas fa-trophy h-4 w-4 md:h-6 md:w-6" 
+      [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}"></i>
+   <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold" 
+         [ngClass]="{'text-purple-500': isTournamentAvailable, 'text-gray-300': !isTournamentAvailable}">
+     {{ 'torneo' | translate }}
+   </span>
+ </a>
+
+    <!-- Botón de Logout -->
+    <a (click)="logout()" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200">
+      <i class="fas fa-sign-out-alt h-4 w-4 md:h-6 md:w-6"></i>
+      <span class="text-xxxs sm:text-xxxs md:text-xs font-semibold">{{ 'logout' | translate }}</span>
+    </a>
+  </div>
+  <div class="fixed top-[70px] right-4 bg-gray-700 p-2 rounded-lg shadow-lg flex space-x-2 z-50">
+    <button 
+      (click)="switchLanguage('en')" 
+      class="text-gray-300 hover:text-pink-500 focus:outline-none">
+      <img src="https://cdn-icons-png.flaticon.com/512/555/555526.png" alt="English" class="w-6 h-6 rounded-full">
+    </button>
+    <button 
+    (click)="switchLanguage('es')" 
+    class="text-gray-300 hover:text-pink-500 focus:outline-none">
+    <img src="https://cdn-icons-png.flaticon.com/512/197/197593.png" alt="Español" class="w-6 h-6 rounded-full">
+  </button>
+  </div>
+  <div class="mt-24 text-center ">
+    <button 
+      (click)="navigateToReferidos()"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105"
+    >
+      {{ 'REFERIDOS' | translate }}
+    </button>
+  </div>
+  
+  <div class="container mx-auto p-6 max-w-4xl bg-gray-900 text-white rounded-lg shadow-lg mb-12 mt-20">
+    <h1 class="text-4xl font-bold mb-6 text-center">{{ 'DETALLES_USUARIO' | translate }}</h1>
+    
+    <div class="grid grid-cols-1 gap-4">
+      <div class="p-4 border-b border-gray-700">
+        <strong class="text-gray-300">{{ 'USERNAME' | translate }}:</strong>
+        <span class="text-gray-200">{{ user.username }}</span>
+      </div>
+      
+      <div class="p-4 border-b border-gray-700">
+        <strong class="text-gray-300">{{ 'EMAIL' | translate }}:</strong>
+        <span class="text-gray-200">{{ user.email }}</span>
+      </div>
+      
+      <div class="p-4 border-b border-gray-700">
+        <strong class="text-gray-300">{{ 'WALLET_METAMASK' | translate }}:</strong>
+        <span class="text-gray-200">{{ user.wallet_metamask_bsc }}</span>
+      </div>
+      
+      <div class="flex items-center space-x-2 p-4 border-b border-gray-700">
+        <img src="assets/gold.jfif" alt="Royal Gold" class="w-8 h-8 rounded-full border-2 border-yellow-400" />
+        <span class="text-yellow-300 text-lg font-medium">{{ user.balance_royal_gold }} {{ 'ROYAL_GOLD' | translate }}</span>
+      </div>
+      
+      <div class="flex items-center space-x-2 p-4 border-b border-gray-700">
+        <img src="assets/silver.jfif" alt="Silver Coin" class="w-8 h-8 rounded-full border-2 border-gray-400" />
+        <span class="text-gray-200 text-lg font-medium">{{ user.balance_silver }} {{ 'SILVER_COIN' | translate }}</span>
+      </div>
+    </div>
+    <h2 class="text-3xl font-bold text-white mt-1">{{ 'RECURSOS' | translate }}</h2>
+    <div *ngFor="let resource of resources" class="flex items-center mb-2 p-2 bg-gray-800 rounded shadow">
+      <img [src]="resource.image" alt="{{ resource.name }}" class="w-8 h-8 mr-2" />
+      <span class="text-gray-300">{{ resource.name }}: <strong>{{ resource.quantity }}</strong></span>
+    </div>
+  </div>
+  
+  <div class="bg-red-600 p-6 rounded-lg shadow-md mt-4">
+    <h2 class="text-3xl font-bold text-white">{{ 'SOLICITAR_RETIRO' | translate }}</h2>
+  
+    <div class="bg-gray-800 p-4 rounded shadow-md mt-4">
+      <form [formGroup]="withdrawalForm" (ngSubmit)="onConfirmWithdrawal()">
+        <div class="mb-4">
+          <label for="amount" class="block font-medium text-gray-300">{{ 'CANTIDAD' | translate }}</label>
+          <input 
+            id="amount" 
+            formControlName="amount" 
+            type="number" 
+            class="w-full p-2 border rounded bg-gray-700 text-gray-300" 
+            min="1" 
+            pattern="^[1-9][0-9]*$" 
+            (keypress)="allowOnlyPositiveNumbers($event)" />
+          <div *ngIf="withdrawalForm.get('amount')?.invalid && withdrawalForm.get('amount')?.touched" class="text-red-500">
+            <small *ngIf="withdrawalForm.get('amount')?.errors?.['required']">{{ 'CANTIDAD_OBLIGATORIA' | translate }}</small>
+            <small *ngIf="withdrawalForm.get('amount')?.errors?.['min']">{{ 'CANTIDAD_MAYOR_QUE_0' | translate }}</small>
+            <small *ngIf="withdrawalForm.get('amount')?.errors?.['pattern']">{{ 'CANTIDAD_NUMERO_POSITIVO' | translate }}</small>
+          </div>
+        </div>
+  
+        <button type="submit" class="bg-blue-600 text-white p-3 rounded hover:bg-blue-700 transition duration-300 w-full" [disabled]="isLoading">
+          <span *ngIf="isLoading">{{ 'CARGANDO' | translate }}</span>
+          <span *ngIf="!isLoading">{{ 'CONFIRMAR_RETIRO' | translate }}</span>
+        </button>
+        
+      </form>
+      <div *ngIf="successMessage" class="text-green-500 mt-2">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="text-red-500 mt-2">{{ errorMessage }}</div>
+    </div>
+  </div>
+  
+  <!-- Diálogo de confirmación -->
+  <ng-container *ngIf="showConfirmationDialog">
+    <div class="fixed inset-0 flex items-center justify-center z-50">
+      <div class="bg-white rounded-lg shadow-lg p-6">
+        <h3 class="text-lg  text-black  font-semibold">{{ 'CONFIRMACION_RETIRO' | translate }}</h3>
+        <p class="mt-2 text-black ">{{ 'CONFIRMACION_TEXTO' | translate: { amount: withdrawalForm.get('amount')?.value } }}</p>
+        <div class="mt-4 flex justify-end">
+          <button (click)="confirmWithdrawal()" class="bg-green-600 text-white p-2 rounded hover:bg-green-700 transition duration-300 mr-2">{{ 'ACEPTAR' | translate }}</button>
+          <button (click)="cancelWithdrawal()" class="bg-red-600 text-white p-2 rounded hover:bg-red-700 transition duration-300">{{ 'CANCELAR' | translate }}</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  
+  <div class="max-w-lg mx-auto mb-20"> <!-- Agrega este contenedor -->
+    <h2 class="text-3xl font-bold text-white mt-6 ">{{ 'HISTORIAL_RETIROS' | translate }}</h2>
+    <div *ngFor="let withdrawal of withdrawals" class="mb-12 p-4 bg-gray-800 rounded shadow">
+      <div class="flex justify-between items-center">
+        <span class="font-medium text-lg text-white">{{ 'CANTIDAD_SOLICITADA' | translate }}: {{ withdrawal.requested_amount | number:'1.2-2' }} {{ 'ROYAL_GOLD' | translate }}</span>
+        
+        <!-- Status con colores personalizados según el estado -->
+        <span [ngClass]="{
+            'text-yellow-500': withdrawal.status === 'pending',
+            'text-green-500': withdrawal.status === 'approved',
+            'text-red-500': withdrawal.status === 'rejected'
+          }" 
+          class="text-sm font-semibold">
+          {{ withdrawal.status | titlecase }}
+          <span *ngIf="withdrawal.response_message" class="text-white">- {{ withdrawal.response_message }}</span>
+        </span>
+      </div>
+      
+      <!-- Mostrar la fecha de solicitud -->
+      <div class="text-sm text-white mt-2">
+        {{ 'FECHA_SOLICITUD' | translate }}: {{ withdrawal.request_date | date:'dd/MM/yyyy HH:mm' }}
+      </div>
+    </div>
+  </div>
+  
+  
+
+    
+
+   
+  </div>
+  <div class="bottom-nav fixed bottom-0 left-1/2 transform -translate-x-1/2 bg-gray-800 p-2 flex z-50 rounded-t-lg space-x-4">
+    <a routerLink="/home" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'home'}" (click)="setCurrentSection('home')">
+        <img src="assets/images/casa.png" alt="Home" class="w-10 h-10 mb-1" />
+        <span class="text-l font-semibold">{{ 'home' | translate }}</span>
+    </a>
+    <a *ngIf="hasPortLand" (click)="sellResources(); setCurrentSection('vender')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'vender'}">
+        <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'vender' | translate }}</span>
+    </a>
+    <a *ngIf="!hasPortLand" class="nav-item flex flex-col items-center text-gray-300 opacity-50 cursor-not-allowed" (click)="setCurrentSection('vender')">
+        <img src="assets/images/barco.png" alt="Vender" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'vender' | translate }}</span>
+    </a>
+    <a (click)="goToAlliances(); setCurrentSection('alianza')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'alianza'}">
+        <img src="assets/images/alianza.png" alt="Alianza" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'alianza' | translate }}</span>
+    </a>
+    <a (click)="goToCuartel(); setCurrentSection('cuartel')" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'cuartel'}">
+        <img src="assets/images/cuartel.png" alt="Cuartel" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'cuartel' | translate }}</span>
+    </a>
+    <a routerLink="/user-edit" class="nav-item flex flex-col items-center text-gray-300 hover:text-pink-500 transition duration-200" [ngClass]="{'active-item': currentSection === 'perfil'}" (click)="setCurrentSection('perfil')">
+        <img src="assets/images/perfil.png" alt="Perfil" class="w-10 h-10 mb-1" />
+        <span class="text-s font-semibold">{{ 'perfil' | translate }}</span>
+    </a>
+  </div>
+
